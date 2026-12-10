@@ -3,18 +3,19 @@
 // - Toucher : un appui l'ouvre sous le logo (un second appui la ferme), sans
 //   jamais bloquer le défilement de la page.
 // - Clavier : elle s'ouvre au focus, Échap la ferme.
-// L'infobulle reste toujours dans l'écran (marge de 12 px).
+// L'infobulle reste toujours dans l'écran (marge de 12 px). Elle apparaît en
+// fondu, sauf quand on passe d'un logo au suivant : là, elle change sans délai.
 document.addEventListener('DOMContentLoaded', () => {
     const MARGIN = 12;
     const tooltip = document.createElement('div');
     tooltip.className = 'cyber-tooltip';
     tooltip.setAttribute('role', 'tooltip');
     tooltip.id = 'tech-tooltip';
-    tooltip.style.display = 'none';
     document.body.appendChild(tooltip);
 
     const items = document.querySelectorAll('.tech-item[data-description]');
     let active = null;
+    let closedAt = 0;
     let lastPointer = 'mouse';
     document.addEventListener('pointerdown', e => { lastPointer = e.pointerType || 'mouse'; }, true);
 
@@ -48,16 +49,21 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function show(item) {
+        const switching = active !== null || performance.now() - closedAt < 300;
+        if (active && active !== item) active.removeAttribute('aria-describedby');
         tooltip.textContent = item.getAttribute('data-description');
-        tooltip.style.display = 'block';
+        tooltip.classList.toggle('is-instant', switching);
+        tooltip.classList.add('is-open');
         item.setAttribute('aria-describedby', 'tech-tooltip');
         active = item;
     }
 
     function hide() {
-        if (active) active.removeAttribute('aria-describedby');
-        tooltip.style.display = 'none';
+        if (!active) return;
+        active.removeAttribute('aria-describedby');
+        tooltip.classList.remove('is-instant', 'is-open');
         active = null;
+        closedAt = performance.now();
     }
 
     items.forEach(item => {
