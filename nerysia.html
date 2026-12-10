@@ -23,8 +23,8 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
     <link rel="canonical" href="https://hloureiro.fr/nerysia.html">
 
-    <link rel="stylesheet" href="style.css?v=20261119">
-    <link rel="stylesheet" href="style_homelab_page.css?v=20261119">
+    <link rel="stylesheet" href="style.css?v=20261210">
+    <link rel="stylesheet" href="style_homelab_page.css?v=20261210">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -36,6 +36,8 @@
     <nav class="navbar" aria-label="Navigation">
         <a href="index.html" class="logo">Hugo Loureiro</a>
         <ul class="hl-nav">
+            <li><a href="#origine">Origine</a></li>
+            <li><a href="#site">Site</a></li>
             <li><a href="#architecture">Architecture</a></li>
             <li><a href="#systeme">Système</a></li>
             <li><a href="#securite">Sécurité</a></li>
@@ -50,12 +52,12 @@
         <header class="section hl-hero">
             <h1>Nerysia : un réseau Minecraft <span class="highlight">multi-serveurs</span>, pensé comme un vrai SI</h1>
             <p class="hl-lead">
-                Nerysia est un réseau de serveurs Minecraft <strong>Cobblemon</strong> (l'univers Pokémon) francophone, que j'ai co-fondé et dont je suis le
-                <strong>responsable technique</strong>. Derrière le jeu, il y a une vraie architecture distribuée : un proxy, plusieurs serveurs
+                Nerysia est un réseau de serveurs Minecraft <strong>Cobblemon</strong> (l'univers Pokémon) francophone, que j'ai co-fondé avec le streamer BurriTV et dont je suis le
+                <strong>responsable technique</strong> : administrateur, concepteur et responsable de toute l'infrastructure. Derrière le jeu, il y a une vraie architecture distribuée : un proxy, plusieurs serveurs
                 qui partagent leurs données en temps réel, des messages signés, un site d'administration protégé par 2FA, un anti-triche,
                 un lanceur et une chaîne de déploiement automatisée. Le tout documenté comme un projet d'ingénierie : état, cahiers des charges, décisions et incidents.
             </p>
-            <p class="hl-status"><span class="available-dot" aria-hidden="true"></span> Le réseau a tourné en production jusqu'à l'automne 2026. Il est en cours de remontage complet sur Pterodactyl, avant une bêta fermée.</p>
+            <p class="hl-status"><span class="available-dot" aria-hidden="true"></span> La bêta fermée est passée et le réseau tourne sur Pterodactyl. En cours : le site public.</p>
             <div class="hl-actions">
                 <a href="https://github.com/Lightshadow02/Nerysia-LAUCHER" target="_blank" rel="noopener" class="btn primary-btn"><i class="fab fa-github"></i> Le lanceur sur GitHub</a>
                 <a href="https://www.nerysia.fr" target="_blank" rel="noopener" class="btn secondary-btn"><i class="fas fa-globe"></i> Le site du serveur</a>
@@ -73,6 +75,64 @@
             </div>
             <p class="hl-note">Chiffres mesurés dans les dépôts le 19 novembre 2026. Le code source est privé : seul le lanceur est public.</p>
         </header>
+
+        <!-- Origine -->
+        <section id="origine" class="section">
+            <h2 class="section-title">Pourquoi cette architecture</h2>
+            <p class="hl-intro">Nerysia n'est pas parti d'une page blanche. Avant lui, il y avait <strong>PokéStream</strong>, notre premier serveur Pokémon, lancé en 2022 avec BurriTV sur mon <a href="homelab.html">HomeLab</a>. J'y étais déjà responsable de toute la partie technique.</p>
+
+            <div class="hl-cards hl-cards-2">
+                <article class="hl-card">
+                    <h3><i class="fas fa-temperature-high"></i> Un seul serveur, à bout de souffle</h3>
+                    <p>PokéStream faisait tout tourner sur <strong>un seul serveur</strong> : le monde, les Pokémon, l'économie et tous les joueurs. Il tournait trop fort, et ça se voyait en jeu : du lag, et de vrais problèmes pour les joueurs.</p>
+                </article>
+                <article class="hl-card">
+                    <h3><i class="fas fa-drafting-compass"></i> Une infrastructure conçue par nous</h3>
+                    <p>Avec BurriTV, on a décidé de repartir sur une base faite pour grandir. En tant que responsable technique, j'ai conçu une architecture <strong>répartie</strong> : un proxy devant plusieurs serveurs spécialisés (Hub, Faction, RP), pour partager la charge et augmenter la puissance disponible.</p>
+                </article>
+                <article class="hl-card">
+                    <h3><i class="fas fa-check-circle"></i> Le résultat sur la bêta</h3>
+                    <p>Sur la bêta fermée, la différence s'est vue tout de suite : <strong>beaucoup moins de lag</strong>, et tout fonctionnait sans accroc.</p>
+                </article>
+                <article class="hl-card">
+                    <h3><i class="fas fa-balance-scale"></i> Le prix à payer</h3>
+                    <p>Répartir la charge complique le développement : il faut <strong>synchroniser</strong> les joueurs, leurs Pokémon, l'argent et les sanctions entre plusieurs serveurs. On y arrive petit à petit, et le réseau commence à être vraiment solide. La suite de la page montre comment.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Le site public -->
+        <section id="site" class="section">
+            <h2 class="section-title">Le site public</h2>
+            <p class="hl-intro">Le site <a href="https://www.nerysia.fr" target="_blank" rel="noopener">nerysia.fr</a>, en cours de finition. Il explique le jeu aux joueurs comme aux parents, et n'affiche que ce que le site d'administration lui envoie.</p>
+            <div class="ny-gallery ny-shots">
+                <figure>
+                    <a href="assets/nerysia/site-accueil.webp" target="_blank" rel="noopener"><img src="assets/nerysia/site-accueil.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Page d'accueil du site Nerysia : titre « À ton tour d'explorer Nerysia », capture du jeu et chiffres clés"></a>
+                    <figcaption>L'accueil : le jeu présenté en une page, en français et en anglais.</figcaption>
+                </figure>
+                <figure>
+                    <a href="assets/nerysia/site-arene.webp" target="_blank" rel="noopener"><img src="assets/nerysia/site-arene.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Section Arène classée : les six emblèmes de rang, de Bronze à Maître"></a>
+                    <figcaption>L'arène classée : six rangs, de Bronze à Maître, dessinés en pixel art pour le jeu.</figcaption>
+                </figure>
+                <figure>
+                    <a href="assets/nerysia/site-rejoindre.webp" target="_blank" rel="noopener"><img src="assets/nerysia/site-rejoindre.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Page Rejoindre : trois étapes, puis les versions Faible, Moyen et Ultra"></a>
+                    <figcaption>Rejoindre en 3 étapes, sans adresse IP à retenir, et une version du jeu adaptée à chaque PC.</figcaption>
+                </figure>
+                <figure>
+                    <a href="assets/nerysia/site-connexion.webp" target="_blank" rel="noopener"><img src="assets/nerysia/site-connexion.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Page de connexion : un seul bouton Microsoft, la liste de ce que le site reçoit et de ce qu'il ne voit jamais"></a>
+                    <figcaption>La connexion Microsoft : ce que le site reçoit, et ce qu'il ne voit jamais.</figcaption>
+                </figure>
+                <figure>
+                    <a href="assets/nerysia/site-parents.webp" target="_blank" rel="noopener"><img src="assets/nerysia/site-parents.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Page pour les parents : le jeu, les achats, et ce qui se passe si l'enfant a moins de 18 ans"></a>
+                    <figcaption>Une page pour les parents : le jeu, les achats et les mineurs expliqués simplement.</figcaption>
+                </figure>
+                <figure>
+                    <a href="assets/nerysia/site-boutique.webp" target="_blank" rel="noopener"><img src="assets/nerysia/site-boutique.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Page Boutique : quatre packs de Nerygems, encore en préparation"></a>
+                    <figcaption>La boutique : une seule monnaie, sans caisse ni tirage au hasard.</figcaption>
+                </figure>
+            </div>
+            <p class="hl-note">Captures des maquettes du site, avec des données d'exemple.</p>
+        </section>
 
         <!-- Architecture -->
         <section id="architecture" class="section">
@@ -258,8 +318,8 @@
                         <tr><th>Nery-lib</th><td>Bibliothèque de menus déclaratifs : un écran = un fichier JSON, rechargeable à chaud</td><td>Fabric</td><td>41 778 lignes · 443 tests</td><td>v0.34</td></tr>
                         <tr><th>NerysiaQuest</th><td>Quêtes partagées entre serveurs, éditeur en jeu, API</td><td>Fabric, SQLite / MySQL, HikariCP</td><td>27 902 lignes · 255 tests</td><td>v2.11</td></tr>
                         <tr><th>Site admin</th><td>Reçoit, range, affiche et alerte : tableau de bord, fiches joueurs, modération, économie, chat</td><td>Node 24, Express, SQLite + FTS5, Docker</td><td>7 067 lignes · 36 tests · 41 tables</td><td class="no">bêta</td></tr>
-                        <tr><th>Site public</th><td>Statut, classements, fiches joueurs, connexion Microsoft, espace joueur</td><td>HTML/JS, PHP 8.3, GitHub Actions</td><td>14 pages</td><td class="no">en ligne, données de démo</td></tr>
-                        <tr><th>Lanceur</th><td>3 profils de performance, mises à jour automatiques, news</td><td>Electron (fork de HeliosLauncher)</td><td>modpack : 121 mods, ~707 Mo</td><td>v1.0.15 · Windows, macOS, Linux</td></tr>
+                        <tr><th>Site public</th><td>Statut, classements, fiches joueurs, connexion Microsoft, espace joueur, page pour les parents</td><td>HTML/JS, PHP 8.3, GitHub Actions</td><td>14 pages</td><td class="no">en cours de finition</td></tr>
+                        <tr><th>Lanceur</th><td>3 profils de performance conseillés selon le PC, mises à jour automatiques, news, français et anglais, journaux de dépannage qui masquent jetons et e-mails</td><td>Electron (fork de HeliosLauncher)</td><td>modpack : 121 mods, ~707 Mo</td><td>v1.0.20 · Windows, macOS, Linux</td></tr>
                         <tr><th>Wiki</th><td>Pokédex de 1 019 espèces, baies, factions</td><td>React 18</td><td>—</td><td class="no">refonte prévue</td></tr>
                     </tbody>
                 </table>
@@ -380,6 +440,18 @@
                     <p>Vers le site public, seule une <strong>liste blanche champ par champ</strong> sort : ni IV, ni soldes, ni chat, ni sanctions, ni positions de bases. Le site public utilise OAuth Microsoft avec <strong>PKCE</strong>, CSRF et limite de débit.</p>
                 </article>
             </div>
+
+            <div class="ny-gallery ny-shots hl-mt">
+                <figure>
+                    <a href="assets/nerysia/admin-tableau.webp" target="_blank" rel="noopener"><img src="assets/nerysia/admin-tableau.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Tableau de bord du site d'administration : trois serveurs et le proxy, avec joueurs, TPS, RAM et CPU, puis les courbes sur 24 heures"></a>
+                    <figcaption>Le tableau de bord : l'état des 3 serveurs et du proxy, envoyé toutes les 15 minutes par le jeu.</figcaption>
+                </figure>
+                <figure>
+                    <a href="assets/nerysia/admin-moderation.webp" target="_blank" rel="noopener"><img src="assets/nerysia/admin-moderation.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Page Modération et anti-triche : compteurs, puis des alertes de Pokémon présents chez deux joueurs au même instant, chacune avec un bouton Marquer traitée"></a>
+                    <figcaption>L'anti-triche : un même Pokémon repéré chez deux joueurs au même instant, alerte à traiter.</figcaption>
+                </figure>
+            </div>
+            <p class="hl-note">Captures prises avec les données de démonstration de la bêta : pseudos et chiffres sont fictifs.</p>
         </section>
 
         <!-- Exploitation -->
@@ -500,20 +572,31 @@
                         <span>65 musiques</span><span>Récompenses quotidiennes</span><span>Homes et TPA entre serveurs</span><span>Chat commun</span>
                         <span>Factions</span><span>Serveur RP</span><span>Mini-jeux</span><span>Lanceur à 3 profils</span><span>Wiki et Pokédex</span>
                     </div>
+                    <h3 class="hl-h3"><i class="fas fa-trophy"></i> Les rangs de l'arène classée</h3>
+                    <ol class="ny-rangs" aria-label="Les six rangs de l'arène, du plus bas au plus haut">
+                        <li><picture><source srcset="assets/nerysia/rangs/bronze.png" media="(prefers-reduced-motion: reduce)"><img src="assets/nerysia/rangs/bronze.webp" width="64" height="64" loading="lazy" decoding="async" alt=""></picture><span>Bronze</span></li>
+                        <li><picture><source srcset="assets/nerysia/rangs/argent.png" media="(prefers-reduced-motion: reduce)"><img src="assets/nerysia/rangs/argent.webp" width="64" height="64" loading="lazy" decoding="async" alt=""></picture><span>Argent</span></li>
+                        <li><picture><source srcset="assets/nerysia/rangs/or.png" media="(prefers-reduced-motion: reduce)"><img src="assets/nerysia/rangs/or.webp" width="64" height="64" loading="lazy" decoding="async" alt=""></picture><span>Or</span></li>
+                        <li><picture><source srcset="assets/nerysia/rangs/platine.png" media="(prefers-reduced-motion: reduce)"><img src="assets/nerysia/rangs/platine.webp" width="64" height="64" loading="lazy" decoding="async" alt=""></picture><span>Platine</span></li>
+                        <li><picture><source srcset="assets/nerysia/rangs/diamant.png" media="(prefers-reduced-motion: reduce)"><img src="assets/nerysia/rangs/diamant.webp" width="64" height="64" loading="lazy" decoding="async" alt=""></picture><span>Diamant</span></li>
+                        <li><picture><source srcset="assets/nerysia/rangs/maitre.png" media="(prefers-reduced-motion: reduce)"><img src="assets/nerysia/rangs/maitre.webp" width="64" height="64" loading="lazy" decoding="async" alt=""></picture><span>Maître</span></li>
+                    </ol>
                 </div>
                 <div>
                     <h3 class="hl-h3 hl-h3-tight"><i class="fas fa-clipboard-list"></i> To-do list</h3>
                     <ul class="hl-todo">
                         <li class="done">Architecture proxy + 3 serveurs, Redis signé, MariaDB partagée</li>
                         <li class="done">Site d'administration avec 2FA, alertes et traçabilité</li>
+                        <li class="done">Pages admin : fréquentation, Pokémon et quêtes, arène</li>
                         <li class="done">Chaîne de publication banc → test → stable</li>
                         <li class="done">Audit et correction des failles (HMAC, escalade, traversal)</li>
-                        <li class="doing">Remontage complet du réseau sur Pterodactyl <em>en cours</em></li>
-                        <li class="todo"><b>Bêta fermée</b> avec 20 joueurs</li>
-                        <li class="todo">Site public sur les données réelles, boutique et cadre juridique (paiement, mineurs, RGPD)</li>
-                        <li class="todo">Pages admin : fréquentation, Pokémon et quêtes, arène</li>
-                        <li class="todo">Brèches, transfert de PC vers le serveur RP</li>
-                        <li class="todo">Sonde de version Cobblemon, internationalisation</li>
+                        <li class="done">Sonde de version Cobblemon : un verdict unique au démarrage au lieu d'une panne dispersée</li>
+                        <li class="done"><b>Bêta fermée</b> : beaucoup moins de lag que sur l'ancien serveur</li>
+                        <li class="done">Remontage complet du réseau sur Pterodactyl</li>
+                        <li class="doing">Site public sur les données réelles, boutique et cadre juridique (paiement, mineurs, RGPD) <em>en cours</em></li>
+                        <li class="doing">Brèches : les légendaires dans leur propre dimension <em>en cours</em></li>
+                        <li class="doing">Internationalisation : le lanceur est déjà en français et en anglais, reste le jeu <em>en cours</em></li>
+                        <li class="todo">Transfert de PC vers le serveur RP</li>
                     </ul>
                 </div>
             </div>
@@ -535,7 +618,7 @@
                     <h3 class="hl-h3 hl-h3-tight"><i class="fas fa-link"></i> Pour aller plus loin</h3>
                     <ul class="featured-list">
                         <li><i class="fab fa-github"></i> Le <a href="https://github.com/Lightshadow02/Nerysia-LAUCHER" target="_blank" rel="noopener">lanceur Nerysia</a> est public : Electron, build multi-plateforme, news et modpack publiés par GitHub Actions.</li>
-                        <li><i class="fas fa-globe"></i> Le <a href="https://www.nerysia.fr" target="_blank" rel="noopener">site du serveur</a>, en ligne avec des données de démonstration.</li>
+                        <li><i class="fas fa-globe"></i> Le <a href="https://www.nerysia.fr" target="_blank" rel="noopener">site du serveur</a>, en cours de finition : voir les captures plus haut.</li>
                         <li><i class="fas fa-lock"></i> Le code des mods et des sites reste <strong>privé</strong> : c'est le code d'un serveur en exploitation. Je peux le présenter en entretien.</li>
                         <li><i class="fas fa-server"></i> Voir aussi mon <a href="homelab.html">HomeLab</a>, l'autre infrastructure que j'administre.</li>
                     </ul>
@@ -561,6 +644,7 @@
         </div>
     </footer>
 
+    <script src="script_pages.js?v=20261210"></script>
 </body>
 
 </html>

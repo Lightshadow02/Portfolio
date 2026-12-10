@@ -10,7 +10,7 @@
 
 ## 🌐 Présentation
 
-Bienvenue sur la **V2 de mon Portfolio Personnel**.
+Bienvenue sur la **V3 de mon Portfolio Personnel**.
 Ce projet est une vitrine technique conçue pour refléter mon identité d'**Ingénieur Cybersécurité & Réseaux**. L'interface est volontairement sobre : un design sombre et lisible, pensé pour les recruteurs.
 
 👉 **Version en ligne :** [hloureiro.fr](https://hloureiro.fr)
@@ -23,7 +23,7 @@ Refonte de novembre 2026 : une direction **tech sobre et sombre**.
 
 *   **Un seul accent** (teal `#3dd6b0`) sur un fond `#0b0d10`, sans néon ni effet décoratif.
 *   **Typographie** : Geist pour le texte, Geist Mono réservée aux données (dates, versions, adresses, chiffres).
-*   **Mouvement** : une seule animation d'arrivée sur l'accueil, des micro-interactions au survol, et tout est désactivé si l'utilisateur préfère réduire les animations.
+*   **Mouvement** : des micro-interactions discrètes (indicateur de section qui glisse dans le menu, halo qui suit la souris sur les cartes, compteurs qui s'animent, menu mobile en cascade, retour visuel au clic). Elles sont courtes, interruptibles, réservées à la souris quand il le faut, et toutes désactivées si l'utilisateur préfère réduire les animations.
 *   **Accessibilité** : contraste vérifié, focus clavier visible, lien d'évitement, sélection et barres de défilement aux couleurs du site.
 
 ---
@@ -46,16 +46,13 @@ Une présentation structurée de mes expertises techniques :
 *   **🌐 Réseaux** : Architecture Cisco/Juniper, VPNs, Routage dynamique.
 *   **💻 Système & Scripting** : Administration Linux/Windows, PowerShell, Bash.
 
-### 4. Intégration API GitHub
-Les projets présentés sont récupérés **automatiquement** via l'API publique de GitHub :
-*   Affichage des dépôts les plus récents.
-*   Filtrage intelligent pour mettre en avant les projets pertinents.
-*   Cartes avec un extrait du README de chaque projet.
+### 4. Projets
+*   **Projets phares** : Iron4Software (mémoire d'ingénieur), Nerysia et le HomeLab, chacun avec sa couleur.
+*   **Autres projets** : une sélection de dépôts publics, écrite directement dans la page (aucun appel à une API externe, ce qui permet une politique de sécurité du contenu stricte : scripts et connexions limités au site lui-même).
 
 ### 5. Pages détaillées
 *   **`homelab.html`** : le HomeLab Proxmox (architecture, DNS, sécurité, sauvegardes, supervision, incidents).
-*   **`nerysia.html`** : Nerysia, réseau Minecraft multi-serveurs (proxy Velocity, Redis signé HMAC, site admin avec 2FA, anti-triche, déploiement).
-*   **Autres projets** : une sélection de dépôts publics, avec raccourcis vers GitHub.
+*   **`nerysia.html`** : Nerysia, réseau Minecraft multi-serveurs (proxy Velocity, Redis signé HMAC, site admin avec 2FA, site public, anti-triche, déploiement).
 
 ---
 
@@ -66,8 +63,7 @@ Ce portfolio est construit sans framework lourd pour garantir performance et ma�
 | Categorie | Technologies |
 | :--- | :--- |
 | **Front-End** | HTML5, CSS3 (Variables, Flexbox/Grid), Vanilla JavaScript (ES6+) |
-| **Animation** | CSS (transitions, une animation d'arrivée) |
-| **Données** | GitHub REST API |
+| **Animation** | Transitions CSS, `IntersectionObserver` (menu, compteurs) |
 | **Hébergement** | *Self-Hosted* / VPS Linux |
 
 ---
