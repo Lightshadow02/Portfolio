@@ -10,39 +10,45 @@
         content="HomeLab de Hugo Loureiro : infrastructure de type PME sous Proxmox VE. pfSense, Snort IPS, pfBlockerNG, segmentation, WireGuard, DNS split-horizon DNSSEC, Prometheus/Grafana/Loki, Proxmox Backup Server.">
     <meta name="author" content="Hugo Loureiro">
 
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' https: data:; connect-src 'self';">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 
     <meta property="og:title" content="HomeLab Proxmox | Hugo Loureiro">
     <meta property="og:description" content="Infrastructure virtualisée et sécurisée sous Proxmox VE : pare-feu et IPS, zones réseau, VPN, supervision et sauvegardes vérifiées.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://hloureiro.fr/homelab.html">
     <meta property="og:locale" content="fr_FR">
+    <meta property="og:image" content="https://hloureiro.fr/assets/partage/homelab.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:alt" content="HomeLab : infrastructure virtualisée et sécurisée sous Proxmox VE">
+    <meta name="twitter:card" content="summary_large_image">
 
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
     <link rel="canonical" href="https://hloureiro.fr/homelab.html">
 
-    <link rel="stylesheet" href="style.css?v=20261210">
-    <link rel="stylesheet" href="style_homelab_page.css?v=20261210">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+    <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css?v=20261221">
+    <link rel="stylesheet" href="style_homelab_page.css?v=20261221">
+    <link rel="stylesheet" href="assets/fonts/icones.css?v=20261221">
 </head>
 
 <body class="hl-page">
 
     <nav class="navbar" aria-label="Navigation">
         <a href="index.html" class="logo">Hugo Loureiro</a>
-        <ul class="hl-nav">
+        <ul class="hl-nav" id="hl-nav">
             <li><a href="#architecture">Architecture</a></li>
             <li><a href="#dns">DNS</a></li>
             <li><a href="#securite">Sécurité</a></li>
             <li><a href="#administration">Admin</a></li>
             <li><a href="#sauvegardes">Sauvegardes</a></li>
+            <li><a href="#supervision">Supervision</a></li>
+            <li><a href="#historique">Historique</a></li>
             <li><a href="#roadmap">Roadmap</a></li>
-            <li><a href="index.html#interets" class="hl-back"><i class="fas fa-arrow-left"></i> Portfolio</a></li>
+            <li><a href="index.html#homelab" class="hl-back"><i class="fas fa-arrow-left"></i> Portfolio</a></li>
         </ul>
     </nav>
 
@@ -52,25 +58,25 @@
         <header class="section hl-hero">
             <h1>HomeLab — Infrastructure virtualisée et sécurisée sous <span class="highlight">Proxmox VE</span></h1>
             <p class="hl-lead">
-                Un projet personnel, en production depuis 2021 : un serveur unique qui fait tourner <strong>une infrastructure complète de type PME</strong> :
+                Un projet personnel, en production depuis 2021&nbsp;: un serveur unique qui fait tourner <strong>une infrastructure complète de type PME</strong>&nbsp;:
                 pare-feu et IPS virtualisés, zones réseau séparées, VPN, reverse proxy TLS, services collaboratifs,
                 téléphonie IP, supervision centralisée avec alertes, et sauvegardes dédupliquées et vérifiées.
-                Il héberge des services utilisés au quotidien par 30 à 40 personnes, famille, amis et associations.
+                Il héberge des services utilisés au quotidien par 30 à 40&nbsp;personnes, famille, amis et associations.
             </p>
             <div class="hl-actions">
                 <a href="https://github.com/Lightshadow02/HomeLab" target="_blank" rel="noopener" class="btn primary-btn"><i class="fab fa-github"></i> Documentation et configurations</a>
-                <a href="https://github.com/Lightshadow02/baszel-snmp-bridge" target="_blank" rel="noopener" class="btn secondary-btn"><i class="fas fa-plug"></i> Projet associé : pont SNMP</a>
+                <a href="https://github.com/Lightshadow02/baszel-snmp-bridge" target="_blank" rel="noopener" class="btn secondary-btn"><i class="fas fa-plug"></i> Projet associé&nbsp;: pont SNMP</a>
             </div>
 
             <div class="homelab-stats hl-stats">
-                <div><b>Ryzen 9 · 96 Go</b><span>24 threads · NVMe 2 To + HDD 2 To</span></div>
-                <div><b>2 VM + 7 LXC</b><span>invités en service</span></div>
+                <div><b>Ryzen 9 · 96&nbsp;Go</b><span>24&nbsp;threads · NVMe 2&nbsp;To + HDD 2&nbsp;To</span></div>
+                <div><b>2&nbsp;VM + 7&nbsp;LXC</b><span>invités en service</span></div>
                 <div><b>35+</b><span>conteneurs Docker</span></div>
                 <div><b>21</b><span>hôtes HTTPS, dont 14 réservés LAN/VPN</span></div>
                 <div><b>121</b><span>règles pare-feu pfSense</span></div>
-                <div><b>≈ 352 000</b><span>domaines en liste de blocage</span></div>
-                <div><b>≈ 100 000 / j</b><span>connexions malveillantes bloquées</span></div>
-                <div><b>33,6 To</b><span>de stockage réseau (2 NAS)</span></div>
+                <div><b>≈&nbsp;352&nbsp;000</b><span>domaines en liste de blocage</span></div>
+                <div><b>≈&nbsp;100&nbsp;000 / j</b><span>connexions malveillantes bloquées</span></div>
+                <div><b>33,6&nbsp;To</b><span>de stockage réseau (2 NAS)</span></div>
             </div>
             <p class="hl-note">Chiffres relevés le 5 novembre 2026, par un inventaire en lecture seule de l'infrastructure.</p>
         </header>
@@ -79,7 +85,7 @@
         <section id="architecture" class="section">
             <h2 class="section-title">Architecture</h2>
 
-            <div class="hl-svg-wrap">
+            <section class="hl-svg-wrap" tabindex="0" aria-label="Schéma d'architecture du HomeLab">
                 <svg class="hl-arch" viewBox="0 0 1000 800" role="img" aria-labelledby="arch-title arch-desc">
                     <title id="arch-title">Architecture du HomeLab</title>
                     <desc id="arch-desc">Internet et la box du FAI mènent à pfSense, virtualisé dans Proxmox VE. pfSense dessert trois zones : le LAN des services, la zone isolée Cloud avec Nextcloud, et le VLAN de stockage relié aux deux NAS. L'administrateur nomade se connecte par WireGuard.</desc>
@@ -205,25 +211,25 @@
                         <text x="300" y="771" class="t-mini">Tous les conteneurs LXC sont non privilégiés</text>
                     </g>
                 </svg>
-            </div>
+            </section>
             <p class="hl-note hl-scroll-hint"><i class="fas fa-arrows-alt-h"></i> Sur mobile, faites glisser le schéma horizontalement.</p>
 
             <h3 class="hl-h3">Machines virtuelles et conteneurs</h3>
             <div class="hl-table-wrap">
-                <table class="hl-table">
+                <table class="hl-table hl-table-cartes hl-table-vm">
                     <thead>
-                        <tr><th>ID</th><th>Nom</th><th>Type</th><th>Rôle</th><th>Ressources</th><th>Zone</th><th>Exposé</th></tr>
+                        <tr><th scope="col">ID</th><th scope="col">Nom</th><th scope="col">Type</th><th scope="col">Rôle</th><th scope="col">Ressources</th><th scope="col">Zone</th><th scope="col">Exposé</th></tr>
                     </thead>
                     <tbody>
-                        <tr><td>100</td><td>PF</td><td>VM</td><td>Routeur, pare-feu, IPS, DNS (pfSense 2.8.1)</td><td>2 Go · 32 Go</td><td>WAN · LAN · OPT1 · VLAN70</td><td class="ok">Périmètre</td></tr>
-                        <tr><td>600</td><td>VOIP</td><td>VM</td><td>Téléphonie IP (Asterisk, configuré à la main)</td><td>2 Go · 32 Go</td><td>LAN</td><td class="ok">SIP/RTP</td></tr>
-                        <tr><td>101</td><td>Docker-EXT</td><td>LXC</td><td>Reverse proxy TLS, VPN WireGuard, applications web perso</td><td>4 Go · 20 Go</td><td>LAN</td><td class="ok">80/443 · 51820</td></tr>
-                        <tr><td>102</td><td>Docker</td><td>LXC</td><td>Supervision, Homarr, gestion Docker (Arcane)</td><td>6 Go · 130 Go</td><td>LAN</td><td class="no">LAN/VPN</td></tr>
-                        <tr><td>104</td><td>JELLYFIN</td><td>LXC</td><td>Serveur multimédia</td><td>8 Go · 50 Go</td><td>LAN</td><td class="ok">via proxy</td></tr>
-                        <tr><td>105</td><td>NEXTCLOUD</td><td>LXC</td><td>Cloud privé, visio, tableau blanc</td><td>4 Go · 32 Go + NFS</td><td><strong>OPT1 isolée</strong></td><td class="ok">via proxy + TURN</td></tr>
-                        <tr><td>106</td><td>BUREAU</td><td>LXC</td><td>Bureau KDE Plasma dans le navigateur</td><td>8 vCPU · 8 Go</td><td>LAN</td><td class="no">LAN/VPN</td></tr>
-                        <tr><td>107</td><td>PBS</td><td>LXC</td><td>Proxmox Backup Server 4.2</td><td>8 vCPU · 4 Go</td><td>LAN + VLAN70</td><td class="no">LAN/VPN</td></tr>
-                        <tr><td>998</td><td>Admin</td><td>LXC</td><td>Poste d'administration et d'automatisation</td><td>4 Go · 32 Go</td><td>LAN</td><td class="no">Non</td></tr>
+                        <tr><td>100</td><td>PF</td><td>VM</td><td data-label="Rôle">Routeur, pare-feu, IPS, DNS (pfSense 2.8.1)</td><td data-label="Ressources">2&nbsp;Go · 32&nbsp;Go</td><td data-label="Zone">WAN · LAN · OPT1 · VLAN70</td><td class="ok" data-label="Exposé">Périmètre</td></tr>
+                        <tr><td>600</td><td>VOIP</td><td>VM</td><td data-label="Rôle">Téléphonie IP (Asterisk, configuré à la main)</td><td data-label="Ressources">2&nbsp;Go · 32&nbsp;Go</td><td data-label="Zone">LAN</td><td class="ok" data-label="Exposé">SIP/RTP</td></tr>
+                        <tr><td>101</td><td>Docker-EXT</td><td>LXC</td><td data-label="Rôle">Reverse proxy TLS, VPN WireGuard, applications web perso</td><td data-label="Ressources">4&nbsp;Go · 20&nbsp;Go</td><td data-label="Zone">LAN</td><td class="ok" data-label="Exposé">80/443 · 51820</td></tr>
+                        <tr><td>102</td><td>Docker</td><td>LXC</td><td data-label="Rôle">Supervision, Homarr, gestion Docker (Arcane)</td><td data-label="Ressources">6&nbsp;Go · 130&nbsp;Go</td><td data-label="Zone">LAN</td><td class="no" data-label="Exposé">LAN/VPN</td></tr>
+                        <tr><td>104</td><td>JELLYFIN</td><td>LXC</td><td data-label="Rôle">Serveur multimédia</td><td data-label="Ressources">8&nbsp;Go · 50&nbsp;Go</td><td data-label="Zone">LAN</td><td class="ok" data-label="Exposé">via proxy</td></tr>
+                        <tr><td>105</td><td>NEXTCLOUD</td><td>LXC</td><td data-label="Rôle">Cloud privé, visio, tableau blanc</td><td data-label="Ressources">4&nbsp;Go · 32&nbsp;Go + NFS</td><td data-label="Zone"><strong>OPT1 isolée</strong></td><td class="ok" data-label="Exposé">via proxy + TURN</td></tr>
+                        <tr><td>106</td><td>BUREAU</td><td>LXC</td><td data-label="Rôle">Bureau KDE Plasma dans le navigateur</td><td data-label="Ressources">8&nbsp;vCPU · 8&nbsp;Go</td><td data-label="Zone">LAN</td><td class="no" data-label="Exposé">LAN/VPN</td></tr>
+                        <tr><td>107</td><td>PBS</td><td>LXC</td><td data-label="Rôle">Proxmox Backup Server 4.2</td><td data-label="Ressources">8&nbsp;vCPU · 4&nbsp;Go</td><td data-label="Zone">LAN + VLAN70</td><td class="no" data-label="Exposé">LAN/VPN</td></tr>
+                        <tr><td>998</td><td>Admin</td><td>LXC</td><td data-label="Rôle">Poste d'administration et d'automatisation</td><td data-label="Ressources">4&nbsp;Go · 32&nbsp;Go</td><td data-label="Zone">LAN</td><td class="no" data-label="Exposé">Non</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -231,16 +237,16 @@
 
             <h3 class="hl-h3">Matrice des flux entre zones</h3>
             <div class="hl-table-wrap">
-                <table class="hl-table hl-matrix">
+                <table class="hl-table hl-matrix hl-table-cartes">
                     <thead>
-                        <tr><th>Source ↓ / Destination →</th><th>LAN</th><th>Cloud (OPT1)</th><th>Stockage (VLAN70)</th><th>Internet</th></tr>
+                        <tr><th scope="col">Source ↓ / Destination →</th><th scope="col">LAN</th><th scope="col">Cloud (OPT1)</th><th scope="col">Stockage (VLAN70)</th><th scope="col">Internet</th></tr>
                     </thead>
                     <tbody>
-                        <tr><th>Internet</th><td>80/443 → reverse proxy · VPN · SIP/RTP → IPBX</td><td>via reverse proxy · TURN</td><td class="no">Refusé</td><td>—</td></tr>
-                        <tr><th>VPN</th><td class="ok">Administration</td><td>via reverse proxy</td><td class="no">Refusé</td><td class="ok">Oui</td></tr>
-                        <tr><th>LAN</th><td class="ok">Oui</td><td>via reverse proxy</td><td>Hôte Proxmox et PBS seulement</td><td class="ok">Oui, filtré DNSBL</td></tr>
-                        <tr><th>Cloud (OPT1)</th><td class="no">Refusé</td><td>—</td><td class="no">Refusé (monté par l'hôte)</td><td class="ok">Oui</td></tr>
-                        <tr><th>Stockage</th><td class="no">Refusé</td><td class="no">Refusé</td><td>—</td><td class="no">Refusé</td></tr>
+                        <tr><th scope="row">Internet</th><td data-label="LAN">80/443 → reverse proxy · VPN · SIP/RTP → IPBX</td><td data-label="Cloud (OPT1)">via reverse proxy · TURN</td><td class="no" data-label="Stockage (VLAN70)">Refusé</td><td data-label="Internet">—</td></tr>
+                        <tr><th scope="row">VPN</th><td class="ok" data-label="LAN">Administration</td><td data-label="Cloud (OPT1)">via reverse proxy</td><td class="no" data-label="Stockage (VLAN70)">Refusé</td><td class="ok" data-label="Internet">Oui</td></tr>
+                        <tr><th scope="row">LAN</th><td class="ok" data-label="LAN">Oui</td><td data-label="Cloud (OPT1)">via reverse proxy</td><td data-label="Stockage (VLAN70)">Hôte Proxmox et PBS seulement</td><td class="ok" data-label="Internet">Oui, filtré DNSBL</td></tr>
+                        <tr><th scope="row">Cloud (OPT1)</th><td class="no" data-label="LAN">Refusé</td><td data-label="Cloud (OPT1)">—</td><td class="no" data-label="Stockage (VLAN70)">Refusé (monté par l'hôte)</td><td class="ok" data-label="Internet">Oui</td></tr>
+                        <tr><th scope="row">Stockage</th><td class="no" data-label="LAN">Refusé</td><td class="no" data-label="Cloud (OPT1)">Refusé</td><td data-label="Stockage (VLAN70)">—</td><td class="no" data-label="Internet">Refusé</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -249,20 +255,20 @@
         <!-- DNS et URL -->
         <section id="dns" class="section">
             <h2 class="section-title">DNS &amp; accès par URL</h2>
-            <p class="hl-intro">Chaque service a une <strong>adresse lisible</strong> en HTTPS, mais le DNS a <strong>deux vues</strong> : ce qui est public, et ce qui n'existe qu'en interne.</p>
+            <p class="hl-intro">Chaque service a une <strong>adresse lisible</strong> en HTTPS, mais le DNS a <strong>deux vues</strong>&nbsp;: ce qui est public, et ce qui n'existe qu'en interne.</p>
 
             <div class="hl-flows">
                 <div class="hl-flow hl-flow-ok">
-                    <h4><i class="fas fa-user-lock"></i> Console interne, depuis le LAN ou le VPN</h4>
+                    <h3><i class="fas fa-user-lock"></i> Console interne, depuis le LAN ou le VPN</h3>
                     <ol>
                         <li><b>Poste LAN / client VPN</b><span>demande <code>grafana.exemple.fr</code></span></li>
                         <li><b>Unbound (pfSense)</b><span>substitution locale → <code>192.168.1.101</code></span></li>
-                        <li><b>Reverse proxy</b><span>certificat wildcard valide · liste d'accès LAN + VPN : autorisé</span></li>
+                        <li><b>Reverse proxy</b><span>certificat wildcard valide · liste d'accès LAN + VPN&nbsp;: autorisé</span></li>
                         <li class="hl-end"><b>Grafana</b><span>accès accordé</span></li>
                     </ol>
                 </div>
                 <div class="hl-flow hl-flow-ko">
-                    <h4><i class="fas fa-user-secret"></i> La même console, depuis Internet</h4>
+                    <h3><i class="fas fa-user-secret"></i> La même console, depuis Internet</h3>
                     <ol>
                         <li><b>Inconnu sur Internet</b><span>demande <code>grafana.exemple.fr</code></span></li>
                         <li><b>DNS public</b><span>aucun enregistrement</span></li>
@@ -270,7 +276,7 @@
                     </ol>
                 </div>
                 <div class="hl-flow hl-flow-pub">
-                    <h4><i class="fas fa-globe"></i> Service public, depuis Internet</h4>
+                    <h3><i class="fas fa-globe"></i> Service public, depuis Internet</h3>
                     <ol>
                         <li><b>Utilisateur</b><span>demande <code>cloud.exemple.fr</code></span></li>
                         <li><b>DNS public</b><span>→ adresse publique</span></li>
@@ -282,22 +288,22 @@
             </div>
 
             <div class="hl-table-wrap">
-                <table class="hl-table">
+                <table class="hl-table hl-table-cartes">
                     <thead>
-                        <tr><th>Exemple d'adresse</th><th>Service</th><th>Visible depuis Internet</th><th>Certificat</th></tr>
+                        <tr><th scope="col">Exemple d'adresse</th><th scope="col">Service</th><th scope="col">Visible depuis Internet</th><th scope="col">Certificat</th></tr>
                     </thead>
                     <tbody>
-                        <tr><td><code>cloud.exemple.fr</code></td><td>Nextcloud (fichiers, agenda, visio)</td><td class="ok">Oui</td><td>Certificat dédié (HTTP-01)</td></tr>
-                        <tr><td><code>jelly.exemple.fr</code></td><td>Jellyfin</td><td class="ok">Oui</td><td>Certificat dédié (HTTP-01)</td></tr>
-                        <tr><td><code>proxmox.exemple.fr</code></td><td>Console Proxmox VE</td><td class="no">Non, LAN/VPN</td><td>Wildcard <code>*.exemple.fr</code> (DNS-01)</td></tr>
-                        <tr><td><code>pbs.exemple.fr</code></td><td>Proxmox Backup Server</td><td class="no">Non, LAN/VPN</td><td>Wildcard (DNS-01)</td></tr>
-                        <tr><td><code>grafana.exemple.fr</code></td><td>Supervision</td><td class="no">Non, LAN/VPN</td><td>Wildcard (DNS-01)</td></tr>
-                        <tr><td><code>wg.exemple.fr</code></td><td>Gestion du VPN</td><td class="no">Non, LAN/VPN</td><td>Wildcard (DNS-01)</td></tr>
-                        <tr><td><code>bureau.exemple.fr</code></td><td>Bureau KDE à distance</td><td class="no">Non, LAN/VPN</td><td>Wildcard (DNS-01)</td></tr>
+                        <tr><td><code>cloud.exemple.fr</code></td><td data-label="Service">Nextcloud (fichiers, agenda, visio)</td><td class="ok" data-label="Visible depuis Internet">Oui</td><td data-label="Certificat">Certificat dédié (HTTP-01)</td></tr>
+                        <tr><td><code>jelly.exemple.fr</code></td><td data-label="Service">Jellyfin</td><td class="ok" data-label="Visible depuis Internet">Oui</td><td data-label="Certificat">Certificat dédié (HTTP-01)</td></tr>
+                        <tr><td><code>proxmox.exemple.fr</code></td><td data-label="Service">Console Proxmox VE</td><td class="no" data-label="Visible depuis Internet">Non, LAN/VPN</td><td data-label="Certificat">Wildcard <code>*.exemple.fr</code> (DNS-01)</td></tr>
+                        <tr><td><code>pbs.exemple.fr</code></td><td data-label="Service">Proxmox Backup Server</td><td class="no" data-label="Visible depuis Internet">Non, LAN/VPN</td><td data-label="Certificat">Wildcard (DNS-01)</td></tr>
+                        <tr><td><code>grafana.exemple.fr</code></td><td data-label="Service">Supervision</td><td class="no" data-label="Visible depuis Internet">Non, LAN/VPN</td><td data-label="Certificat">Wildcard (DNS-01)</td></tr>
+                        <tr><td><code>wg.exemple.fr</code></td><td data-label="Service">Gestion du VPN</td><td class="no" data-label="Visible depuis Internet">Non, LAN/VPN</td><td data-label="Certificat">Wildcard (DNS-01)</td></tr>
+                        <tr><td><code>bureau.exemple.fr</code></td><td data-label="Service">Bureau KDE à distance</td><td class="no" data-label="Visible depuis Internet">Non, LAN/VPN</td><td data-label="Certificat">Wildcard (DNS-01)</td></tr>
                     </tbody>
                 </table>
             </div>
-            <p class="hl-note">Le vrai nom de domaine est remplacé par <code>exemple.fr</code>. Au total : 21 hôtes HTTPS, dont 14 consoles internes résolues par 15 substitutions Unbound.</p>
+            <p class="hl-note">Le vrai nom de domaine est remplacé par <code>exemple.fr</code>. Au total&nbsp;: 21 hôtes HTTPS, dont 14 consoles internes résolues par 15 substitutions Unbound.</p>
 
             <div class="hl-cards hl-cards-3">
                 <article class="hl-card">
@@ -310,7 +316,7 @@
                 </article>
                 <article class="hl-card">
                     <h3><i class="fas fa-filter"></i> Filtrage pour tous</h3>
-                    <p>Le même résolveur applique la <strong>DNSBL pfBlockerNG</strong> à tous les clients : LAN, bureau à distance et clients VPN.</p>
+                    <p>Le même résolveur applique la <strong>DNSBL pfBlockerNG</strong> à tous les clients&nbsp;: LAN, bureau à distance et clients VPN.</p>
                 </article>
             </div>
         </section>
@@ -318,16 +324,16 @@
         <!-- Sécurité -->
         <section id="securite" class="section">
             <h2 class="section-title">Sécurité</h2>
-            <p class="hl-intro">Une approche <strong>défense en profondeur</strong> : chaque couche part du principe que la précédente peut céder.</p>
+            <p class="hl-intro">Une approche <strong>défense en profondeur</strong>&nbsp;: chaque couche part du principe que la précédente peut céder.</p>
 
             <div class="hl-cards">
                 <article class="hl-card">
                     <h3><i class="fas fa-shield-alt"></i> Périmètre</h3>
-                    <p>pfSense virtualisé en <strong>refus par défaut</strong>. Seuls 80/443, le VPN, la VoIP et le TURN sont publiés. 121 règles organisées par zone.</p>
+                    <p>pfSense virtualisé en <strong>refus par défaut</strong>. Seuls 80/443, le VPN, la VoIP et le TURN sont publiés. 121&nbsp;règles organisées par zone.</p>
                 </article>
                 <article class="hl-card">
                     <h3><i class="fas fa-eye"></i> Détection et prévention</h3>
-                    <p><strong>Snort</strong> sur le WAN en <strong>mode blocage</strong> (Community + ET Open, politique « security »). Source bloquée 1 h, faux positifs gérés par SID. Pas de Snort sur le LAN, par choix : coût CPU élevé, gain nul.</p>
+                    <p><strong>Snort</strong> sur le WAN en <strong>mode blocage</strong> (Community + ET Open, politique «&nbsp;security&nbsp;»). Source bloquée 1&nbsp;h, faux positifs gérés par SID. Pas de Snort sur le LAN, par choix&nbsp;: coût CPU élevé, gain nul.</p>
                 </article>
                 <article class="hl-card">
                     <h3><i class="fas fa-user-slash"></i> Force brute</h3>
@@ -335,7 +341,7 @@
                 </article>
                 <article class="hl-card">
                     <h3><i class="fas fa-ban"></i> Réputation et DNS</h3>
-                    <p><strong>pfBlockerNG</strong> : listes d'IP mises à jour chaque jour, et <strong>DNSBL d'environ 352 000 domaines</strong> (publicité, malware, phishing : HaGeZi TIF, Phishing Army, URLhaus).</p>
+                    <p><strong>pfBlockerNG</strong>&nbsp;: listes d'IP mises à jour chaque jour, et <strong>DNSBL d'environ 352&nbsp;000&nbsp;domaines</strong> (publicité, malware, phishing&nbsp;: HaGeZi TIF, Phishing Army, URLhaus).</p>
                 </article>
                 <article class="hl-card">
                     <h3><i class="fas fa-project-diagram"></i> Segmentation</h3>
@@ -343,62 +349,62 @@
                 </article>
                 <article class="hl-card">
                     <h3><i class="fas fa-lock"></i> Accès distant</h3>
-                    <p><strong>WireGuard</strong> (5 pairs). Aucune console n'est exposée : liste d'accès <code>LAN + VPN</code> puis <code>deny all</code> sur le reverse proxy.</p>
+                    <p><strong>WireGuard</strong> (5 pairs). Aucune console n'est exposée&nbsp;: liste d'accès <code>LAN + VPN</code> puis <code>deny all</code> sur le reverse proxy.</p>
                 </article>
                 <article class="hl-card">
                     <h3><i class="fas fa-box"></i> Isolation</h3>
-                    <p><strong>LXC non privilégiés</strong> à 100 %, montages en <strong>lecture seule</strong> quand le service ne fait que lire, bases de données jamais exposées.</p>
+                    <p><strong>LXC non privilégiés</strong> à 100&nbsp;%, montages en <strong>lecture seule</strong> quand le service ne fait que lire, bases de données jamais exposées.</p>
                 </article>
                 <article class="hl-card">
                     <h3><i class="fas fa-key"></i> TLS partout</h3>
-                    <p>Let's Encrypt, clés <strong>ECDSA P-384</strong>, HTTPS forcé et « Block common exploits » sur les 21 hôtes, HSTS sur Nextcloud.</p>
+                    <p>Let's Encrypt, clés <strong>ECDSA P-384</strong>, HTTPS forcé et «&nbsp;Block common exploits&nbsp;» sur les 21 hôtes, HSTS sur Nextcloud.</p>
                 </article>
                 <article class="hl-card">
                     <h3><i class="fas fa-bug"></i> Gestion des vulnérabilités</h3>
-                    <p>Faille PHP critique (oct. 2026) : inventaire, priorisation, <strong>répétition sur un clone</strong> de la production, sauvegarde, tests avant/après. La répétition a révélé une régression <strong>avant</strong> la production.</p>
+                    <p>Faille PHP critique (oct. 2026)&nbsp;: inventaire, priorisation, <strong>répétition sur un clone</strong> de la production, sauvegarde, tests avant/après. La répétition a révélé une régression <strong>avant</strong> la production.</p>
                 </article>
             </div>
 
-            <h3 class="hl-h3">pfBlockerNG sur 24 heures</h3>
+            <h3 class="hl-h3">pfBlockerNG sur 24&nbsp;heures</h3>
             <div class="homelab-stats hl-stats">
-                <div><b>≈ 102 000</b><span>connexions malveillantes bloquées</span></div>
+                <div><b>≈&nbsp;102&nbsp;000</b><span>connexions malveillantes bloquées</span></div>
                 <div><b>899</b><span>adresses IP différentes</span></div>
-                <div><b>5 806</b><span>requêtes vers des domaines pub / pistage bloquées</span></div>
-                <div><b>≈ 352 000</b><span>domaines dans les listes de blocage</span></div>
+                <div><b>5&nbsp;806</b><span>requêtes vers des domaines pub / pistage bloquées</span></div>
+                <div><b>≈&nbsp;352&nbsp;000</b><span>domaines dans les listes de blocage</span></div>
             </div>
-            <p class="hl-note">Sources principales des blocages : Spamhaus DROP, CINS Army, ET Block, ISC, Maltrail. Relevé du tableau de bord Grafana pfBlockerNG.</p>
+            <p class="hl-note">Sources principales des blocages&nbsp;: Spamhaus DROP, CINS Army, ET Block, ISC, Maltrail. Relevé du tableau de bord Grafana pfBlockerNG.</p>
         </section>
 
         <!-- Administration -->
         <section id="administration" class="section">
             <h2 class="section-title">Administration &amp; comptes</h2>
-            <p class="hl-intro">Le lab est exploité comme un petit SI : des <strong>utilisateurs réels</strong>, des comptes de service limités et des mises à jour suivies.</p>
+            <p class="hl-intro">Le lab est exploité comme un petit SI&nbsp;: des <strong>utilisateurs réels</strong>, des comptes de service limités et des mises à jour suivies.</p>
 
             <div class="hl-cards">
                 <article class="hl-card hl-card-admin">
                     <h3><i class="fas fa-users"></i> Comptes et groupes</h3>
                     <ul>
-                        <li>Comptes <strong>créés à la main</strong>, répartis en deux groupes : <strong>admin</strong> et <strong>famille</strong></li>
-                        <li><strong>Nextcloud</strong> : <strong>quota d'environ 100 Go</strong> par compte (fichiers, agenda, Deck, Talk, tableau blanc)</li>
-                        <li><strong>Jellyfin</strong> : comptes individuels, nombre de lectures simultanées limité</li>
+                        <li>Comptes <strong>créés à la main</strong>, répartis en deux groupes&nbsp;: <strong>admin</strong> et <strong>famille</strong></li>
+                        <li><strong>Nextcloud</strong>&nbsp;: <strong>quota d'environ 100&nbsp;Go</strong> par compte (fichiers, agenda, Deck, Talk, tableau blanc)</li>
+                        <li><strong>Jellyfin</strong>&nbsp;: comptes individuels, nombre de lectures simultanées limité</li>
                         <li><strong>Politique de mots de passe imposée</strong>, gestionnaire de mots de passe auto-hébergé dans Nextcloud</li>
-                        <li><strong>VPN</strong> : 5 pairs WireGuard, un par appareil</li>
+                        <li><strong>VPN</strong>&nbsp;: 5 pairs WireGuard, un par appareil</li>
                     </ul>
                 </article>
                 <article class="hl-card hl-card-admin">
                     <h3><i class="fas fa-user-cog"></i> Comptes de service et jetons</h3>
                     <ul>
-                        <li>Proxmox → PBS : <strong>jeton API</strong> limité au rôle <em>DatastoreAdmin</em>, sur un seul datastore</li>
-                        <li>Tableau de bord : un autre jeton <strong>en lecture seule</strong> (<em>Audit</em>), via un relais qui n'expose que quelques routes GET</li>
-                        <li>Supervision Proxmox : compte <strong>en lecture seule</strong></li>
+                        <li>Proxmox → PBS&nbsp;: <strong>jeton API</strong> limité au rôle <em>DatastoreAdmin</em>, sur un seul datastore</li>
+                        <li>Tableau de bord&nbsp;: un autre jeton <strong>en lecture seule</strong> (<em>Audit</em>), via un relais qui n'expose que quelques routes GET</li>
+                        <li>Supervision Proxmox&nbsp;: compte <strong>en lecture seule</strong></li>
                         <li>Secrets dans des fichiers <code>.env</code> / <code>secrets/</code>, hors des fichiers compose</li>
                     </ul>
                 </article>
                 <article class="hl-card hl-card-admin">
                     <h3><i class="fas fa-cloud"></i> Nextcloud administré</h3>
                     <ul>
-                        <li>Pile Docker : application, MariaDB, Redis, ClamAV, notify_push, Talk HPB + coturn, tableau blanc</li>
-                        <li>Avertissements de l'administration traités : index de base manquants, cache distribué, fenêtre de maintenance</li>
+                        <li>Pile Docker&nbsp;: application, MariaDB, Redis, ClamAV, notify_push, Talk HPB + coturn, tableau blanc</li>
+                        <li>Avertissements de l'administration traités&nbsp;: index de base manquants, cache distribué, fenêtre de maintenance</li>
                         <li>Tâches de fond en <strong>cron système</strong>, aperçus générés la nuit</li>
                         <li>N'écoute que sur son IP de zone, données sur NFS montées par l'hôte</li>
                     </ul>
@@ -406,18 +412,18 @@
                 <article class="hl-card hl-card-admin">
                     <h3><i class="fas fa-sync-alt"></i> Conteneurs et mises à jour</h3>
                     <ul>
-                        <li><strong>Arcane</strong> : gestion centralisée des conteneurs de tous les CT, avec un agent par CT</li>
+                        <li><strong>Arcane</strong>&nbsp;: gestion centralisée des conteneurs de tous les CT, avec un agent par CT</li>
                         <li>Mises à jour Proxmox et images Docker notifiées sur un <strong>canal dédié</strong></li>
-                        <li>Avant chaque mise à jour risquée : <strong>sauvegarde + snapshot</strong></li>
-                        <li><strong>Homarr</strong> : page d'accueil du lab avec l'état des services</li>
+                        <li>Avant chaque mise à jour risquée&nbsp;: <strong>sauvegarde + snapshot</strong></li>
+                        <li><strong>Homarr</strong>&nbsp;: page d'accueil du lab avec l'état des services</li>
                     </ul>
                 </article>
                 <article class="hl-card hl-card-admin">
                     <h3><i class="fas fa-robot"></i> Automatisation</h3>
                     <ul>
-                        <li>Jellyfin : <strong>badges VO / VF</strong> injectés par le reverse proxy, à partir de l'API</li>
+                        <li>Jellyfin&nbsp;: <strong>badges VO / VF</strong> injectés par le reverse proxy, à partir de l'API</li>
                         <li><strong>145 collections</strong> de sagas créées chaque nuit (TMDB + règles), sans jamais rien supprimer</li>
-                        <li>Coupure des lectures en pause depuis plus de 2 h, pour libérer le transcodage</li>
+                        <li>Coupure des lectures en pause depuis plus de 2&nbsp;h, pour libérer le transcodage</li>
                         <li>Script d'inventaire en lecture seule de toute l'infrastructure</li>
                     </ul>
                 </article>
@@ -427,7 +433,7 @@
                         <li>Environ <strong>30 à 40 utilisateurs</strong> au total, serveurs de jeux compris</li>
                         <li><strong>Support par tickets sur Discord</strong></li>
                         <li>Aucun incident causé par un utilisateur à ce jour</li>
-                        <li>MFA : prévue d'un seul coup avec le <strong>SSO</strong>, plutôt que service par service</li>
+                        <li>MFA&nbsp;: prévue d'un seul coup avec le <strong>SSO</strong>, plutôt que service par service</li>
                     </ul>
                 </article>
                 <article class="hl-card hl-card-admin">
@@ -450,7 +456,7 @@
                 <article class="hl-card hl-card-admin">
                     <h3><i class="fas fa-tools"></i> Accès d'administration</h3>
                     <ul>
-                        <li>Consoles Proxmox, PBS, Grafana, Arcane, VPN : <strong>LAN/VPN uniquement</strong></li>
+                        <li>Consoles Proxmox, PBS, Grafana, Arcane, VPN&nbsp;: <strong>LAN/VPN uniquement</strong></li>
                         <li>Poste d'administration dédié (CT 998), sans aucune exposition</li>
                         <li>Accès console de secours par l'hyperviseur si pfSense ne répond plus</li>
                         <li>Le bureau à distance remplace Guacamole, pour réduire la surface exposée</li>
@@ -462,7 +468,7 @@
         <!-- Sauvegardes -->
         <section id="sauvegardes" class="section">
             <h2 class="section-title">Sauvegardes</h2>
-            <p class="hl-intro"><strong>Proxmox Backup Server</strong> : sauvegardes incrémentales et dédupliquées, en deux copies. Environ 2 To sauvegardés n'occupent qu'environ <strong>216 Go</strong>, et une nuit complète prend environ 10 minutes.</p>
+            <p class="hl-intro"><strong>Proxmox Backup Server</strong>&nbsp;: sauvegardes incrémentales et dédupliquées, en deux copies. Environ 2&nbsp;To sauvegardés n'occupent qu'environ <strong>216&nbsp;Go</strong>, et une nuit complète prend environ 10&nbsp;minutes.</p>
 
             <div class="hl-pipeline" role="img" aria-label="Chaîne de sauvegarde : machines, puis PBS, puis datastore Buffalo (copie 1), puis datastore disque local (copie 2), puis copie hors site prévue.">
                 <div class="hl-step">
@@ -486,7 +492,7 @@
                 <div class="hl-step hl-step-copy">
                     <i class="fas fa-hdd"></i>
                     <b>Copie 2 ·&nbsp;«&nbsp;hdd&nbsp;»</b>
-                    <span>disque local 2 To</span>
+                    <span>disque local 2&nbsp;To</span>
                 </div>
                 <div class="hl-link hl-link-todo"><span>prévu</span></div>
                 <div class="hl-step hl-step-todo">
@@ -498,12 +504,12 @@
 
             <div class="hl-split">
                 <div>
-                    <h3 class="hl-h3 hl-h3-tight"><i class="far fa-clock"></i> Une journée de sauvegarde</h3>
+                    <h3 class="hl-h3 hl-h3-tight"><i class="fas fa-clock"></i> Une journée de sauvegarde</h3>
                     <ul class="hl-schedule">
                         <li><time>01:00</time> Sauvegarde de toutes les machines, sauf le PBS lui-même</li>
-                        <li><time>02:30</time> Rétention sur « buffalo » : 7 quotidiennes · 4 hebdo · 6 mensuelles</li>
+                        <li><time>02:30</time> Rétention sur «&nbsp;buffalo&nbsp;»&nbsp;: 7 quotidiennes · 4 hebdo · 6 mensuelles</li>
                         <li><time>04:00</time> Synchronisation buffalo → hdd, sans propager les suppressions</li>
-                        <li><time>05:30</time> Rétention sur « hdd », même politique</li>
+                        <li><time>05:30</time> Rétention sur «&nbsp;hdd&nbsp;», même politique</li>
                         <li><time>12:00</time> Nettoyage des blocs qui ne sont plus utilisés</li>
                         <li><time>Dim. 03:00</time> Sauvegarde du PBS lui-même sur le disque local</li>
                         <li><time>Dim. 06:00</time> Vérification d'intégrité des deux datastores</li>
@@ -513,14 +519,14 @@
                 <div>
                     <h3 class="hl-h3 hl-h3-tight"><i class="fas fa-tasks"></i> Règle 3-2-1-0</h3>
                     <ul class="hl-todo">
-                        <li class="done"><b>3 copies</b> : production + « buffalo » + « hdd »</li>
-                        <li class="done"><b>2 supports</b> : NAS en RAID + disque local</li>
-                        <li class="todo"><b>1 copie hors site</b> : pas encore, c'est la prochaine étape</li>
-                        <li class="done"><b>0 erreur</b> : vérification automatique chaque semaine</li>
+                        <li class="done"><b>3&nbsp;copies</b>&nbsp;: production + «&nbsp;buffalo&nbsp;» + «&nbsp;hdd&nbsp;»</li>
+                        <li class="done"><b>2 supports</b>&nbsp;: NAS en RAID + disque local</li>
+                        <li class="todo"><b>1 copie hors site</b>&nbsp;: pas encore, c'est la prochaine étape</li>
+                        <li class="done"><b>0 erreur</b>&nbsp;: vérification automatique chaque semaine</li>
                     </ul>
                     <ul class="featured-list hl-mt">
-                        <li><i class="fas fa-undo"></i> <strong>Restauration testée</strong> : conteneur complet restauré sous un nouvel ID, démarré, vérifié, puis supprimé.</li>
-                        <li><i class="fas fa-puzzle-piece"></i> <strong>Défi technique</strong> : PBS en conteneur non privilégié avec son datastore sur un NAS NFS. Solution : une image ext4 sur le NAS, montée en loop par l'hôte.</li>
+                        <li><i class="fas fa-undo"></i> <strong>Restauration testée</strong>&nbsp;: conteneur complet restauré sous un nouvel ID, démarré, vérifié, puis supprimé.</li>
+                        <li><i class="fas fa-puzzle-piece"></i> <strong>Défi technique</strong>&nbsp;: PBS en conteneur non privilégié avec son datastore sur un NAS NFS. Solution&nbsp;: une image ext4 sur le NAS, montée en loop par l'hôte.</li>
                     </ul>
                 </div>
             </div>
@@ -532,7 +538,7 @@
 
             <div class="hl-mon">
                 <div class="hl-mon-col">
-                    <h4>Sources</h4>
+                    <h3>Sources</h3>
                     <span>Hôte Proxmox · node-exporter</span>
                     <span>Invités · API Proxmox (lecture seule)</span>
                     <span>NAS · SNMP / node-exporter</span>
@@ -541,27 +547,27 @@
                 </div>
                 <div class="hl-mon-arrow">→</div>
                 <div class="hl-mon-col">
-                    <h4>Collecte</h4>
-                    <span><b>Prometheus</b> · métriques, 30 jours</span>
-                    <span><b>Alloy → Loki</b> · journaux, 14 jours</span>
+                    <h3>Collecte</h3>
+                    <span><b>Prometheus</b> · métriques, 30&nbsp;jours</span>
+                    <span><b>Alloy → Loki</b> · journaux, 14&nbsp;jours</span>
                 </div>
                 <div class="hl-mon-arrow">→</div>
                 <div class="hl-mon-col">
-                    <h4>Grafana</h4>
+                    <h3>Grafana</h3>
                     <span>Vue d'ensemble du lab</span>
                     <span>Proxmox · hôte · pfSense</span>
                     <span>pfBlockerNG · Sécurité (Snort)</span>
                 </div>
                 <div class="hl-mon-arrow">→</div>
                 <div class="hl-mon-col hl-mon-alert">
-                    <h4><i class="fas fa-bell"></i> Téléphone (ntfy)</h4>
+                    <h3><i class="fas fa-bell"></i> Téléphone (ntfy)</h3>
                     <span>1 · Alertes supervision et sécurité</span>
                     <span>2 · Échecs de sauvegarde</span>
                     <span>3 · Mises à jour disponibles</span>
                 </div>
             </div>
             <ul class="featured-list hl-mt">
-                <li><i class="fas fa-language"></i> Chaque alerte est <strong>rédigée en français</strong> : résumé, ce qui se passe, action recommandée et lien direct vers le bon tableau de bord.</li>
+                <li><i class="fas fa-language"></i> Chaque alerte est <strong>rédigée en français</strong>&nbsp;: résumé, ce qui se passe, action recommandée et lien direct vers le bon tableau de bord.</li>
                 <li><i class="fas fa-code"></i> Les règles d'alerte sont <strong>écrites sous forme de code</strong> (YAML versionnable).</li>
                 <li><i class="fas fa-compress"></i> Les alertes Snort sont regroupées et les scans web banals exclus, pour éviter la <strong>fatigue d'alerte</strong>.</li>
                 <li><i class="fas fa-plug"></i> Avant cette pile, j'utilisais Beszel. J'ai développé un <a href="https://github.com/Lightshadow02/baszel-snmp-bridge" target="_blank" rel="noopener">pont SNMP</a> pour y remonter les NAS.</li>
@@ -569,13 +575,13 @@
 
             <h3 class="hl-h3">Matériel</h3>
             <div class="hl-table-wrap">
-                <table class="hl-table">
+                <table class="hl-table hl-table-fiche">
                     <tbody>
-                        <tr><th>Processeur</th><td>AMD Ryzen 9 5900X · 12 cœurs / 24 threads</td></tr>
-                        <tr><th>Mémoire</th><td>96 Go DDR4</td></tr>
-                        <tr><th>Stockage</th><td>NVMe Samsung 990 EVO 2 To (VM et conteneurs, LVM-thin) · HDD 2 To (seconde copie des sauvegardes)</td></tr>
-                        <tr><th>Réseau</th><td>2 ports 1 GbE : un pour le WAN, un dédié au stockage</td></tr>
-                        <tr><th>NAS</th><td>NAS médias 22 To (NFS v4.1) · Buffalo TeraStation 11,6 To (NFS v3)</td></tr>
+                        <tr><th scope="row">Processeur</th><td>AMD Ryzen 9 5900X · 12&nbsp;cœurs / 24&nbsp;threads</td></tr>
+                        <tr><th scope="row">Mémoire</th><td>96&nbsp;Go DDR4</td></tr>
+                        <tr><th scope="row">Stockage</th><td>NVMe Samsung 990 EVO 2&nbsp;To (VM et conteneurs, LVM-thin) · HDD 2&nbsp;To (seconde copie des sauvegardes)</td></tr>
+                        <tr><th scope="row">Réseau</th><td>2 ports 1&nbsp;GbE&nbsp;: un pour le WAN, un dédié au stockage</td></tr>
+                        <tr><th scope="row">NAS</th><td>NAS médias 22&nbsp;To (NFS v4.1) · Buffalo TeraStation 11,6&nbsp;To (NFS v3)</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -586,78 +592,78 @@
             <h2 class="section-title">Historique &amp; leçons</h2>
 
             <ol class="hl-timeline">
-                <li><span>2021</span><p>Raspberry Pi : premiers services, en 1<sup>re</sup> année de BTS.</p></li>
-                <li><span>2022</span><p>PC Intel Core i5 sous Hyper-V : premier vrai serveur. Époque des serveurs de jeux (PokéStream) en machines virtuelles, avec une console par VM à gérer.</p></li>
-                <li><span>2023</span><p>Passage à Proxmox VE, puis au serveur Ryzen 9 : aucune perte de performance, contrairement à ce qu'on m'annonçait, et les conteneurs LXC consomment bien moins que des VM.</p></li>
-                <li><span>2024–2026</span><p>Docker et Pterodactyl : les serveurs de jeux se gèrent depuis une interface web. Puis pfSense, Proxmox Backup Server (adopté par veille technologique) et supervision Grafana.</p></li>
-                <li><span>Oct.–nov. 2026</span><p>Beszel → Prometheus/Grafana/Loki, SMB → NFS, vzdump → PBS avec seconde copie, Guacamole → bureau KDE, DNSBL anti-malware. Panne d'un NAS : remplacé par un serveur Debian.</p></li>
+                <li><span>2021</span><p>Raspberry Pi&nbsp;: premiers services, en 1<sup>re</sup> année de BTS.</p></li>
+                <li><span>2022</span><p>PC Intel Core i5 sous Hyper-V&nbsp;: premier vrai serveur. Époque des serveurs de jeux (PokéStream) en machines virtuelles, avec une console par VM à gérer.</p></li>
+                <li><span>2023</span><p>Passage à Proxmox VE, puis au serveur Ryzen 9&nbsp;: aucune perte de performance, contrairement à ce qu'on m'annonçait, et les conteneurs LXC consomment bien moins que des VM.</p></li>
+                <li><span>2024–2026</span><p>Docker et Pterodactyl&nbsp;: les serveurs de jeux se gèrent depuis une interface web. Puis pfSense, Proxmox Backup Server (adopté par veille technologique) et supervision Grafana.</p></li>
+                <li><span>Oct.–nov. 2026</span><p>Beszel → Prometheus/Grafana/Loki, SMB → NFS, vzdump → PBS avec seconde copie, Guacamole → bureau KDE, DNSBL anti-malware. Panne d'un NAS&nbsp;: remplacé par un serveur Debian.</p></li>
             </ol>
 
             <h3 class="hl-h3">Incidents et ce que j'en ai appris</h3>
             <article class="hl-incident">
                 <div class="hl-incident-head">
                     <span class="hl-incident-tag">Incident majeur · novembre 2026</span>
-                    <h4><i class="fas fa-skull-crossbones"></i> Le NAS médias meurt : panne du processeur</h4>
+                    <h4 class="hl-incident-title"><i class="fas fa-skull-crossbones"></i> Le NAS médias meurt&nbsp;: panne du processeur</h4>
                 </div>
                 <div class="hl-incident-body">
                     <div>
-                        <h5>Ce qui s'est passé</h5>
-                        <p>Le NAS qui stockait toute la bibliothèque multimédia s'est arrêté net : son <strong>processeur a lâché</strong>, la machine était irrécupérable. Comme toutes ces données étaient sur <strong>un seul NAS</strong>, Jellyfin et ses utilisateurs étaient coupés.</p>
+                        <h5 class="hl-incident-sub">Ce qui s'est passé</h5>
+                        <p>Le NAS qui stockait toute la bibliothèque multimédia s'est arrêté net&nbsp;: son <strong>processeur a lâché</strong>, la machine était irrécupérable. Comme toutes ces données étaient sur <strong>un seul NAS</strong>, Jellyfin et ses utilisateurs étaient coupés.</p>
                     </div>
                     <div>
-                        <h5>Ce que j'ai fait</h5>
-                        <p>J'ai sorti les disques et je les ai remontés sur un <strong>ancien PC passé sous Debian</strong>, en <strong>montant directement les partitions</strong>. Ce PC est devenu le nouveau NAS : partage <strong>NFS</strong>, sécurité refaite, et aucune donnée perdue.</p>
+                        <h5 class="hl-incident-sub">Ce que j'ai fait</h5>
+                        <p>J'ai sorti les disques et je les ai remontés sur un <strong>ancien PC passé sous Debian</strong>, en <strong>montant directement les partitions</strong>. Ce PC est devenu le nouveau NAS&nbsp;: partage <strong>NFS</strong>, sécurité refaite, et aucune donnée perdue.</p>
                     </div>
                     <div>
-                        <h5>Ce que j'en retiens</h5>
-                        <p>Un NAS unique est un <strong>point unique de défaillance</strong>. Les sauvegardes PBS protègent les machines, mais pas une bibliothèque de 22 To. Je sais maintenant <strong>récupérer des disques hors de leur boîtier d'origine</strong>, et la redondance du stockage est passée dans la to-do list.</p>
+                        <h5 class="hl-incident-sub">Ce que j'en retiens</h5>
+                        <p>Un NAS unique est un <strong>point unique de défaillance</strong>. Les sauvegardes PBS protègent les machines, mais pas une bibliothèque de 22&nbsp;To. Je sais maintenant <strong>récupérer des disques hors de leur boîtier d'origine</strong>, et la redondance du stockage est passée dans la to-do list.</p>
                     </div>
                 </div>
             </article>
             <div class="hl-cards">
                 <article class="hl-card">
                     <h3><i class="fas fa-layer-group"></i> Trop de versions majeures</h3>
-                    <p>Proxmox installé en 6.4, puis mis à jour version majeure après version majeure jusqu'en 8.x : l'installation s'est <strong>corrompue trois fois</strong>. <strong>Leçon</strong> : une montée de version majeure se prépare (sauvegarde, notes de version), et une réinstallation propre vaut parfois mieux qu'une pile de mises à jour.</p>
+                    <p>Proxmox installé en 6.4, puis mis à jour version majeure après version majeure jusqu'en 8.x&nbsp;: l'installation s'est <strong>corrompue trois fois</strong>. <strong>Leçon</strong>&nbsp;: une montée de version majeure se prépare (sauvegarde, notes de version), et une réinstallation propre vaut parfois mieux qu'une pile de mises à jour.</p>
                 </article>
                 <article class="hl-card">
                     <h3><i class="fas fa-microchip"></i> La carte graphique non reconnue</h3>
-                    <p>À l'installation sur le Ryzen 9, la petite carte NVIDIA n'était <strong>pas prise en charge nativement</strong> par Proxmox. J'ai dû adapter moi-même son pilote pour retrouver un affichage. <strong>Leçon</strong> : vérifier la compatibilité matérielle avant de migrer.</p>
+                    <p>À l'installation sur le Ryzen 9, la petite carte NVIDIA n'était <strong>pas prise en charge nativement</strong> par Proxmox. J'ai dû adapter moi-même son pilote pour retrouver un affichage. <strong>Leçon</strong>&nbsp;: vérifier la compatibilité matérielle avant de migrer.</p>
                 </article>
                 <article class="hl-card">
                     <h3><i class="fas fa-ban"></i> Snort trop zélé</h3>
-                    <p>En mode blocage, Snort a aussi <strong>bloqué mes propres fournisseurs</strong>, depuis le réseau local. Résultat : des services coupés sans raison apparente. <strong>Leçon</strong> : un IPS se règle dans la durée, avec une liste blanche et des suppressions ciblées.</p>
+                    <p>En mode blocage, Snort a aussi <strong>bloqué mes propres fournisseurs</strong>, depuis le réseau local. Résultat&nbsp;: des services coupés sans raison apparente. <strong>Leçon</strong>&nbsp;: un IPS se règle dans la durée, avec une liste blanche et des suppressions ciblées.</p>
                 </article>
                 <article class="hl-card">
                     <h3><i class="fas fa-cloud"></i> Nextcloud cassé par les mises à jour</h3>
-                    <p>Plusieurs mises à jour de Nextcloud ont cassé le service. Avec du recul, le problème venait surtout de <strong>mises à jour trop espacées</strong>, qui faisaient sauter plusieurs versions d'un coup. <strong>Leçon</strong> : des mises à jour petites et régulières.</p>
+                    <p>Plusieurs mises à jour de Nextcloud ont cassé le service. Avec du recul, le problème venait surtout de <strong>mises à jour trop espacées</strong>, qui faisaient sauter plusieurs versions d'un coup. <strong>Leçon</strong>&nbsp;: des mises à jour petites et régulières.</p>
                 </article>
                 <article class="hl-card">
                     <h3><i class="fas fa-satellite-dish"></i> WireGuard et l'UDP</h3>
-                    <p>WireGuard ne fonctionne qu'en <strong>UDP</strong> : certains réseaux le bloquent, et il ne signale pas d'erreur aussi clairement qu'un VPN en TCP. On peut croire être connecté alors que rien ne passe. <strong>Leçon</strong> : toujours vérifier que le tunnel transporte vraiment du trafic.</p>
+                    <p>WireGuard ne fonctionne qu'en <strong>UDP</strong>&nbsp;: certains réseaux le bloquent, et il ne signale pas d'erreur aussi clairement qu'un VPN en TCP. On peut croire être connecté alors que rien ne passe. <strong>Leçon</strong>&nbsp;: toujours vérifier que le tunnel transporte vraiment du trafic.</p>
                 </article>
                 <article class="hl-card">
                     <h3><i class="fas fa-eye-slash"></i> Sept jours sans journaux</h3>
-                    <p>Une commande d'arrêt trop large sur pfSense avait aussi stoppé <code>syslogd</code>. Le filtrage continuait, mais plus rien n'était journalisé. <strong>Leçon : superviser la supervision</strong>. L'absence de données est un signal.</p>
+                    <p>Une commande d'arrêt trop large sur pfSense avait aussi stoppé <code>syslogd</code>. Le filtrage continuait, mais plus rien n'était journalisé. <strong>Leçon&nbsp;: superviser la supervision</strong>. L'absence de données est un signal.</p>
                 </article>
                 <article class="hl-card">
                     <h3><i class="fas fa-exclamation-triangle"></i> Faux positif Snort</h3>
-                    <p>Snort en blocage avait classé un serveur Google comme scanner. <strong>Leçon</strong> : un IPS en blocage exige une procédure de faux positifs. On supprime la règle précise, sans désactiver la protection.</p>
+                    <p>Snort en blocage avait classé un serveur Google comme scanner. <strong>Leçon</strong>&nbsp;: un IPS en blocage exige une procédure de faux positifs. On supprime la règle précise, sans désactiver la protection.</p>
                 </article>
                 <article class="hl-card">
                     <h3><i class="fas fa-user-shield"></i> PBS et conteneur non privilégié</h3>
-                    <p>Permissions NFS incompatibles avec l'UID décalé du conteneur. Solution : une image ext4 sur le NAS, montée en loop par l'hôte. <strong>Leçon</strong> : comprendre le mapping d'UID plutôt que céder au mode privilégié.</p>
+                    <p>Permissions NFS incompatibles avec l'UID décalé du conteneur. Solution&nbsp;: une image ext4 sur le NAS, montée en loop par l'hôte. <strong>Leçon</strong>&nbsp;: comprendre le mapping d'UID plutôt que céder au mode privilégié.</p>
                 </article>
                 <article class="hl-card">
                     <h3><i class="fas fa-network-wired"></i> SMB peu fiable</h3>
-                    <p>Migration de tous les montages en NFS sur un réseau dédié, et un script qui fait attendre le démarrage des invités tant que les montages ne sont pas prêts. <strong>Leçon</strong> : gérer l'ordre de démarrage.</p>
+                    <p>Migration de tous les montages en NFS sur un réseau dédié, et un script qui fait attendre le démarrage des invités tant que les montages ne sont pas prêts. <strong>Leçon</strong>&nbsp;: gérer l'ordre de démarrage.</p>
                 </article>
                 <article class="hl-card">
                     <h3><i class="fas fa-snowflake"></i> pfSense qui se figeait</h3>
-                    <p>Le pare-feu virtualisé se figeait régulièrement, et tout le lab perdait Internet. <strong>Leçon</strong> : un routeur virtualisé est un point critique. Il faut garder un accès console de secours par l'hyperviseur.</p>
+                    <p>Le pare-feu virtualisé se figeait régulièrement, et tout le lab perdait Internet. <strong>Leçon</strong>&nbsp;: un routeur virtualisé est un point critique. Il faut garder un accès console de secours par l'hyperviseur.</p>
                 </article>
                 <article class="hl-card">
-                    <h3><i class="fas fa-file-export"></i> Un <code>mv</code> de 4 To</h3>
-                    <p>Renommer un fichier entre deux montages du même export NFS a lancé une copie octet par octet. <strong>Leçon</strong> : pour le noyau, deux points de montage sont deux systèmes de fichiers.</p>
+                    <h3><i class="fas fa-file-export"></i> Un <code>mv</code> de 4&nbsp;To</h3>
+                    <p>Renommer un fichier entre deux montages du même export NFS a lancé une copie octet par octet. <strong>Leçon</strong>&nbsp;: pour le noyau, deux points de montage sont deux systèmes de fichiers.</p>
                 </article>
             </div>
         </section>
@@ -685,25 +691,25 @@
                         <li class="done">Zone isolée pour le cloud, réseau de stockage dédié</li>
                         <li class="done">VPN WireGuard, reverse proxy TLS avec listes d'accès</li>
                         <li class="done">DNS split-horizon avec DNSSEC, certificat wildcard</li>
-                        <li class="done">PBS : deux copies, vérification, restauration testée</li>
+                        <li class="done">PBS&nbsp;: deux copies, vérification, restauration testée</li>
                         <li class="done">Supervision Prometheus · Grafana · Loki, alertes en français</li>
                         <li class="doing">Accélération GPU (NVENC) pour Jellyfin <em>en cours</em></li>
-                        <li class="doing">Durcissement continu : accès admin, mises à jour, revue des comptes <em>en cours</em></li>
-                        <li class="todo"><b>SIEM</b> : passer de la centralisation à la détection (corrélation, tableau de bord SOC)</li>
+                        <li class="doing">Durcissement continu&nbsp;: accès admin, mises à jour, revue des comptes <em>en cours</em></li>
+                        <li class="todo"><b>SIEM</b>&nbsp;: passer de la centralisation à la détection (corrélation, tableau de bord SOC)</li>
                         <li class="doing"><b>SSO + MFA</b> devant Nextcloud, Proxmox et pfSense (OIDC) <em>en cours</em></li>
-                        <li class="todo"><b>Redondance du stockage</b> : ne plus dépendre d'un seul NAS (leçon de la panne de novembre)</li>
+                        <li class="todo"><b>Redondance du stockage</b>&nbsp;: ne plus dépendre d'un seul NAS (leçon de la panne de novembre)</li>
                         <li class="todo">Copie de sauvegarde <b>hors site</b> (règle 3-2-1 complète)</li>
                         <li class="todo"><b>DMZ</b> séparée de l'administration</li>
                         <li class="todo">Alerte en cas d'<b>absence de journaux</b> pfSense</li>
                         <li class="todo">Filtrage <b>GeoIP</b> de la téléphonie</li>
                     </ul>
-                    <p class="hl-note"><strong>Limites assumées</strong> : un seul serveur (pas de haute disponibilité, le routeur virtualisé coupe Internet au redémarrage) et double NAT imposé par la box.</p>
+                    <p class="hl-note"><strong>Limites assumées</strong>&nbsp;: un seul serveur (pas de haute disponibilité, le routeur virtualisé coupe Internet au redémarrage) et double NAT imposé par la box.</p>
                 </div>
             </div>
 
             <div class="hl-actions hl-actions-end">
                 <a href="https://github.com/Lightshadow02/HomeLab" target="_blank" rel="noopener" class="btn primary-btn"><i class="fab fa-github"></i> Toute la documentation sur GitHub</a>
-                <a href="index.html#interets" class="btn secondary-btn"><i class="fas fa-arrow-left"></i> Retour au portfolio</a>
+                <a href="index.html#homelab" class="btn secondary-btn"><i class="fas fa-arrow-left"></i> Retour au portfolio</a>
             </div>
         </section>
     </main>
@@ -720,7 +726,7 @@
         </div>
     </footer>
 
-    <script src="script_pages.js?v=20261210"></script>
+    <script src="script_pages.js?v=20261221"></script>
 </body>
 
 </html>

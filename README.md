@@ -24,7 +24,8 @@ Refonte de novembre 2026 : une direction **tech sobre et sombre**.
 *   **Un seul accent** (teal `#3dd6b0`) sur un fond `#0b0d10`, sans néon ni effet décoratif.
 *   **Typographie** : Geist pour le texte, Geist Mono réservée aux données (dates, versions, adresses, chiffres).
 *   **Mouvement** : des micro-interactions discrètes (indicateur de section qui glisse dans le menu, halo qui suit la souris sur les cartes, compteurs qui s'animent, menu mobile en cascade, retour visuel au clic). Elles sont courtes, interruptibles, réservées à la souris quand il le faut, et toutes désactivées si l'utilisateur préfère réduire les animations.
-*   **Accessibilité** : contraste vérifié, focus clavier visible, lien d'évitement, sélection et barres de défilement aux couleurs du site.
+*   **Accessibilité** : contraste vérifié, focus clavier visible, lien d'évitement, titres dans l'ordre, sélection et barres de défilement aux couleurs du site.
+*   **Téléphone** : sur les pages détaillées, une barre de sections suit la lecture et chaque ligne de tableau devient une carte.
 
 ---
 
@@ -48,7 +49,7 @@ Une présentation structurée de mes expertises techniques :
 
 ### 4. Projets
 *   **Projets phares** : Iron4Software (mémoire d'ingénieur), Nerysia et le HomeLab, chacun avec sa couleur.
-*   **Autres projets** : une sélection de dépôts publics, écrite directement dans la page (aucun appel à une API externe, ce qui permet une politique de sécurité du contenu stricte : scripts et connexions limités au site lui-même).
+*   **Autres projets** : une sélection de dépôts publics, écrite directement dans la page (aucun appel à une API externe, ce qui permet une politique de sécurité du contenu stricte : tout est limité au site lui-même).
 
 ### 5. Pages détaillées
 *   **`homelab.html`** : le HomeLab Proxmox (architecture, DNS, sécurité, sauvegardes, supervision, incidents).
@@ -64,7 +65,9 @@ Ce portfolio est construit sans framework lourd pour garantir performance et ma�
 | :--- | :--- |
 | **Front-End** | HTML5, CSS3 (Variables, Flexbox/Grid), Vanilla JavaScript (ES6+) |
 | **Animation** | Transitions CSS, `IntersectionObserver` (menu, compteurs) |
-| **Hébergement** | *Self-Hosted* / VPS Linux |
+| **Polices et icônes** | Geist, Geist Mono et un extrait de Font Awesome, hébergés avec le site (aucun service tiers) |
+| **Hébergement** | OVH (Apache) derrière Cloudflare, en-têtes de sécurité dans `.htaccess` |
+| **Déploiement** | GitHub Actions : chaque push sur `main` publie le site |
 
 ---
 
@@ -79,8 +82,12 @@ Si vous souhaitez explorer le code source ou tester le projet localement :
     ```
 
 2.  **Lancer le projet :**
-    *   Ouvrez simplement `index.html` dans votre navigateur.
-    *   *Optionnel* : Utilisez l'extension "Live Server" de VS Code pour le rechargement à chaud.
+    ```bash
+    python3 -m http.server 8000
+    ```
+    Puis ouvrir `http://localhost:8000` (ou utiliser l'extension « Live Server » de VS Code).
+
+3.  **Ajouter une icône** : seules les icônes utilisées sont embarquées. Après en avoir ajouté une dans une page, régénérer la police avec `tools/icones.py` (mode d'emploi en tête du script). Le déploiement s'arrête si une icône manque.
 
 *Aucune étape de build (npm install, webpack, etc.) n'est requise. Pure Vanilla.*
 

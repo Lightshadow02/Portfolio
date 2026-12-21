@@ -4,8 +4,5 @@
 User-agent: *
 Allow: /
 
-# Désactive l'indexation des fichiers de sync et outils
-Disallow: /sync-projects.html
-
 # Sitemap
 Sitemap: https://hloureiro.fr/sitemap.xml

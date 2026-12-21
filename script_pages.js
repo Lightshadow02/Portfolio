@@ -1,4 +1,35 @@
-// Pages HomeLab et Nerysia : les chiffres clés défilent jusqu'à leur valeur
+// Pages HomeLab et Nerysia.
+
+// Section en cours : repérée dans la barre, qui défile pour la garder visible sur téléphone.
+document.addEventListener('DOMContentLoaded', () => {
+    const bar = document.getElementById('hl-nav');
+    if (!bar) return;
+    const links = [...bar.querySelectorAll('a[href^="#"]')];
+    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let current = null;
+
+    const setCurrent = link => {
+        if (link === current) return;
+        links.forEach(a => a.removeAttribute('aria-current'));
+        current = link;
+        if (!link) return;
+        link.setAttribute('aria-current', 'true');
+        if (bar.scrollWidth > bar.clientWidth) {
+            const left = link.parentElement.offsetLeft - (bar.clientWidth - link.offsetWidth) / 2;
+            bar.scrollTo({ left, behavior: smooth ? 'smooth' : 'auto' });
+        }
+    };
+
+    // La section qui traverse le milieu de l'écran est la section en cours
+    const visible = new Set();
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(e => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
+        setCurrent(links.find(a => [...visible].some(x => a.getAttribute('href') === `#${x.id}`)) || null);
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('main section[id]').forEach(x => observer.observe(x));
+});
+
+// Les chiffres clés défilent jusqu'à leur valeur
 // quand ils entrent à l'écran. Seuls les chiffres seuls sont animés
 // (« 234 619 », « ≈ 352 000 », « 33,6 To ») ; « 2 VM + 7 LXC » reste tel quel.
 document.addEventListener('DOMContentLoaded', () => {

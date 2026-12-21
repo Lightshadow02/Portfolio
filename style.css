@@ -5,6 +5,22 @@
    (dates, versions, adresses, chiffres).
    ========================================================================== */
 
+@font-face {
+    font-family: 'Geist';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('assets/fonts/geist.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Geist Mono';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('assets/fonts/geist-mono.woff2') format('woff2');
+}
+
 :root {
     color-scheme: dark;
 
@@ -239,7 +255,8 @@ html {
     border-radius: var(--radius-sm);
 }
 
-.burger div {
+.burger span {
+    display: block;
     width: 22px;
     height: 2px;
     margin: 5px 0;
@@ -615,7 +632,8 @@ html {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    margin-top: 0.9rem;
+    min-height: 32px;
+    margin-top: 0.6rem;
     font-size: 0.85rem;
     font-weight: 500;
     color: var(--accent);
@@ -772,6 +790,10 @@ a.skill-cert-link:hover .cert-ext {
     line-height: 1.25;
 }
 
+/* pfBlockerNG et Stormshield n'ont pas de logo libre : une icône à leur couleur */
+.tech-item .icone-pfblocker { color: #ff5555; }
+.tech-item .icone-stormshield { color: #00a0df; }
+
 /* Infobulle des technologies (script_tooltips.js) */
 .cyber-tooltip {
     position: fixed;
@@ -847,9 +869,7 @@ a.skill-cert-link:hover .cert-ext {
     border-color: var(--line-strong);
 }
 
-.interest-association,
-.interest-nerysia,
-.interest-homelab {
+.interest-association {
     grid-column: 1 / -1;
 }
 
@@ -924,23 +944,6 @@ a.skill-cert-link:hover .cert-ext {
 
 .homelab-stats span {
     font-size: 0.8rem;
-    color: var(--text-3);
-}
-
-.homelab-figure {
-    margin: 0 0 1.5rem;
-}
-
-.homelab-figure img {
-    width: 100%;
-    display: block;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--line);
-}
-
-.homelab-figure figcaption {
-    margin-top: 0.4rem;
-    font-size: 0.82rem;
     color: var(--text-3);
 }
 
@@ -1493,3 +1496,25 @@ footer {
     }
 }
 
+/* Page 404 */
+.page-404 {
+    min-height: calc(100svh - 64px);
+}
+
+.page-404 .section-title {
+    margin: 0.5rem 0 1rem;
+}
+
+.page-404 p {
+    color: var(--text-2);
+}
+
+.page-404 .page-404-code {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: var(--accent);
+}
+
+.page-404 .hero-buttons {
+    margin-top: 2rem;
+}
