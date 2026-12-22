@@ -52,7 +52,7 @@ Une présentation structurée de mes expertises techniques :
 *   **Autres projets** : une sélection de dépôts publics, écrite directement dans la page (aucun appel à une API externe, ce qui permet une politique de sécurité du contenu stricte : tout est limité au site lui-même).
 
 ### 5. Schémas réseau interactifs
-Iron4Software, la DMZ à trois niveaux, le HomeLab et Nerysia ont chacun leur schéma, dessiné par `tools/schemas.py` (SVG écrit dans la page, une version pour ordinateur et une pour téléphone). Un clic sur un flux, par exemple « Un salarié se connecte en VPN », allume son chemin et détaille ses étapes. Pour modifier un schéma : éditer le script, puis `python3 tools/schemas.py`.
+La DMZ à trois niveaux, le HomeLab et Nerysia ont chacun leur schéma, dessiné par `tools/schemas.py` (SVG écrit dans la page, une version pour ordinateur et une pour téléphone). Un clic sur un flux, par exemple « Un salarié se connecte en VPN », allume son chemin et détaille ses étapes. Pour modifier un schéma : éditer le script, puis `python3 tools/schemas.py`.
 
 ### 6. Pages détaillées
 *   **`homelab.html`** : le HomeLab Proxmox (architecture, DNS, sécurité, sauvegardes, supervision, incidents).

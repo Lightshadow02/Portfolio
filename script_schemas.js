@@ -12,7 +12,6 @@ document.addEventListener('DOMContentLoaded', () => {
             boutons.forEach(b => b.setAttribute('aria-pressed', String(b === bouton)));
             sch.querySelectorAll('.sch-texte').forEach(t => { t.hidden = t.dataset.f !== flux; });
             sch.querySelectorAll('.sch-svg').forEach(svg => {
-                svg.classList.toggle('autre-etat', Boolean(bouton.dataset.etat) && svg.dataset.etat !== bouton.dataset.etat);
                 let actif = null;
                 svg.querySelectorAll('.sch-f').forEach(f => {
                     const oui = f.dataset.f === flux;
