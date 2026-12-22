@@ -18,11 +18,8 @@ LOGOS = "assets/icons/"
 
 # Pictogrammes 24 x 24, au trait (les logos viennent de assets/icons)
 PICTOS = {
-    "pare-feu": '<path d="M3 5h18v14H3zM3 9.7h18M3 14.3h18M9 5v4.7M15 5v4.7M6 9.7v4.6M12 9.7v4.6M18 9.7v4.6M9 14.3V19M15 14.3V19"/>',
-    "switch": '<path d="M4 9h13M14 6l3 3-3 3M20 15H7M10 12l-3 3 3 3"/>',
     "internet": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.6 6 3.6 9s-.6 6-3.6 9c-3-3-3.6-6-3.6-9S9 6 12 3z"/>',
     "box": '<path d="M4 14h16v6H4zM7.5 17h.01M11 17h.01M12 14V9M8.5 6.5a5 5 0 0 1 7 0M6 4a8.5 8.5 0 0 1 12 0"/>',
-    "serveur": '<path d="M4 4h16v7H4zM4 13h16v7H4zM7.5 7.5h.01M7.5 16.5h.01M11 7.5h6M11 16.5h6"/>',
     "poste": '<path d="M3 4h18v12H3zM9 20h6M12 16v4"/>',
     "portable": '<path d="M5 5h14v10H5zM2.5 19h19l-1.8-4H4.3z"/>',
     "nas": '<path d="M5 3h14v18H5zM8 6.5h8M8 10h8M8 13.5h8M8.5 17.5h.01M12 17.5h3.5"/>',
@@ -79,37 +76,6 @@ class Vue:
         return f'<use href="#sch-{icone}" x="{n(x)}" y="{n(y)}" width="{t}" height="{t}"/>'
 
     # --- Équipements ---
-    def tuile(self, id, x, y, icone, titre, sous="", ton="", place="bas", t=56):
-        """Équipement réseau : carré centré en (x, y), nom à côté."""
-        r = t / 2
-        self.boites[id] = (x - r, y - r, t, t)
-        i = 30 if t > 50 else 20
-        s = (f'<g class="sch-n {ton}" data-n="{id}"><rect class="tu" x="{n(x - r)}" y="{n(y - r)}" width="{t}" height="{t}" rx="{14 if t > 50 else 9}"/>'
-             + self._image(icone, x - i / 2, y - i / 2, i))
-        px, py, a = {
-            "bas": (x, y + r + 18, "middle"), "bd": (x + 12, y + r + 18, "start"),
-            "d": (x + r + 11, y - 2 if sous else y + 5, "start"), "g": (x - r - 11, y - 2 if sous else y + 5, "end"),
-            "haut": (x, y - r - (24 if sous else 9), "middle"), "hd": (x + 12, y - r - (24 if sous else 9), "start"),
-        }[place]
-        a = "" if a == "start" else f' text-anchor="{a}"'
-        if titre:
-            s += f'<text class="tt" x="{n(px)}" y="{n(py)}"{a}>{escape(titre)}</text>'
-        if sous:
-            s += f'<text class="ts" x="{n(px)}" y="{n(py + 16)}"{a}>{escape(sous)}</text>'
-        self.devant.append(s + "</g>")
-
-    def commut(self, id, x, y, titre, sous="", place="haut"):
-        """Commutateur virtuel (vmbr) : petit boîtier posé sur le lien."""
-        self.boites[id] = (x - 19, y - 13, 38, 26)
-        s = (f'<g class="sch-n sw" data-n="{id}"><rect class="tu" x="{n(x - 19)}" y="{n(y - 13)}" width="38" height="26" rx="7"/>'
-             + self._image("switch", x - 10, y - 10, 20))
-        px, py, a = {"haut": (x, y - (35 if sous else 21), ' text-anchor="middle"'), "hd": (x + 12, y - (35 if sous else 21), ""),
-                     "d": (x + 30, y - 2 if sous else y + 5, ""), "bas": (x, y + 30, ' text-anchor="middle"')}[place]
-        s += f'<text class="tc" x="{n(px)}" y="{n(py)}"{a}>{escape(titre)}</text>'
-        if sous:
-            s += f'<text class="ts" x="{n(px)}" y="{n(py + 15)}"{a}>{escape(sous)}</text>'
-        self.devant.append(s + "</g>")
-
     def ligne(self, id, x, y, l, icone, titre, sous="", ton="", h=46):
         """Machine ou service : carte horizontale, coin haut gauche en (x, y)."""
         self.boites[id] = (x, y, l, h)
@@ -216,130 +182,6 @@ class Vue:
         return (f'<svg class="sch-svg {self.forme}" viewBox="0 0 {self.l} {self.h}" role="img" aria-labelledby="{self.nom}-t {self.nom}-d">\n'
                 f'<title id="{self.nom}-t">{escape(titre)}</title>\n<desc id="{self.nom}-d">{escape(desc)}</desc>\n'
                 + "\n".join(self.fond + self.traits + self.devant + self.flux + self.etiq) + "\n</svg>")
-
-
-# =====================================================================
-#  DMZ à trois niveaux
-# =====================================================================
-def dmz_large():
-    v = Vue("dmz-l", 1120, 650, "large")
-    v.zone(330, 402, 254, 236, "DMZ publique", ton="bleu")
-    v.zone(598, 402, 206, 236, "DMZ données", ton="violet")
-    v.zone(826, 180, 282, 458, "LAN interne", ton="vert")
-    v.zone(396, 12, 408, 140, "Administration", ton="ambre")
-
-    v.tuile("net", 60, 300, "internet", "Internet", "VMBR 0")
-    v.tuile("pfe", 210, 300, "pfsense.svg", "PF-externe", "1er pare-feu", "rouge")
-    v.commut("v5", 335, 300, "VMBR 5", "10.13.21.0")
-    v.tuile("pfm", 460, 300, "pfsense.svg", "PF-interm", "2e pare-feu", "rouge", "bd")
-    v.commut("v6", 580, 300, "VMBR 6", "10.13.20.0")
-    v.tuile("pfi", 700, 300, "pfsense.svg", "PF-interne", "3e pare-feu", "rouge", "bd")
-
-    v.commut("v10", 460, 456, "VMBR 10", "10.13.17.0", "hd")
-    v.tuile("wg", 396, 555, "wireguard.svg", "WireGuard", "Debian 11")
-    v.tuile("web", 520, 555, "apache.svg", "Web externe", "Apache")
-    v.commut("v11", 700, 456, "VMBR 11", "10.13.19.0", "hd")
-    v.tuile("bdd", 700, 555, "mariadb.svg", "Base de données", "MariaDB")
-
-    v.tuile("pfa", 460, 86, "pfsense.svg", "PF-admin", "", "ambre", "bd")
-    v.commut("v9", 566, 86, "VMBR 9", "10.13.2.0")
-    v.ligne("adm", 642, 32, 148, "debian.svg", "Poste admin", "Debian")
-    v.ligne("zbx", 642, 92, 148, "zabbix.svg", "Zabbix", "supervision")
-    v.commut("v8", 460, 205, "VMBR 8 · 10.13.1.0", "", "hd")
-
-    v.commut("v7", 868, 300, "VMBR 7", "10.13.18.0")
-    v.commut("hpe", 966, 300, "HPE", "", "haut")
-    v.commut("cis", 1052, 300, "Cisco", "", "bas")
-    v.ligne("vlan", 958, 208, 138, "poste", "2 VLAN", "130 et 140")
-    v.commut("v300", 966, 402, "VMBR 300", "172.17.13.0", "hd")
-    v.ligne("fic", 868, 450, 226, "serveur", "LABANU", "fichiers des utilisateurs")
-    v.ligne("rez", 868, 510, 226, "serveur", "Rezolab")
-    v.ligne("bak", 868, 570, 226, "disque", "SRVBACKUP", "sauvegardes")
-
-    v.lien("a", "net.d", "pfe.g")
-    v.lien("b", "pfe.d", "v5.g")
-    v.lien("c", "v5.d", "pfm.g")
-    v.lien("d", "pfm.d", "v6.g")
-    v.lien("e", "v6.d", "pfi.g")
-    v.lien("f", "pfi.d", "v7.g")
-    v.lien("g", "v7.d", "hpe.g")
-    v.lien("h", "hpe.d", "cis.g")
-    v.lien("i", "cis.h", "1052,254")
-    v.bouts["i"] = ["cis", "vlan"]
-    v.lien("j", "hpe.b", "v300.h")
-    v.lien("k", "v300.g", "fic.g", via=[(846, 402), (846, 473)])
-    v.lien("k2", "v300.g", "rez.g", via=[(846, 402), (846, 533)])
-    v.lien("k3", "v300.g", "bak.g", via=[(846, 402), (846, 593)])
-    v.lien("l", "pfm.b", "v10.h")
-    v.lien("m", "v10.g", "wg.h")
-    v.lien("o", "v10.d", "web.h")
-    v.lien("p", "pfi.b", "v11.h")
-    v.lien("q", "v11.b", "bdd.h")
-    v.lien("r", "v8.g", "pfe.h", "ambre")
-    v.lien("s", "v8.b", "pfm.h", "ambre")
-    v.lien("t", "v8.d", "pfi.h", "ambre")
-    v.lien("u", "pfa.b", "v8.h", "ambre")
-    v.lien("w", "v9.g", "pfa.d", "ambre")
-    v.lien("x", "adm.g", "v9.d", "ambre", mi=614)
-    v.lien("y", "zbx.g", "v9.d", "ambre", mi=614)
-
-    v.parcours("web", ["a", "b", "c", "l", "o", "d", "e", "p", "q"],
-               [(1, 135, 300), (2, 398, 300), (3, 520, 496), (4, 640, 300)], ["v5", "v10", "v6", "v11"], "bleu")
-    v.parcours("vpn", ["a", "b", "c", "l", "m", "d", "e", "f", "g", "j", "k"],
-               [(1, 135, 300), (2, 398, 300), (3, 396, 496), (4, 846, 440)], ["v5", "v10", "v6", "v7", "hpe", "v300"], "vert")
-    v.parcours("admin", ["x", "w", "u", "r", "s", "t"],
-               [(1, 614, 72), (2, 460, 160), (3, 330, 205)], ["v8", "v9"], "ambre")
-    return v
-
-
-def dmz_haut():
-    v = Vue("dmz-h", 360, 1220, "haut")
-    v.zone(168, 262, 184, 176, "DMZ publique", "VMBR 10 · 10.13.17.0", "bleu")
-    v.zone(168, 486, 184, 112, "DMZ données", "VMBR 11 · 10.13.19.0", "violet")
-    v.zone(40, 646, 312, 354, "", ton="vert")
-    v.texte(92, 672, "LAN interne", "zt vert")
-    v.zone(40, 1024, 312, 182, "", ton="ambre")
-    v.texte(110, 1050, "Administration", "zt ambre")
-
-    v.tuile("net", 72, 42, "internet", "Internet", "visiteur ou client VPN", place="d")
-    v.tuile("pfe", 72, 142, "pfsense.svg", "PF-externe", "1er pare-feu", "rouge", "d")
-    v.commut("v5", 72, 222, "VMBR 5", "", "d")
-    v.tuile("pfm", 72, 310, "pfsense.svg", "PF-interm", "2e niveau", "rouge", "bd")
-    v.ligne("wg", 180, 312, 160, "wireguard.svg", "WireGuard", "Debian 11")
-    v.ligne("web", 180, 374, 160, "apache.svg", "Web externe", "Apache")
-    v.commut("v6", 72, 440, "VMBR 6", "", "d")
-    v.tuile("pfi", 72, 532, "pfsense.svg", "PF-interne", "3e niveau", "rouge", "bd")
-    v.ligne("bdd", 180, 538, 160, "mariadb.svg", "Données", "MariaDB")
-    v.commut("v7", 72, 712, "VMBR 7 · 10.13.18.0", "", "d")
-    v.ligne("cis", 110, 742, 230, "switch", "HPE et Cisco", "VLAN 130 et 140")
-    v.ligne("fic", 110, 806, 230, "serveur", "LABANU", "fichiers · 172.17.13.1")
-    v.ligne("rez", 110, 870, 230, "serveur", "Rezolab", "VMBR 300")
-    v.ligne("bak", 110, 934, 230, "disque", "SRVBACKUP", "sauvegardes")
-    v.tuile("pfa", 72, 1096, "pfsense.svg", "PF-admin", "VMBR 8 · 10.13.1.0", "ambre", "d")
-    v.ligne("adm", 110, 1142, 230, "debian.svg", "Poste admin et Zabbix", "VMBR 9 · 10.13.2.0")
-
-    v.lien("a", "net.b", "pfe.h")
-    v.lien("b", "pfe.b", "v5.h")
-    v.lien("c", "v5.b", "pfm.h")
-    v.lien("m", "pfm.d", "wg.g", mi=158)
-    v.lien("o", "pfm.d", "web.g", mi=158)
-    v.lien("d", "pfm.b", "v6.h")
-    v.lien("e", "v6.b", "pfi.h")
-    v.lien("q", "pfi.d", "bdd.g", mi=158)
-    v.lien("f", "pfi.b", "v7.h")
-    v.lien("g", "v7.b", "cis.g")
-    v.lien("k", "v7.b", "fic.g")
-    v.lien("k2", "v7.b", "rez.g")
-    v.lien("k3", "v7.b", "bak.g")
-    v.lien("r", "pfa.g", "pfe.g", "ambre", via=[(16, 1096), (16, 142)])
-    v.lien("s", "pfa.g", "pfm.g", "ambre", via=[(16, 1096), (16, 310)])
-    v.lien("t", "pfa.g", "pfi.g", "ambre", via=[(16, 1096), (16, 532)])
-    v.lien("x", "adm.g", "pfa.b", "ambre")
-
-    v.parcours("web", ["a", "b", "c", "o", "d", "e", "q"], [(1, 72, 92), (2, 72, 260), (3, 158, 372), (4, 72, 484)], ["v5", "v6"], "bleu")
-    v.parcours("vpn", ["a", "b", "c", "m", "d", "e", "f", "k"], [(1, 72, 92), (2, 72, 260), (3, 158, 326), (4, 72, 780)], ["v5", "v6", "v7"], "vert")
-    v.parcours("admin", ["x", "r", "s", "t"], [(1, 72, 1146), (2, 16, 1040), (3, 16, 226)], [], "ambre")
-    return v
 
 
 # =====================================================================
@@ -571,33 +413,6 @@ def nerysia_haut():
 #  Contenu : boutons, étapes, descriptions
 # =====================================================================
 SCHEMAS = {
-    "dmz": {
-        "page": "index.html",
-        "vues": [dmz_large, dmz_haut],
-        "titre": "DMZ à trois niveaux",
-        "desc": "Trois pare-feu pfSense en série séparent Internet du réseau interne. La DMZ publique (serveur web et WireGuard) est derrière le deuxième, "
-                "la base de données et le LAN derrière le troisième. Un quatrième pfSense, PF-admin, relie le poste d'administration aux trois autres par un réseau séparé.",
-        "ensemble": "Quatre pfSense sous Proxmox. Plus une machine est sensible, plus il y a de pare-feu devant elle.",
-        "flux": [
-            ("web", "Un visiteur ouvre le site", "bleu", [
-                "Le visiteur ne voit qu'une adresse : celle de PF-externe.",
-                "PF-externe redirige vers PF-interm, qui redirige vers la DMZ publique : deux NAT à la suite.",
-                "Apache répond. C'est le seul serveur web exposé.",
-                "Pour ses données, il traverse PF-interm puis PF-interne, qui n'ouvre que le port 3306 vers MariaDB.",
-            ]),
-            ("vpn", "Un salarié se connecte en VPN", "vert", [
-                "Le client WireGuard chiffre tout et vise le port 51820.",
-                "Le même double NAT mène au serveur VPN.",
-                "WireGuard reconnaît la clé du client et lui donne une adresse en 10.7.0.x.",
-                "Le client n'atteint que les adresses prévues, dont le serveur de fichiers.",
-            ]),
-            ("admin", "J'administre les pare-feu", "ambre", [
-                "Le poste admin est seul avec Zabbix dans son réseau.",
-                "PF-admin est l'unique passage vers les autres pare-feu.",
-                "Chaque pfSense s'administre par une interface réservée. L'accès depuis le LAN est coupé.",
-            ]),
-        ],
-    },
     "homelab": {
         "page": "homelab.html",
         "vues": [homelab_large, homelab_haut],

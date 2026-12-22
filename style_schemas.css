@@ -8,7 +8,6 @@
 .sch .ambre { --ton: #f2b54a; }
 .sch .bleu { --ton: #6aa8ff; }
 .sch .vert { --ton: #5bd68a; }
-.sch .violet { --ton: #b39cf5; }
 .sch .accent { --ton: #3dd6b0; }
 
 /* ---- Choix du flux ---- */
@@ -82,7 +81,6 @@
 /* ---- Dessin ---- */
 .sch-svg text { fill: var(--text-2); font-size: 12px; }
 .sch-svg .tt { fill: #f0f3f6; font-size: 13.5px; font-weight: 600; }
-.sch-svg .tc { fill: #dfe4e9; font-size: 12px; font-weight: 600; }
 .sch-svg .ts,
 .sch-svg .zs { font-family: var(--font-mono); font-size: 11.2px; letter-spacing: -0.01em; }
 .sch-svg.haut .ts,
@@ -210,14 +208,6 @@
     .sch.pilote { display: flex; flex-direction: column; }
     .sch.pilote .sch-textes { order: 1; margin: 0.35rem 0 1.1rem; }
     .sch.pilote .sch-cadre { order: 2; }
-
-    /* Dans une carte, le dessin prend toute la largeur */
-    .interest-card .sch-cadre {
-        margin-inline: calc(-1 * var(--marge-carte, 1.5rem));
-        border-inline: 0;
-        border-radius: 0;
-        padding: 14px 8px;
-    }
 }
 
 @media print {
