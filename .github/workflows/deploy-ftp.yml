@@ -64,6 +64,9 @@ jobs:
       - name: Vérification des icônes
         run: python3 tools/icones.py
 
+      - name: Vérification des schémas
+        run: python3 tools/schemas.py --verifier
+
       - name: Installation de lftp
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
 

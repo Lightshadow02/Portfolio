@@ -32,6 +32,7 @@
     <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css?v=20261221">
     <link rel="stylesheet" href="style_homelab_page.css?v=20261221">
+    <link rel="stylesheet" href="style_schemas.css?v=20261222">
     <link rel="stylesheet" href="assets/fonts/icones.css?v=20261221">
 </head>
 
@@ -85,134 +86,116 @@
         <section id="architecture" class="section">
             <h2 class="section-title">Architecture</h2>
 
-            <section class="hl-svg-wrap" tabindex="0" aria-label="Schéma d'architecture du HomeLab">
-                <svg class="hl-arch" viewBox="0 0 1000 800" role="img" aria-labelledby="arch-title arch-desc">
-                    <title id="arch-title">Architecture du HomeLab</title>
-                    <desc id="arch-desc">Internet et la box du FAI mènent à pfSense, virtualisé dans Proxmox VE. pfSense dessert trois zones : le LAN des services, la zone isolée Cloud avec Nextcloud, et le VLAN de stockage relié aux deux NAS. L'administrateur nomade se connecte par WireGuard.</desc>
-                    <defs>
-                        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                            <path d="M0,0 L10,5 L0,10 z" class="a-head"/>
-                        </marker>
-                        <marker id="arr-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                            <path d="M0,0 L10,5 L0,10 z" class="a-head-g"/>
-                        </marker>
-                    </defs>
-
-                    <!-- Extérieur -->
-                    <g class="n-ext">
-                        <rect x="390" y="16" width="220" height="54" rx="27"/>
-                        <text x="500" y="49" class="t-title" text-anchor="middle">Internet</text>
-                    </g>
-                    <g class="n-vpn">
-                        <rect x="40" y="16" width="250" height="54" rx="6"/>
-                        <text x="165" y="39" class="t-title" text-anchor="middle">Administrateur nomade</text>
-                        <text x="165" y="58" class="t-sub" text-anchor="middle">client WireGuard · 5 pairs</text>
-                    </g>
-                    <g class="n-ext">
-                        <rect x="390" y="104" width="220" height="56" rx="6"/>
-                        <text x="500" y="128" class="t-title" text-anchor="middle">Box FAI</text>
-                        <text x="500" y="148" class="t-sub" text-anchor="middle">NAT n°1 · double NAT</text>
-                    </g>
-                    <line x1="500" y1="70" x2="500" y2="102" class="l-main" marker-end="url(#arr)"/>
-                    <line x1="500" y1="160" x2="500" y2="238" class="l-main" marker-end="url(#arr)"/>
-                    <text x="512" y="188" class="t-mini">WAN 10.255.255.0/24</text>
-                    <path d="M165,70 L165,275 L328,275" class="l-vpn" marker-end="url(#arr-g)"/>
-                    <text x="176" y="265" class="t-mini t-green">WireGuard 51820/udp</text>
-
-                    <!-- Hôte Proxmox -->
-                    <rect x="16" y="200" width="968" height="500" rx="8" class="n-host"/>
-                    <text x="966" y="228" class="t-host" text-anchor="end">PROXMOX VE 9.2 · Ryzen 9 · 96 Go · nœud unique</text>
-
-                    <!-- pfSense -->
-                    <g class="n-fw">
-                        <rect x="330" y="240" width="340" height="72" rx="6"/>
-                        <text x="500" y="266" class="t-title" text-anchor="middle">pfSense 2.8.1 · VM 100</text>
-                        <text x="500" y="286" class="t-sub" text-anchor="middle">Pare-feu · NAT n°2 · Snort IPS · pfBlockerNG</text>
-                        <text x="500" y="302" class="t-sub" text-anchor="middle">Unbound DNS (DNSSEC) · 121 règles</text>
-                    </g>
-                    <text x="690" y="260" class="t-mini">Publiés depuis Internet :</text>
-                    <text x="690" y="276" class="t-mini">80/443 → reverse proxy</text>
-                    <text x="690" y="292" class="t-mini">51820/udp → VPN · SIP/RTP → IPBX</text>
-                    <text x="690" y="308" class="t-mini">TURN → Nextcloud Talk</text>
-
-                    <!-- Bus vers les zones -->
-                    <line x1="500" y1="312" x2="500" y2="328" class="l-main"/>
-                    <line x1="190" y1="328" x2="810" y2="328" class="l-main"/>
-                    <line x1="190" y1="328" x2="190" y2="346" class="l-main" marker-end="url(#arr)"/>
-                    <line x1="500" y1="328" x2="500" y2="346" class="l-main" marker-end="url(#arr)"/>
-                    <line x1="810" y1="328" x2="810" y2="346" class="l-main" marker-end="url(#arr)"/>
-
-                    <!-- Zone LAN -->
-                    <g class="z-lan">
-                        <rect x="36" y="348" width="308" height="334" rx="6" class="z-box"/>
-                        <rect x="36" y="348" width="308" height="4" class="z-bar"/>
-                        <text x="52" y="376" class="t-zone">LAN · SERVICES</text>
-                        <text x="52" y="394" class="t-mini">vmbr1 · 192.168.1.0/24</text>
-                        <g class="chip"><rect x="52" y="406" width="276" height="34" rx="4"/><text x="64" y="428"><tspan class="t-id">CT 101</tspan> Reverse proxy + VPN</text></g>
-                        <g class="chip"><rect x="52" y="444" width="276" height="34" rx="4"/><text x="64" y="466"><tspan class="t-id">CT 102</tspan> Supervision Grafana</text></g>
-                        <g class="chip"><rect x="52" y="482" width="276" height="34" rx="4"/><text x="64" y="504"><tspan class="t-id">CT 104</tspan> Jellyfin</text></g>
-                        <g class="chip"><rect x="52" y="520" width="276" height="34" rx="4"/><text x="64" y="542"><tspan class="t-id">CT 106</tspan> Bureau KDE (navigateur)</text></g>
-                        <g class="chip"><rect x="52" y="558" width="276" height="34" rx="4"/><text x="64" y="580"><tspan class="t-id">CT 107</tspan> Proxmox Backup Server</text></g>
-                        <g class="chip"><rect x="52" y="596" width="276" height="34" rx="4"/><text x="64" y="618"><tspan class="t-id">VM 600</tspan> IPBX Asterisk</text></g>
-                        <g class="chip"><rect x="52" y="634" width="276" height="34" rx="4"/><text x="64" y="656"><tspan class="t-id">CT 998</tspan> Poste d'administration</text></g>
-                    </g>
-
-                    <!-- Zone Cloud -->
-                    <g class="z-cloud">
-                        <rect x="360" y="348" width="280" height="334" rx="6" class="z-box"/>
-                        <rect x="360" y="348" width="280" height="4" class="z-bar"/>
-                        <text x="376" y="376" class="t-zone">ZONE ISOLÉE · CLOUD</text>
-                        <text x="376" y="394" class="t-mini">vmbr200 · 10.0.0.0/24 (OPT1)</text>
-                        <g class="chip"><rect x="376" y="406" width="248" height="34" rx="4"/><text x="388" y="428"><tspan class="t-id">CT 105</tspan> Nextcloud 34</text></g>
-                        <text x="388" y="470" class="t-list">› Talk HPB · TURN (visio)</text>
-                        <text x="388" y="494" class="t-list">› Antivirus ClamAV</text>
-                        <text x="388" y="518" class="t-list">› Redis · notify_push</text>
-                        <text x="388" y="542" class="t-list">› MariaDB sur réseau interne</text>
-                        <text x="388" y="566" class="t-list">› Tableau blanc</text>
-                        <text x="376" y="612" class="t-mini">Aucun accès au LAN ni au NAS :</text>
-                        <text x="376" y="628" class="t-mini">les données sont montées par l'hôte.</text>
-                    </g>
-
-                    <!-- Zone Stockage -->
-                    <g class="z-sto">
-                        <rect x="656" y="348" width="308" height="334" rx="6" class="z-box"/>
-                        <rect x="656" y="348" width="308" height="4" class="z-bar"/>
-                        <text x="672" y="376" class="t-zone">VLAN 70 · STOCKAGE</text>
-                        <text x="672" y="394" class="t-mini">vmbr999 · interface dédiée</text>
-                        <g class="chip"><rect x="672" y="406" width="276" height="34" rx="4"/><text x="684" y="428"><tspan class="t-id">.10</tspan> Hôte Proxmox · montages NFS</text></g>
-                        <g class="chip"><rect x="672" y="444" width="276" height="34" rx="4"/><text x="684" y="466"><tspan class="t-id">.11</tspan> PBS · 2e interface</text></g>
-                        <text x="672" y="512" class="t-list">› Le trafic NFS ne passe pas</text>
-                        <text x="672" y="532" class="t-list">  par le pare-feu</text>
-                        <text x="672" y="556" class="t-list">› NAS injoignables depuis le LAN</text>
-                        <text x="672" y="576" class="t-list">  et depuis Internet</text>
-                        <text x="672" y="626" class="t-mini">PBS écrit son datastore sur le Buffalo</text>
-                        <text x="672" y="642" class="t-mini">(image ext4 montée en loop par l'hôte)</text>
-                    </g>
-
-                    <!-- NAS -->
-                    <line x1="740" y1="682" x2="740" y2="726" class="l-sto" marker-end="url(#arr-g)"/>
-                    <line x1="880" y1="682" x2="880" y2="726" class="l-sto" marker-end="url(#arr-g)"/>
-                    <g class="n-nas">
-                        <rect x="664" y="728" width="152" height="58" rx="6"/>
-                        <text x="740" y="752" class="t-title" text-anchor="middle">NAS médias</text>
-                        <text x="740" y="772" class="t-sub" text-anchor="middle">NFS v4.1 · 22 To</text>
-                    </g>
-                    <g class="n-nas">
-                        <rect x="828" y="728" width="152" height="58" rx="6"/>
-                        <text x="904" y="752" class="t-title" text-anchor="middle">Buffalo</text>
-                        <text x="904" y="772" class="t-sub" text-anchor="middle">NFS v3 · 11,6 To</text>
-                    </g>
-
-                    <!-- Légende -->
-                    <g class="legend">
-                        <line x1="36" y1="740" x2="76" y2="740" class="l-main"/><text x="86" y="745" class="t-mini">Flux routés par pfSense</text>
-                        <line x1="36" y1="766" x2="76" y2="766" class="l-vpn"/><text x="86" y="771" class="t-mini">Accès VPN d'administration</text>
-                        <line x1="300" y1="740" x2="340" y2="740" class="l-sto"/><text x="350" y="745" class="t-mini">Stockage NFS dédié</text>
-                        <text x="300" y="771" class="t-mini">Tous les conteneurs LXC sont non privilégiés</text>
-                    </g>
-                </svg>
-            </section>
-            <p class="hl-note hl-scroll-hint"><i class="fas fa-arrows-alt-h"></i> Sur mobile, faites glisser le schéma horizontalement.</p>
+<!-- schema:homelab -->
+<figure class="sch" id="schema-homelab">
+<div class="sch-choix" role="group" aria-label="Choisir ce que montre le schéma" hidden><button type="button" data-f="" aria-pressed="true">Vue d'ensemble</button><button type="button" class="bleu" data-f="public" aria-pressed="false">Un visiteur ouvre un site</button><button type="button" class="vert" data-f="admin" aria-pressed="false">J'administre à distance</button><button type="button" class="ambre" data-f="sauvegarde" aria-pressed="false">Chaque nuit, tout est sauvegardé</button></div>
+<svg class="sch-pictos" aria-hidden="true" focusable="false"><symbol id="sch-bouclier" viewBox="0 0 24 24"><path d="M12 3l7.5 2.8v5.4c0 4.7-3.1 8-7.5 9.8-4.4-1.8-7.5-5.1-7.5-9.8V5.8zM8.8 12l2.3 2.3 4.2-4.5"/></symbol><symbol id="sch-box" viewBox="0 0 24 24"><path d="M4 14h16v6H4zM7.5 17h.01M11 17h.01M12 14V9M8.5 6.5a5 5 0 0 1 7 0M6 4a8.5 8.5 0 0 1 12 0"/></symbol><symbol id="sch-cadenas" viewBox="0 0 24 24"><path d="M5 11h14v9H5zM8 11V8a4 4 0 0 1 8 0v3M12 14.5v2"/></symbol><symbol id="sch-crayon" viewBox="0 0 24 24"><path d="M4 20l1-4.5L16 4.5l3.5 3.5L8.5 19zM13.5 7l3.5 3.5"/></symbol><symbol id="sch-disque" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM16.5 15.5h.01"/><circle cx="10.5" cy="12" r="4"/><circle cx="10.5" cy="12" r=".6"/></symbol><symbol id="sch-internet" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.6 6 3.6 9s-.6 6-3.6 9c-3-3-3.6-6-3.6-9S9 6 12 3z"/></symbol><symbol id="sch-loupe" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></symbol><symbol id="sch-nas" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 6.5h8M8 10h8M8 13.5h8M8.5 17.5h.01M12 17.5h3.5"/></symbol><symbol id="sch-portable" viewBox="0 0 24 24"><path d="M5 5h14v10H5zM2.5 19h19l-1.8-4H4.3z"/></symbol><symbol id="sch-poste" viewBox="0 0 24 24"><path d="M3 4h18v12H3zM9 20h6M12 16v4"/></symbol><symbol id="sch-visio" viewBox="0 0 24 24"><path d="M3 6h12v12H3zM15 10.5l6-3.5v10l-6-3.5"/></symbol></svg>
+<div class="sch-cadre">
+<svg class="sch-svg large" viewBox="0 0 1120 726" role="img" aria-labelledby="hl-l-t hl-l-d">
+<title id="hl-l-t">Architecture du HomeLab</title>
+<desc id="hl-l-d">Internet et la box du FAI mènent à pfSense, virtualisé dans Proxmox VE. pfSense dessert le LAN des services et la zone isolée de Nextcloud. Le VLAN 70 relie l&#x27;hôte aux deux NAS. L&#x27;administration à distance passe par WireGuard.</desc>
+<g class="sch-z accent hote"><rect x="12" y="112" width="1096" height="510" rx="14"/><text class="zt" x="26" y="135">Proxmox VE 9.2</text></g>
+<g class="sch-z accent"><rect x="28" y="272" width="562" height="238" rx="14"/><text class="zt" x="42" y="295">LAN · Services</text><text class="zs" x="576" y="295" text-anchor="end">192.168.1.0/24</text></g>
+<g class="sch-z bleu"><rect x="610" y="272" width="482" height="238" rx="14"/><text class="zt" x="624" y="295">Zone isolée · Cloud</text><text class="zs" x="1078" y="295" text-anchor="end">10.0.0.0/24</text></g>
+<g class="sch-z vert"><rect x="28" y="534" width="772" height="74" rx="14"/><text class="zt" x="42" y="557">VLAN 70 · Stockage</text><text class="zs" x="42" y="573">NFS hors pare-feu</text></g>
+<g class="sch-z"><rect x="780" y="14" width="328" height="82" rx="14"/></g>
+<path class="sch-l vert cible" data-l="a" d="M224 55L300 55"/>
+<path class="sch-l" data-l="b" d="M450 55L520 55"/>
+<path class="sch-l" data-l="c" d="M615 78L615 144"/>
+<path class="sch-l" data-l="lan" d="M280 177L225 177Q216 177 216 186L216 272"/>
+<path class="sch-l" data-l="clo" d="M840 177L845.5 177Q851 177 851 182.5L851 272"/>
+<path class="sch-l vert" data-l="n1" d="M520 594L520 594L520 666"/>
+<path class="sch-l vert" data-l="n2" d="M760 594L760 666"/>
+<text class="zs" x="26" y="151">Ryzen 9 · 96 Go</text>
+<g class="sch-n li vert" data-n="nom"><rect class="tu" x="28" y="32" width="196" height="46" rx="10"/><use href="#sch-portable" x="38" y="43" width="24" height="24"/><text class="tt" x="71" y="52">Hugo en déplacement</text><text class="ts" x="71" y="67">client WireGuard</text></g>
+<g class="sch-n li" data-n="net"><rect class="tu" x="300" y="32" width="150" height="46" rx="10"/><use href="#sch-internet" x="310" y="43" width="24" height="24"/><text class="tt" x="343" y="60">Internet</text></g>
+<g class="sch-n li" data-n="box"><rect class="tu" x="520" y="32" width="190" height="46" rx="10"/><use href="#sch-box" x="530" y="43" width="24" height="24"/><text class="tt" x="563" y="52">Box du FAI</text><text class="ts" x="563" y="67">NAT n°1</text></g>
+<text class="zt" x="794" y="36">Seules entrées ouvertes</text>
+<text class="ts" x="794" y="58">80/443 sites</text>
+<text class="ts" x="794" y="78">51820/udp VPN</text>
+<text class="ts" x="934" y="58">SIP/RTP téléphonie</text>
+<text class="ts" x="934" y="78">TURN visio</text>
+<g class="sch-n li rouge" data-n="pf"><rect class="tu" x="280" y="144" width="560" height="66" rx="10"/><image href="assets/icons/pfsense.svg" x="290" y="165" width="24" height="24"/><text class="tt" x="323" y="174">pfSense</text><text class="ts" x="323" y="189">pare-feu · 121 règles</text></g>
+<g class="sch-p rouge" data-n="pf"><rect x="512" y="163" width="96" height="28" rx="8"/><image href="assets/icons/snort.svg" x="519" y="169" width="16" height="16"/><text x="541" y="181.5">Snort IPS</text></g>
+<g class="sch-p rouge" data-n="pf"><rect x="616" y="163" width="112" height="28" rx="8"/><use href="#sch-bouclier" x="623" y="169" width="16" height="16"/><text x="645" y="181.5">pfBlockerNG</text></g>
+<g class="sch-p rouge" data-n="pf"><rect x="736" y="163" width="94" height="28" rx="8"/><use href="#sch-loupe" x="743" y="169" width="16" height="16"/><text x="765" y="181.5">DNSSEC</text></g>
+<g class="sch-n li" data-n="npm"><rect class="tu" x="42" y="312" width="160" height="46" rx="10"/><image href="assets/icons/nginx-proxy-manager.svg" x="52" y="323" width="24" height="24"/><text class="tt" x="85" y="332">Reverse proxy</text><text class="ts" x="85" y="347">CT 101 · TLS</text></g>
+<g class="sch-n li" data-n="wg"><rect class="tu" x="230" y="312" width="160" height="46" rx="10"/><image href="assets/icons/wireguard.svg" x="240" y="323" width="24" height="24"/><text class="tt" x="273" y="332">VPN</text><text class="ts" x="273" y="347">CT 101</text></g>
+<g class="sch-n li" data-n="kde"><rect class="tu" x="418" y="312" width="160" height="46" rx="10"/><use href="#sch-poste" x="428" y="323" width="24" height="24"/><text class="tt" x="461" y="332">Bureau KDE</text><text class="ts" x="461" y="347">CT 106</text></g>
+<g class="sch-n li" data-n="gra"><rect class="tu" x="42" y="380" width="160" height="46" rx="10"/><image href="assets/icons/grafana.svg" x="52" y="391" width="24" height="24"/><text class="tt" x="85" y="400">Supervision</text><text class="ts" x="85" y="415">CT 102</text></g>
+<g class="sch-n li" data-n="jel"><rect class="tu" x="230" y="380" width="160" height="46" rx="10"/><image href="assets/icons/jellyfin.svg" x="240" y="391" width="24" height="24"/><text class="tt" x="273" y="400">Jellyfin</text><text class="ts" x="273" y="415">CT 104</text></g>
+<g class="sch-n li" data-n="ast"><rect class="tu" x="418" y="380" width="160" height="46" rx="10"/><image href="assets/icons/asterisk.png" x="428" y="391" width="24" height="24"/><text class="tt" x="461" y="400">Téléphonie IP</text><text class="ts" x="461" y="415">VM 600</text></g>
+<g class="sch-n li" data-n="adm"><rect class="tu" x="42" y="448" width="160" height="46" rx="10"/><image href="assets/icons/debian.svg" x="52" y="459" width="24" height="24"/><text class="tt" x="85" y="468">Poste d&#x27;admin</text><text class="ts" x="85" y="483">CT 998</text></g>
+<g class="sch-n li" data-n="pbs"><rect class="tu" x="230" y="448" width="160" height="46" rx="10"/><image href="assets/icons/proxmox-backup-server.svg" x="240" y="459" width="24" height="24"/><text class="tt" x="273" y="468">Sauvegardes</text><text class="ts" x="273" y="483">CT 107 · PBS</text></g>
+<g class="sch-n li bleu" data-n="nxt"><rect class="tu" x="731" y="312" width="240" height="46" rx="10"/><image href="assets/icons/nextcloud.svg" x="741" y="323" width="24" height="24"/><text class="tt" x="774" y="332">Nextcloud</text><text class="ts" x="774" y="347">CT 105</text></g>
+<g class="sch-n li" data-n="cla"><rect class="tu" x="624" y="380" width="142" height="46" rx="10"/><use href="#sch-bouclier" x="634" y="391" width="24" height="24"/><text class="tt" x="667" y="400">Antivirus</text><text class="ts" x="667" y="415">ClamAV</text></g>
+<g class="sch-n li" data-n="red"><rect class="tu" x="780" y="380" width="142" height="46" rx="10"/><image href="assets/icons/redis.svg" x="790" y="391" width="24" height="24"/><text class="tt" x="823" y="400">Redis</text><text class="ts" x="823" y="415">cache</text></g>
+<g class="sch-n li" data-n="mdb"><rect class="tu" x="936" y="380" width="142" height="46" rx="10"/><image href="assets/icons/mariadb.svg" x="946" y="391" width="24" height="24"/><text class="tt" x="979" y="400">MariaDB</text><text class="ts" x="979" y="415">interne</text></g>
+<g class="sch-n li" data-n="tlk"><rect class="tu" x="624" y="448" width="142" height="46" rx="10"/><use href="#sch-visio" x="634" y="459" width="24" height="24"/><text class="tt" x="667" y="468">Talk</text><text class="ts" x="667" y="483">HPB · TURN</text></g>
+<g class="sch-n li" data-n="tab"><rect class="tu" x="780" y="448" width="142" height="46" rx="10"/><use href="#sch-crayon" x="790" y="459" width="24" height="24"/><text class="tt" x="823" y="468">Tableau</text><text class="ts" x="823" y="483">partagé</text></g>
+<g class="sch-n li bleu" data-n="iso"><rect class="tu" x="936" y="448" width="142" height="46" rx="10"/><use href="#sch-cadenas" x="946" y="459" width="24" height="24"/><text class="tt" x="979" y="468">Isolé</text><text class="ts" x="979" y="483">ni LAN ni NAS</text></g>
+<g class="sch-n li vert" data-n="hot"><rect class="tu" x="520" y="548" width="262" height="46" rx="10"/><image href="assets/icons/proxmox.svg" x="530" y="559" width="24" height="24"/><text class="tt" x="563" y="568">Montages NFS de l&#x27;hôte</text><text class="ts" x="563" y="583">vmbr999</text></g>
+<g class="sch-n li vert" data-n="hdd"><rect class="tu" x="860" y="548" width="232" height="46" rx="10"/><use href="#sch-disque" x="870" y="559" width="24" height="24"/><text class="tt" x="903" y="568">Disque local 2 To</text><text class="ts" x="903" y="583">2e copie des sauvegardes</text></g>
+<g class="sch-n li vert" data-n="buf"><rect class="tu" x="420" y="666" width="200" height="46" rx="10"/><use href="#sch-nas" x="430" y="677" width="24" height="24"/><text class="tt" x="463" y="686">NAS Buffalo</text><text class="ts" x="463" y="701">11,6 To · sauvegardes</text></g>
+<g class="sch-n li vert" data-n="med"><rect class="tu" x="660" y="666" width="200" height="46" rx="10"/><use href="#sch-nas" x="670" y="677" width="24" height="24"/><text class="tt" x="703" y="686">NAS médias</text><text class="ts" x="703" y="701">22 To</text></g>
+<g class="sch-f bleu" data-f="public" data-de="box jel net npm nxt pf"><path class="fh" d="M450 55L520 55"/><path class="ff" d="M450 55L520 55"/><path class="fh" d="M615 78L615 144"/><path class="ff" d="M615 78L615 144"/><path class="fh" d="M280 177L225 177Q216 177 216 186L216 272"/><path class="ff" d="M280 177L225 177Q216 177 216 186L216 272"/><path class="fh" d="M216 272L216 328Q216 335 209 335L202 335"/><path class="ff" d="M216 272L216 328Q216 335 209 335L202 335"/><path class="fh" d="M202 347L209 347Q216 347 216 354L216 396Q216 403 223 403L230 403"/><path class="ff" d="M202 347L209 347Q216 347 216 354L216 396Q216 403 223 403L230 403"/><path class="fp" d="M230 403L222 398L222 408z"/><path class="fh" d="M840 177L845.5 177Q851 177 851 182.5L851 272"/><path class="ff" d="M840 177L845.5 177Q851 177 851 182.5L851 272"/><path class="fh" d="M851 272L851 312"/><path class="ff" d="M851 272L851 312"/><path class="fp" d="M851 312L846 304L856 304z"/><g class="fn"><circle cx="485" cy="55" r="11"/><text x="485" y="59.5" text-anchor="middle">1</text></g><g class="fn"><circle cx="615" cy="128" r="11"/><text x="615" y="132.5" text-anchor="middle">2</text></g><g class="fn"><circle cx="42" cy="312" r="11"/><text x="42" y="316.5" text-anchor="middle">3</text></g><g class="fn"><circle cx="230" cy="380" r="11"/><text x="230" y="384.5" text-anchor="middle">4</text></g><g class="fn"><circle cx="731" cy="312" r="11"/><text x="731" y="316.5" text-anchor="middle">4</text></g></g>
+<g class="sch-f vert" data-f="admin" data-de="box gra net nom npm pf wg"><path class="fh" d="M224 55L300 55"/><path class="ff" d="M224 55L300 55"/><path class="fh" d="M450 55L520 55"/><path class="ff" d="M450 55L520 55"/><path class="fh" d="M615 78L615 144"/><path class="ff" d="M615 78L615 144"/><path class="fh" d="M280 177L225 177Q216 177 216 186L216 272"/><path class="ff" d="M280 177L225 177Q216 177 216 186L216 272"/><path class="fh" d="M216 272L216 328Q216 335 223 335L230 335"/><path class="ff" d="M216 272L216 328Q216 335 223 335L230 335"/><path class="fh" d="M230 347L202 347"/><path class="ff" d="M230 347L202 347"/><path class="fh" d="M122 358L122 380"/><path class="ff" d="M122 358L122 380"/><path class="fp" d="M122 380L117 372L127 372z"/><g class="fn"><circle cx="262" cy="55" r="11"/><text x="262" y="59.5" text-anchor="middle">1</text></g><g class="fn"><circle cx="615" cy="128" r="11"/><text x="615" y="132.5" text-anchor="middle">2</text></g><g class="fn"><circle cx="390" cy="312" r="11"/><text x="390" y="316.5" text-anchor="middle">3</text></g><g class="fn"><circle cx="42" cy="380" r="11"/><text x="42" y="384.5" text-anchor="middle">4</text></g></g>
+<g class="sch-f ambre" data-f="sauvegarde" data-de="buf hdd hot pbs"><path class="fh" d="M310 494L310 562Q310 571 319 571L520 571"/><path class="ff" d="M310 494L310 562Q310 571 319 571L520 571"/><path class="fp" d="M520 571L512 566L512 576z"/><path class="fh" d="M520 594L520 594L520 666"/><path class="ff" d="M520 594L520 594L520 666"/><path class="fh" d="M782 571L860 571"/><path class="ff" d="M782 571L860 571"/><path class="fp" d="M860 571L852 566L852 576z"/><g class="fn"><circle cx="390" cy="448" r="11"/><text x="390" y="452.5" text-anchor="middle">1</text></g><g class="fn"><circle cx="520" cy="634" r="11"/><text x="520" y="638.5" text-anchor="middle">2</text></g><g class="fn"><circle cx="822" cy="571" r="11"/><text x="822" y="575.5" text-anchor="middle">3</text></g></g>
+<g class="sch-e "><rect x="558.8" y="91" width="112.5" height="18" rx="5"/><text x="615" y="104" text-anchor="middle">10.255.255.0/24</text></g>
+</svg>
+<svg class="sch-svg haut" viewBox="0 0 360 1178" role="img" aria-labelledby="hl-h-t hl-h-d">
+<title id="hl-h-t">Architecture du HomeLab</title>
+<desc id="hl-h-d">Internet et la box du FAI mènent à pfSense, virtualisé dans Proxmox VE. pfSense dessert le LAN des services et la zone isolée de Nextcloud. Le VLAN 70 relie l&#x27;hôte aux deux NAS. L&#x27;administration à distance passe par WireGuard.</desc>
+<g class="sch-z accent hote"><rect x="4" y="160" width="352" height="920" rx="14"/></g>
+<g class="sch-z accent"><rect x="20" y="340" width="308" height="318" rx="14"/><text class="zt" x="34" y="363">LAN · Services</text><text class="zs" x="34" y="379">192.168.1.0/24</text></g>
+<g class="sch-z bleu"><rect x="20" y="678" width="308" height="236" rx="14"/><text class="zt" x="34" y="701">Zone isolée · Cloud</text><text class="zs" x="34" y="717">10.0.0.0/24</text></g>
+<g class="sch-z vert"><rect x="20" y="934" width="308" height="130" rx="14"/><text class="zt" x="34" y="957">Stockage</text><text class="zs" x="34" y="973">NFS par le VLAN 70, hors pare-feu</text></g>
+<path class="sch-l vert cible" data-l="a" d="M170 35L200 35"/>
+<path class="sch-l" data-l="b" d="M278 58L278 65Q278 72 271 72L187 72Q180 72 180 79L180 86"/>
+<path class="sch-l" data-l="c" d="M180 132L180 200"/>
+<path class="sch-l" data-l="lan" d="M174 296L174 340"/>
+<path class="sch-l" data-l="clo" d="M328 227L335 227Q342 227 342 234L342 748Q342 755 335 755L328 755"/>
+<path class="sch-l vert" data-l="n1" d="M98 1036L98 1073.5Q98 1078 93.5 1078L93.5 1078Q89 1078 89 1082.5L89 1120"/>
+<path class="sch-l vert" data-l="n2" d="M118 1036L118 1083Q118 1092 127 1092L262 1092Q271 1092 271 1101L271 1120"/>
+<text class="zt accent" x="20" y="184">Proxmox VE 9.2</text>
+<text class="zs" x="340" y="184" text-anchor="end">Ryzen 9 · 96 Go</text>
+<g class="sch-n li vert" data-n="nom"><rect class="tu" x="4" y="12" width="166" height="46" rx="10"/><use href="#sch-portable" x="14" y="23" width="24" height="24"/><text class="tt" x="47" y="32">Hugo</text><text class="ts" x="47" y="47">client WireGuard</text></g>
+<g class="sch-n li" data-n="net"><rect class="tu" x="200" y="12" width="156" height="46" rx="10"/><use href="#sch-internet" x="210" y="23" width="24" height="24"/><text class="tt" x="243" y="40">Internet</text></g>
+<g class="sch-n li" data-n="box"><rect class="tu" x="100" y="86" width="160" height="46" rx="10"/><use href="#sch-box" x="110" y="97" width="24" height="24"/><text class="tt" x="143" y="106">Box du FAI</text><text class="ts" x="143" y="121">NAT n°1</text></g>
+<g class="sch-n li rouge" data-n="pf"><rect class="tu" x="20" y="200" width="308" height="54" rx="10"/><image href="assets/icons/pfsense.svg" x="30" y="215" width="24" height="24"/><text class="tt" x="63" y="224">pfSense</text><text class="ts" x="63" y="239">pare-feu · 121 règles</text></g>
+<g class="sch-p rouge" data-n="pf"><rect x="20" y="268" width="96" height="28" rx="8"/><image href="assets/icons/snort.svg" x="27" y="274" width="16" height="16"/><text x="49" y="286.5">Snort IPS</text></g>
+<g class="sch-p rouge" data-n="pf"><rect x="122" y="268" width="112" height="28" rx="8"/><use href="#sch-bouclier" x="129" y="274" width="16" height="16"/><text x="151" y="286.5">pfBlockerNG</text></g>
+<g class="sch-p rouge" data-n="pf"><rect x="240" y="268" width="88" height="28" rx="8"/><use href="#sch-loupe" x="247" y="274" width="16" height="16"/><text x="269" y="286.5">DNSSEC</text></g>
+<g class="sch-n li" data-n="npm"><rect class="tu" x="32" y="394" width="132" height="46" rx="10"/><image href="assets/icons/nginx-proxy-manager.svg" x="42" y="405" width="24" height="24"/><text class="tt" x="75" y="414">Proxy web</text><text class="ts" x="75" y="429">CT 101</text></g>
+<g class="sch-n li" data-n="wg"><rect class="tu" x="184" y="394" width="132" height="46" rx="10"/><image href="assets/icons/wireguard.svg" x="194" y="405" width="24" height="24"/><text class="tt" x="227" y="414">VPN</text><text class="ts" x="227" y="429">CT 101</text></g>
+<g class="sch-n li" data-n="gra"><rect class="tu" x="32" y="460" width="132" height="46" rx="10"/><image href="assets/icons/grafana.svg" x="42" y="471" width="24" height="24"/><text class="tt" x="75" y="480">Supervision</text><text class="ts" x="75" y="495">CT 102</text></g>
+<g class="sch-n li" data-n="jel"><rect class="tu" x="184" y="460" width="132" height="46" rx="10"/><image href="assets/icons/jellyfin.svg" x="194" y="471" width="24" height="24"/><text class="tt" x="227" y="480">Jellyfin</text><text class="ts" x="227" y="495">CT 104</text></g>
+<g class="sch-n li" data-n="kde"><rect class="tu" x="32" y="526" width="132" height="46" rx="10"/><use href="#sch-poste" x="42" y="537" width="24" height="24"/><text class="tt" x="75" y="546">Bureau KDE</text><text class="ts" x="75" y="561">CT 106</text></g>
+<g class="sch-n li" data-n="ast"><rect class="tu" x="184" y="526" width="132" height="46" rx="10"/><image href="assets/icons/asterisk.png" x="194" y="537" width="24" height="24"/><text class="tt" x="227" y="546">Téléphonie</text><text class="ts" x="227" y="561">VM 600</text></g>
+<g class="sch-n li" data-n="pbs"><rect class="tu" x="32" y="592" width="132" height="46" rx="10"/><image href="assets/icons/proxmox-backup-server.svg" x="42" y="603" width="24" height="24"/><text class="tt" x="75" y="612">Sauvegarde</text><text class="ts" x="75" y="627">CT 107</text></g>
+<g class="sch-n li" data-n="adm"><rect class="tu" x="184" y="592" width="132" height="46" rx="10"/><image href="assets/icons/debian.svg" x="194" y="603" width="24" height="24"/><text class="tt" x="227" y="612">Admin</text><text class="ts" x="227" y="627">CT 998</text></g>
+<g class="sch-n li bleu" data-n="nxt"><rect class="tu" x="32" y="732" width="284" height="46" rx="10"/><image href="assets/icons/nextcloud.svg" x="42" y="743" width="24" height="24"/><text class="tt" x="75" y="752">Nextcloud</text><text class="ts" x="75" y="767">CT 105 · ni LAN ni NAS</text></g>
+<g class="sch-n li" data-n="cla"><rect class="tu" x="32" y="792" width="132" height="46" rx="10"/><use href="#sch-bouclier" x="42" y="803" width="24" height="24"/><text class="tt" x="75" y="812">Antivirus</text><text class="ts" x="75" y="827">ClamAV</text></g>
+<g class="sch-n li" data-n="red"><rect class="tu" x="184" y="792" width="132" height="46" rx="10"/><image href="assets/icons/redis.svg" x="194" y="803" width="24" height="24"/><text class="tt" x="227" y="812">Redis</text><text class="ts" x="227" y="827">cache</text></g>
+<g class="sch-n li" data-n="tlk"><rect class="tu" x="32" y="852" width="132" height="46" rx="10"/><use href="#sch-visio" x="42" y="863" width="24" height="24"/><text class="tt" x="75" y="872">Talk</text><text class="ts" x="75" y="887">visio</text></g>
+<g class="sch-n li" data-n="mdb"><rect class="tu" x="184" y="852" width="132" height="46" rx="10"/><image href="assets/icons/mariadb.svg" x="194" y="863" width="24" height="24"/><text class="tt" x="227" y="872">MariaDB</text><text class="ts" x="227" y="887">interne</text></g>
+<g class="sch-n li vert" data-n="hot"><rect class="tu" x="32" y="990" width="132" height="46" rx="10"/><image href="assets/icons/proxmox.svg" x="42" y="1001" width="24" height="24"/><text class="tt" x="75" y="1010">Hôte</text><text class="ts" x="75" y="1025">NFS</text></g>
+<g class="sch-n li vert" data-n="hdd"><rect class="tu" x="184" y="990" width="132" height="46" rx="10"/><use href="#sch-disque" x="194" y="1001" width="24" height="24"/><text class="tt" x="227" y="1010">Disque</text><text class="ts" x="227" y="1025">2e copie</text></g>
+<g class="sch-n li vert" data-n="buf"><rect class="tu" x="4" y="1120" width="170" height="46" rx="10"/><use href="#sch-nas" x="14" y="1131" width="24" height="24"/><text class="tt" x="47" y="1140">NAS Buffalo</text><text class="ts" x="47" y="1155">sauvegardes</text></g>
+<g class="sch-n li vert" data-n="med"><rect class="tu" x="186" y="1120" width="170" height="46" rx="10"/><use href="#sch-nas" x="196" y="1131" width="24" height="24"/><text class="tt" x="229" y="1140">NAS médias</text><text class="ts" x="229" y="1155">22 To</text></g>
+<g class="sch-f bleu" data-f="public" data-de="box jel net npm nxt pf"><path class="fh" d="M278 58L278 65Q278 72 271 72L187 72Q180 72 180 79L180 86"/><path class="ff" d="M278 58L278 65Q278 72 271 72L187 72Q180 72 180 79L180 86"/><path class="fh" d="M180 132L180 200"/><path class="ff" d="M180 132L180 200"/><path class="fh" d="M174 296L174 340"/><path class="ff" d="M174 296L174 340"/><path class="fh" d="M174 340L174 412Q174 417 169 417L164 417"/><path class="ff" d="M174 340L174 412Q174 417 169 417L164 417"/><path class="fh" d="M164 429L169 429Q174 429 174 434L174 478Q174 483 179 483L184 483"/><path class="ff" d="M164 429L169 429Q174 429 174 434L174 478Q174 483 179 483L184 483"/><path class="fp" d="M184 483L176 478L176 488z"/><path class="fh" d="M328 227L335 227Q342 227 342 234L342 748Q342 755 335 755L328 755"/><path class="ff" d="M328 227L335 227Q342 227 342 234L342 748Q342 755 335 755L328 755"/><path class="fh" d="M328 755L316 755"/><path class="ff" d="M328 755L316 755"/><path class="fp" d="M316 755L324 760L324 750z"/><g class="fn"><circle cx="226" cy="72" r="11"/><text x="226" y="76.5" text-anchor="middle">1</text></g><g class="fn"><circle cx="180" cy="146" r="11"/><text x="180" y="150.5" text-anchor="middle">2</text></g><g class="fn"><circle cx="32" cy="394" r="11"/><text x="32" y="398.5" text-anchor="middle">3</text></g><g class="fn"><circle cx="316" cy="460" r="11"/><text x="316" y="464.5" text-anchor="middle">4</text></g><g class="fn"><circle cx="32" cy="732" r="11"/><text x="32" y="736.5" text-anchor="middle">4</text></g></g>
+<g class="sch-f vert" data-f="admin" data-de="box gra net nom npm pf wg"><path class="fh" d="M170 35L200 35"/><path class="ff" d="M170 35L200 35"/><path class="fh" d="M278 58L278 65Q278 72 271 72L187 72Q180 72 180 79L180 86"/><path class="ff" d="M278 58L278 65Q278 72 271 72L187 72Q180 72 180 79L180 86"/><path class="fh" d="M180 132L180 200"/><path class="ff" d="M180 132L180 200"/><path class="fh" d="M174 296L174 340"/><path class="ff" d="M174 296L174 340"/><path class="fh" d="M174 340L174 412Q174 417 179 417L184 417"/><path class="ff" d="M174 340L174 412Q174 417 179 417L184 417"/><path class="fh" d="M184 429L164 429"/><path class="ff" d="M184 429L164 429"/><path class="fh" d="M98 440L98 460"/><path class="ff" d="M98 440L98 460"/><path class="fp" d="M98 460L93 452L103 452z"/><g class="fn"><circle cx="185" cy="35" r="11"/><text x="185" y="39.5" text-anchor="middle">1</text></g><g class="fn"><circle cx="180" cy="146" r="11"/><text x="180" y="150.5" text-anchor="middle">2</text></g><g class="fn"><circle cx="316" cy="394" r="11"/><text x="316" y="398.5" text-anchor="middle">3</text></g><g class="fn"><circle cx="32" cy="460" r="11"/><text x="32" y="464.5" text-anchor="middle">4</text></g></g>
+<g class="sch-f ambre" data-f="sauvegarde" data-de="buf hdd hot pbs"><path class="fh" d="M32 615L21 615Q12 615 12 624L12 1004Q12 1013 21 1013L32 1013"/><path class="ff" d="M32 615L21 615Q12 615 12 624L12 1004Q12 1013 21 1013L32 1013"/><path class="fp" d="M32 1013L24 1008L24 1018z"/><path class="fh" d="M98 1036L98 1073.5Q98 1078 93.5 1078L93.5 1078Q89 1078 89 1082.5L89 1120"/><path class="ff" d="M98 1036L98 1073.5Q98 1078 93.5 1078L93.5 1078Q89 1078 89 1082.5L89 1120"/><path class="fh" d="M164 1013L184 1013"/><path class="ff" d="M164 1013L184 1013"/><path class="fp" d="M184 1013L176 1008L176 1018z"/><g class="fn"><circle cx="32" cy="638" r="11"/><text x="32" y="642.5" text-anchor="middle">1</text></g><g class="fn"><circle cx="98" cy="1102" r="11"/><text x="98" y="1106.5" text-anchor="middle">2</text></g><g class="fn"><circle cx="316" cy="1036" r="11"/><text x="316" y="1040.5" text-anchor="middle">3</text></g></g>
+</svg>
+</div>
+<figcaption class="sch-textes" aria-live="polite">
+<p class="sch-texte" data-f="">Un seul serveur physique. pfSense y sépare les services, le cloud exposé et le stockage.</p>
+<div class="sch-texte bleu" data-f="public"><p>Un visiteur ouvre un site</p><ol><li>La box redirige les ports 80 et 443 vers pfSense&nbsp;: premier NAT.</li><li>pfSense filtre, et Snort bloque l'adresse des attaquants connus.</li><li>Le reverse proxy est l'unique porte d'entrée des sites, en HTTPS.</li><li>Il ouvre Jellyfin, ou Nextcloud qui reste seul dans sa zone.</li></ol></div>
+<div class="sch-texte vert" data-f="admin"><p>J'administre à distance</p><ol><li>Mon PC se connecte en WireGuard, où que je sois.</li><li>Seul le port 51820 est ouvert pour ça.</li><li>Une fois dans le tunnel, je suis traité comme un poste du LAN.</li><li>Les consoles s'ouvrent par le reverse proxy, qui les refuse à tout Internet.</li></ol></div>
+<div class="sch-texte ambre" data-f="sauvegarde"><p>Chaque nuit, tout est sauvegardé</p><ol><li>01:00&nbsp;: toutes les machines sont copiées vers Proxmox Backup Server.</li><li>Les données partent sur le NAS Buffalo, par le réseau de stockage.</li><li>04:00&nbsp;: une deuxième copie est écrite sur le disque local. Une alerte arrive sur mon téléphone au moindre échec.</li></ol></div>
+</figcaption>
+</figure>
+<!-- /schema:homelab -->
 
             <h3 class="hl-h3">Machines virtuelles et conteneurs</h3>
             <div class="hl-table-wrap">
@@ -727,6 +710,7 @@
     </footer>
 
     <script src="script_pages.js?v=20261221"></script>
+    <script src="script_schemas.js?v=20261222"></script>
 </body>
 
 </html>
