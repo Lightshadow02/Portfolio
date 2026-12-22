@@ -10,70 +10,76 @@
         content="Nerysia : réseau Minecraft Cobblemon multi-serveurs conçu par Hugo Loureiro. Proxy Velocity, 3 serveurs Fabric, Redis signé HMAC, site admin avec 2FA, anti-triche, 234 000 lignes de Java et 1 397 tests.">
     <meta name="author" content="Hugo Loureiro">
 
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' https: data:; connect-src 'self';">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 
     <meta property="og:title" content="Nerysia, réseau Minecraft multi-serveurs | Hugo Loureiro">
     <meta property="og:description" content="Architecture multi-serveurs, messages signés HMAC, site d'administration avec 2FA, anti-triche et chaîne de déploiement : l'étude de cas complète.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://hloureiro.fr/nerysia.html">
     <meta property="og:locale" content="fr_FR">
+    <meta property="og:image" content="https://hloureiro.fr/assets/partage/nerysia.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:alt" content="Nerysia : réseau Minecraft multi-serveurs, messages signés HMAC et site d'administration avec 2FA">
+    <meta name="twitter:card" content="summary_large_image">
 
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
     <link rel="canonical" href="https://hloureiro.fr/nerysia.html">
 
-    <link rel="stylesheet" href="style.css?v=20261210">
-    <link rel="stylesheet" href="style_homelab_page.css?v=20261210">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+    <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css?v=20261221">
+    <link rel="stylesheet" href="style_homelab_page.css?v=20261221">
+    <link rel="stylesheet" href="assets/fonts/icones.css?v=20261221">
 </head>
 
 <body class="hl-page ny-page">
 
     <nav class="navbar" aria-label="Navigation">
         <a href="index.html" class="logo">Hugo Loureiro</a>
-        <ul class="hl-nav">
+        <ul class="hl-nav" id="hl-nav">
             <li><a href="#origine">Origine</a></li>
             <li><a href="#site">Site</a></li>
             <li><a href="#architecture">Architecture</a></li>
+            <li><a href="#briques">Briques</a></li>
             <li><a href="#systeme">Système</a></li>
             <li><a href="#securite">Sécurité</a></li>
             <li><a href="#exploitation">Exploitation</a></li>
             <li><a href="#lecons">Leçons</a></li>
-            <li><a href="index.html#projets" class="hl-back"><i class="fas fa-arrow-left"></i> Portfolio</a></li>
+            <li><a href="#roadmap">Roadmap</a></li>
+            <li><a href="index.html#nerysia" class="hl-back"><i class="fas fa-arrow-left"></i> Portfolio</a></li>
         </ul>
     </nav>
 
     <main>
         <!-- En-tête -->
         <header class="section hl-hero">
-            <h1>Nerysia : un réseau Minecraft <span class="highlight">multi-serveurs</span>, pensé comme un vrai SI</h1>
+            <h1>Nerysia&nbsp;: un réseau Minecraft <span class="highlight">multi-serveurs</span>, pensé comme un vrai SI</h1>
             <p class="hl-lead">
                 Nerysia est un réseau de serveurs Minecraft <strong>Cobblemon</strong> (l'univers Pokémon) francophone, que j'ai co-fondé avec le streamer BurriTV et dont je suis le
-                <strong>responsable technique</strong> : administrateur, concepteur et responsable de toute l'infrastructure. Derrière le jeu, il y a une vraie architecture distribuée : un proxy, plusieurs serveurs
+                <strong>responsable technique</strong>&nbsp;: administrateur, concepteur et responsable de toute l'infrastructure. Derrière le jeu, il y a une vraie architecture distribuée&nbsp;: un proxy, plusieurs serveurs
                 qui partagent leurs données en temps réel, des messages signés, un site d'administration protégé par 2FA, un anti-triche,
-                un lanceur et une chaîne de déploiement automatisée. Le tout documenté comme un projet d'ingénierie : état, cahiers des charges, décisions et incidents.
+                un lanceur et une chaîne de déploiement automatisée. Le tout documenté comme un projet d'ingénierie&nbsp;: état, cahiers des charges, décisions et incidents.
             </p>
-            <p class="hl-status"><span class="available-dot" aria-hidden="true"></span> La bêta fermée est passée et le réseau tourne sur Pterodactyl. En cours : le site public.</p>
+            <p class="hl-status"><span class="available-dot" aria-hidden="true"></span> La bêta fermée est passée et le réseau tourne sur Pterodactyl. En cours&nbsp;: le site public.</p>
             <div class="hl-actions">
                 <a href="https://github.com/Lightshadow02/Nerysia-LAUCHER" target="_blank" rel="noopener" class="btn primary-btn"><i class="fab fa-github"></i> Le lanceur sur GitHub</a>
                 <a href="https://www.nerysia.fr" target="_blank" rel="noopener" class="btn secondary-btn"><i class="fas fa-globe"></i> Le site du serveur</a>
             </div>
 
             <div class="homelab-stats hl-stats">
-                <div><b>234 619</b><span>lignes de Java maison</span></div>
-                <div><b>1 397</b><span>tests JUnit automatisés</span></div>
+                <div><b>234&nbsp;619</b><span>lignes de Java maison</span></div>
+                <div><b>1&nbsp;397</b><span>tests JUnit automatisés</span></div>
                 <div><b>8</b><span>mods et plugins dans le monorepo</span></div>
                 <div><b>1 + 3</b><span>proxy Velocity + serveurs Fabric</span></div>
                 <div><b>HMAC</b><span>sur chaque message entre serveurs</span></div>
                 <div><b>69</b><span>récepteurs réseau limités en débit</span></div>
                 <div><b>63</b><span>permissions gérées par LuckPerms</span></div>
-                <div><b>142 → 4,6 Mo</b><span>poids du mod principal après optimisation</span></div>
+                <div><b>142 → 4,6&nbsp;Mo</b><span>poids du mod principal après optimisation</span></div>
             </div>
-            <p class="hl-note">Chiffres mesurés dans les dépôts le 19 novembre 2026. Le code source est privé : seul le lanceur est public.</p>
+            <p class="hl-note">Chiffres mesurés dans les dépôts le 19 novembre 2026. Le code source est privé&nbsp;: seul le lanceur est public.</p>
         </header>
 
         <!-- Origine -->
@@ -84,19 +90,19 @@
             <div class="hl-cards hl-cards-2">
                 <article class="hl-card">
                     <h3><i class="fas fa-temperature-high"></i> Un seul serveur, à bout de souffle</h3>
-                    <p>PokéStream faisait tout tourner sur <strong>un seul serveur</strong> : le monde, les Pokémon, l'économie et tous les joueurs. Il tournait trop fort, et ça se voyait en jeu : du lag, et de vrais problèmes pour les joueurs.</p>
+                    <p>PokéStream faisait tout tourner sur <strong>un seul serveur</strong>&nbsp;: le monde, les Pokémon, l'économie et tous les joueurs. Il tournait trop fort, et ça se voyait en jeu&nbsp;: du lag, et de vrais problèmes pour les joueurs.</p>
                 </article>
                 <article class="hl-card">
                     <h3><i class="fas fa-drafting-compass"></i> Une infrastructure conçue par nous</h3>
-                    <p>Avec BurriTV, on a décidé de repartir sur une base faite pour grandir. En tant que responsable technique, j'ai conçu une architecture <strong>répartie</strong> : un proxy devant plusieurs serveurs spécialisés (Hub, Faction, RP), pour partager la charge et augmenter la puissance disponible.</p>
+                    <p>Avec BurriTV, on a décidé de repartir sur une base faite pour grandir. En tant que responsable technique, j'ai conçu une architecture <strong>répartie</strong>&nbsp;: un proxy devant plusieurs serveurs spécialisés (Hub, Faction, RP), pour partager la charge et augmenter la puissance disponible.</p>
                 </article>
                 <article class="hl-card">
                     <h3><i class="fas fa-check-circle"></i> Le résultat sur la bêta</h3>
-                    <p>Sur la bêta fermée, la différence s'est vue tout de suite : <strong>beaucoup moins de lag</strong>, et tout fonctionnait sans accroc.</p>
+                    <p>Sur la bêta fermée, la différence s'est vue tout de suite&nbsp;: <strong>beaucoup moins de lag</strong>, et tout fonctionnait sans accroc.</p>
                 </article>
                 <article class="hl-card">
                     <h3><i class="fas fa-balance-scale"></i> Le prix à payer</h3>
-                    <p>Répartir la charge complique le développement : il faut <strong>synchroniser</strong> les joueurs, leurs Pokémon, l'argent et les sanctions entre plusieurs serveurs. On y arrive petit à petit, et le réseau commence à être vraiment solide. La suite de la page montre comment.</p>
+                    <p>Répartir la charge complique le développement&nbsp;: il faut <strong>synchroniser</strong> les joueurs, leurs Pokémon, l'argent et les sanctions entre plusieurs serveurs. On y arrive petit à petit, et le réseau commence à être vraiment solide. La suite de la page montre comment.</p>
                 </article>
             </div>
         </section>
@@ -108,27 +114,27 @@
             <div class="ny-gallery ny-shots">
                 <figure>
                     <a href="assets/nerysia/site-accueil.webp" target="_blank" rel="noopener"><img src="assets/nerysia/site-accueil.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Page d'accueil du site Nerysia : titre « À ton tour d'explorer Nerysia », capture du jeu et chiffres clés"></a>
-                    <figcaption>L'accueil : le jeu présenté en une page, en français et en anglais.</figcaption>
+                    <figcaption>L'accueil&nbsp;: le jeu présenté en une page, en français et en anglais.</figcaption>
                 </figure>
                 <figure>
                     <a href="assets/nerysia/site-arene.webp" target="_blank" rel="noopener"><img src="assets/nerysia/site-arene.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Section Arène classée : les six emblèmes de rang, de Bronze à Maître"></a>
-                    <figcaption>L'arène classée : six rangs, de Bronze à Maître, dessinés en pixel art pour le jeu.</figcaption>
+                    <figcaption>L'arène classée&nbsp;: six rangs, de Bronze à Maître, dessinés en pixel art pour le jeu.</figcaption>
                 </figure>
                 <figure>
                     <a href="assets/nerysia/site-rejoindre.webp" target="_blank" rel="noopener"><img src="assets/nerysia/site-rejoindre.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Page Rejoindre : trois étapes, puis les versions Faible, Moyen et Ultra"></a>
-                    <figcaption>Rejoindre en 3 étapes, sans adresse IP à retenir, et une version du jeu adaptée à chaque PC.</figcaption>
+                    <figcaption>Rejoindre en 3&nbsp;étapes, sans adresse IP à retenir, et une version du jeu adaptée à chaque PC.</figcaption>
                 </figure>
                 <figure>
                     <a href="assets/nerysia/site-connexion.webp" target="_blank" rel="noopener"><img src="assets/nerysia/site-connexion.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Page de connexion : un seul bouton Microsoft, la liste de ce que le site reçoit et de ce qu'il ne voit jamais"></a>
-                    <figcaption>La connexion Microsoft : ce que le site reçoit, et ce qu'il ne voit jamais.</figcaption>
+                    <figcaption>La connexion Microsoft&nbsp;: ce que le site reçoit, et ce qu'il ne voit jamais.</figcaption>
                 </figure>
                 <figure>
                     <a href="assets/nerysia/site-parents.webp" target="_blank" rel="noopener"><img src="assets/nerysia/site-parents.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Page pour les parents : le jeu, les achats, et ce qui se passe si l'enfant a moins de 18 ans"></a>
-                    <figcaption>Une page pour les parents : le jeu, les achats et les mineurs expliqués simplement.</figcaption>
+                    <figcaption>Une page pour les parents&nbsp;: le jeu, les achats et les mineurs expliqués simplement.</figcaption>
                 </figure>
                 <figure>
                     <a href="assets/nerysia/site-boutique.webp" target="_blank" rel="noopener"><img src="assets/nerysia/site-boutique.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Page Boutique : quatre packs de Nerygems, encore en préparation"></a>
-                    <figcaption>La boutique : une seule monnaie, sans caisse ni tirage au hasard.</figcaption>
+                    <figcaption>La boutique&nbsp;: une seule monnaie, sans caisse ni tirage au hasard.</figcaption>
                 </figure>
             </div>
             <p class="hl-note">Captures des maquettes du site, avec des données d'exemple.</p>
@@ -138,7 +144,7 @@
         <section id="architecture" class="section">
             <h2 class="section-title">Architecture</h2>
 
-            <div class="hl-svg-wrap">
+            <section class="hl-svg-wrap" tabindex="0" aria-label="Schéma d'architecture de Nerysia">
                 <svg class="hl-arch" viewBox="0 0 1000 640" role="img" aria-labelledby="ny-title ny-desc">
                     <title id="ny-title">Architecture du réseau Nerysia</title>
                     <desc id="ny-desc">Le joueur passe par le lanceur puis par le proxy Velocity, qui répartit vers trois serveurs Fabric (Hub, Faction, RP). Les serveurs partagent un Redis signé HMAC et une base MariaDB. Un serveur envoie toutes les 15 minutes un rapport signé au site d'administration, qui pousse une liste blanche de données vers le site public et publie les news du lanceur via GitHub. À gauche, la chaîne de publication : banc de test, dépôt test puis stable, mise à jour des conteneurs au démarrage.</desc>
@@ -277,50 +283,50 @@
                         <text x="520" y="599" class="t-mini">Aucun site ne peut commander le jeu</text>
                     </g>
                 </svg>
-            </div>
+            </section>
             <p class="hl-note hl-scroll-hint"><i class="fas fa-arrows-alt-h"></i> Sur mobile, faites glisser le schéma horizontalement.</p>
 
             <h3 class="hl-h3">Les flux, du plus sensible au moins sensible</h3>
             <div class="hl-table-wrap">
-                <table class="hl-table">
+                <table class="hl-table hl-table-cartes hl-table-flux">
                     <thead>
-                        <tr><th>De</th><th>Vers</th><th>Quoi</th><th>Protection</th></tr>
+                        <tr><th scope="col">De</th><th scope="col">Vers</th><th scope="col">Quoi</th><th scope="col">Protection</th></tr>
                     </thead>
                     <tbody>
-                        <tr><td>Joueur</td><td>Proxy Velocity</td><td>Connexion de jeu</td><td>Authentification Mojang (<code>online-mode</code>), forwarding moderne signé vers les serveurs</td></tr>
-                        <tr><td>Serveurs</td><td>Redis</td><td>Chat réseau, TPA et homes entre serveurs, sanctions, verrous</td><td class="ok">HMAC-SHA256, horodatage, fenêtre anti-rejeu de 30 s</td></tr>
-                        <tr><td>Proxy</td><td>Serveurs</td><td>Ordres de l'arène, grades</td><td class="ok">Jeton dérivé du secret Velocity</td></tr>
-                        <tr><td>Un serveur</td><td>Site admin</td><td>Rapport complet, toutes les 15 min (un seul envoyeur grâce à un verrou Redis)</td><td class="ok">HMAC du corps brut, vérifié avant tout décodage, réception idempotente</td></tr>
-                        <tr><td>Site admin</td><td>Site public</td><td>Classements, fiches publiques</td><td class="ok">Liste blanche champ par champ, envoi signé</td></tr>
-                        <tr><td>Site admin</td><td>GitHub → lanceur</td><td>News du lanceur</td><td>Jeton limité à un dépôt, HTML filtré par liste blanche</td></tr>
-                        <tr><td>Lanceur</td><td>Hébergeur du modpack</td><td>121 mods, mise à jour toutes les 10 min</td><td>Empreintes MD5 du manifeste de distribution</td></tr>
+                        <tr><td>Joueur</td><td>Proxy Velocity</td><td data-label="Quoi">Connexion de jeu</td><td data-label="Protection">Authentification Mojang (<code>online-mode</code>), forwarding moderne signé vers les serveurs</td></tr>
+                        <tr><td>Serveurs</td><td>Redis</td><td data-label="Quoi">Chat réseau, TPA et homes entre serveurs, sanctions, verrous</td><td class="ok" data-label="Protection">HMAC-SHA256, horodatage, fenêtre anti-rejeu de 30&nbsp;s</td></tr>
+                        <tr><td>Proxy</td><td>Serveurs</td><td data-label="Quoi">Ordres de l'arène, grades</td><td class="ok" data-label="Protection">Jeton dérivé du secret Velocity</td></tr>
+                        <tr><td>Un serveur</td><td>Site admin</td><td data-label="Quoi">Rapport complet, toutes les 15&nbsp;min (un seul envoyeur grâce à un verrou Redis)</td><td class="ok" data-label="Protection">HMAC du corps brut, vérifié avant tout décodage, réception idempotente</td></tr>
+                        <tr><td>Site admin</td><td>Site public</td><td data-label="Quoi">Classements, fiches publiques</td><td class="ok" data-label="Protection">Liste blanche champ par champ, envoi signé</td></tr>
+                        <tr><td>Site admin</td><td>GitHub → lanceur</td><td data-label="Quoi">News du lanceur</td><td data-label="Protection">Jeton limité à un dépôt, HTML filtré par liste blanche</td></tr>
+                        <tr><td>Lanceur</td><td>Hébergeur du modpack</td><td data-label="Quoi">121&nbsp;mods, mise à jour toutes les 10&nbsp;min</td><td data-label="Protection">Empreintes MD5 du manifeste de distribution</td></tr>
                     </tbody>
                 </table>
             </div>
-            <p class="hl-note">Les données ne remontent jamais dans l'autre sens : le site public n'appelle pas l'admin, et aucun site n'a de bouton qui agit sur le jeu. Les sanctions se font en jeu.</p>
+            <p class="hl-note">Les données ne remontent jamais dans l'autre sens&nbsp;: le site public n'appelle pas l'admin, et aucun site n'a de bouton qui agit sur le jeu. Les sanctions se font en jeu.</p>
         </section>
 
         <!-- Briques -->
         <section id="briques" class="section">
             <h2 class="section-title">Les briques logicielles</h2>
             <div class="hl-table-wrap">
-                <table class="hl-table">
+                <table class="hl-table hl-table-cartes">
                     <thead>
-                        <tr><th>Brique</th><th>Rôle</th><th>Technologies</th><th>Taille</th><th>État</th></tr>
+                        <tr><th scope="col">Brique</th><th scope="col">Rôle</th><th scope="col">Technologies</th><th scope="col">Taille</th><th scope="col">État</th></tr>
                     </thead>
                     <tbody>
-                        <tr><th>Mod principal</th><td>Économie, menus, administration en jeu, anti-triche, journal, raids, caisses, homes et TPA, musique, grades, envoi vers le site</td><td>Java 21, Fabric 1.21.1, Cobblemon, Jedis, HikariCP</td><td>98 476 lignes · 592 tests · ~55 commandes</td><td>v1.8.8</td></tr>
-                        <tr><th>PNJ</th><td>Dialogues, boutiques, combats, routines, éditeur en jeu</td><td>Fabric, GeckoLib</td><td>25 661 lignes</td><td>8 phases livrées</td></tr>
-                        <tr><th>Arène</th><td>Combats classés Elo, file d'attente sur tout le réseau, arbitrée par le proxy</td><td>Fabric + Velocity</td><td>7 540 lignes</td><td>livrée</td></tr>
-                        <tr><th>Brèches</th><td>Portails vers les Pokémon légendaires</td><td>Fabric</td><td>7 900 lignes</td><td class="no">en cours</td></tr>
-                        <tr><th>Plugin proxy</th><td>Grades LuckPerms, TAB réseau, sanctions réseau, arbitre de l'arène</td><td>Velocity 3.5</td><td>3 839 lignes · 36 tests</td><td>livré</td></tr>
-                        <tr><th>Attaques, cosmétiques, assets</th><td>338 attaques animées, cosmétiques Cobblemon, 65 musiques, police</td><td>Fabric</td><td>—</td><td>livrés</td></tr>
-                        <tr><th>Nery-lib</th><td>Bibliothèque de menus déclaratifs : un écran = un fichier JSON, rechargeable à chaud</td><td>Fabric</td><td>41 778 lignes · 443 tests</td><td>v0.34</td></tr>
-                        <tr><th>NerysiaQuest</th><td>Quêtes partagées entre serveurs, éditeur en jeu, API</td><td>Fabric, SQLite / MySQL, HikariCP</td><td>27 902 lignes · 255 tests</td><td>v2.11</td></tr>
-                        <tr><th>Site admin</th><td>Reçoit, range, affiche et alerte : tableau de bord, fiches joueurs, modération, économie, chat</td><td>Node 24, Express, SQLite + FTS5, Docker</td><td>7 067 lignes · 36 tests · 41 tables</td><td class="no">bêta</td></tr>
-                        <tr><th>Site public</th><td>Statut, classements, fiches joueurs, connexion Microsoft, espace joueur, page pour les parents</td><td>HTML/JS, PHP 8.3, GitHub Actions</td><td>14 pages</td><td class="no">en cours de finition</td></tr>
-                        <tr><th>Lanceur</th><td>3 profils de performance conseillés selon le PC, mises à jour automatiques, news, français et anglais, journaux de dépannage qui masquent jetons et e-mails</td><td>Electron (fork de HeliosLauncher)</td><td>modpack : 121 mods, ~707 Mo</td><td>v1.0.20 · Windows, macOS, Linux</td></tr>
-                        <tr><th>Wiki</th><td>Pokédex de 1 019 espèces, baies, factions</td><td>React 18</td><td>—</td><td class="no">refonte prévue</td></tr>
+                        <tr><th scope="row">Mod principal</th><td data-label="Rôle">Économie, menus, administration en jeu, anti-triche, journal, raids, caisses, homes et TPA, musique, grades, envoi vers le site</td><td data-label="Technologies">Java 21, Fabric 1.21.1, Cobblemon, Jedis, HikariCP</td><td data-label="Taille">98&nbsp;476&nbsp;lignes · 592&nbsp;tests · ~55&nbsp;commandes</td><td data-label="État">v1.8.8</td></tr>
+                        <tr><th scope="row">PNJ</th><td data-label="Rôle">Dialogues, boutiques, combats, routines, éditeur en jeu</td><td data-label="Technologies">Fabric, GeckoLib</td><td data-label="Taille">25&nbsp;661&nbsp;lignes</td><td data-label="État">8 phases livrées</td></tr>
+                        <tr><th scope="row">Arène</th><td data-label="Rôle">Combats classés Elo, file d'attente sur tout le réseau, arbitrée par le proxy</td><td data-label="Technologies">Fabric + Velocity</td><td data-label="Taille">7&nbsp;540&nbsp;lignes</td><td data-label="État">livrée</td></tr>
+                        <tr><th scope="row">Brèches</th><td data-label="Rôle">Portails vers les Pokémon légendaires</td><td data-label="Technologies">Fabric</td><td data-label="Taille">7&nbsp;900&nbsp;lignes</td><td class="no" data-label="État">en cours</td></tr>
+                        <tr><th scope="row">Plugin proxy</th><td data-label="Rôle">Grades LuckPerms, TAB réseau, sanctions réseau, arbitre de l'arène</td><td data-label="Technologies">Velocity 3.5</td><td data-label="Taille">3&nbsp;839&nbsp;lignes · 36&nbsp;tests</td><td data-label="État">livré</td></tr>
+                        <tr><th scope="row">Attaques, cosmétiques, assets</th><td data-label="Rôle">338 attaques animées, cosmétiques Cobblemon, 65 musiques, police</td><td data-label="Technologies">Fabric</td><td data-label="Taille">—</td><td data-label="État">livrés</td></tr>
+                        <tr><th scope="row">Nery-lib</th><td data-label="Rôle">Bibliothèque de menus déclaratifs&nbsp;: un écran = un fichier JSON, rechargeable à chaud</td><td data-label="Technologies">Fabric</td><td data-label="Taille">41&nbsp;778&nbsp;lignes · 443&nbsp;tests</td><td data-label="État">v0.34</td></tr>
+                        <tr><th scope="row">NerysiaQuest</th><td data-label="Rôle">Quêtes partagées entre serveurs, éditeur en jeu, API</td><td data-label="Technologies">Fabric, SQLite / MySQL, HikariCP</td><td data-label="Taille">27&nbsp;902&nbsp;lignes · 255&nbsp;tests</td><td data-label="État">v2.11</td></tr>
+                        <tr><th scope="row">Site admin</th><td data-label="Rôle">Reçoit, range, affiche et alerte&nbsp;: tableau de bord, fiches joueurs, modération, économie, chat</td><td data-label="Technologies">Node 24, Express, SQLite + FTS5, Docker</td><td data-label="Taille">7&nbsp;067&nbsp;lignes · 36&nbsp;tests · 41 tables</td><td class="no" data-label="État">bêta</td></tr>
+                        <tr><th scope="row">Site public</th><td data-label="Rôle">Statut, classements, fiches joueurs, connexion Microsoft, espace joueur, page pour les parents</td><td data-label="Technologies">HTML/JS, PHP 8.3, GitHub Actions</td><td data-label="Taille">14&nbsp;pages</td><td class="no" data-label="État">en cours de finition</td></tr>
+                        <tr><th scope="row">Lanceur</th><td data-label="Rôle">3 profils de performance conseillés selon le PC, mises à jour automatiques, news, français et anglais, journaux de dépannage qui masquent jetons et e-mails</td><td data-label="Technologies">Electron (fork de HeliosLauncher)</td><td data-label="Taille">modpack&nbsp;: 121&nbsp;mods, ~707&nbsp;Mo</td><td data-label="État">v1.0.20 · Windows, macOS, Linux</td></tr>
+                        <tr><th scope="row">Wiki</th><td data-label="Rôle">Pokédex de 1&nbsp;019 espèces, baies, factions</td><td data-label="Technologies">React 18</td><td data-label="Taille">—</td><td class="no" data-label="État">refonte prévue</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -330,24 +336,24 @@
         <!-- Système -->
         <section id="systeme" class="section">
             <h2 class="section-title">Conception système</h2>
-            <p class="hl-intro">Un réseau de jeu, c'est un <strong>système distribué</strong> : plusieurs serveurs, un état partagé, des pannes partielles et une dépendance majeure (Cobblemon) qui change d'API plusieurs fois par an.</p>
+            <p class="hl-intro">Un réseau de jeu, c'est un <strong>système distribué</strong>&nbsp;: plusieurs serveurs, un état partagé, des pannes partielles et une dépendance majeure (Cobblemon) qui change d'API plusieurs fois par an.</p>
 
             <div class="hl-cards">
                 <article class="hl-card">
                     <h3><i class="fas fa-project-diagram"></i> Synchronisation entre serveurs</h3>
-                    <p>Une couche Redis d'environ 2 200 lignes, dont dépendent 27 fichiers : chat commun, TPA et homes d'un serveur à l'autre, sanctions, verrous. Chaque message est <strong>signé</strong> sur un JSON canonique (clés triées).</p>
+                    <p>Une couche Redis d'environ 2&nbsp;200&nbsp;lignes, dont dépendent 27 fichiers&nbsp;: chat commun, TPA et homes d'un serveur à l'autre, sanctions, verrous. Chaque message est <strong>signé</strong> sur un JSON canonique (clés triées).</p>
                 </article>
                 <article class="hl-card">
                     <h3><i class="fas fa-power-off"></i> Démarrage résilient</h3>
-                    <p><strong>48 étapes</strong> de démarrage isolées : si l'une tombe, les autres démarrent, et le récapitulatif nomme les domaines en échec. Le serveur démarre même sans Cobblemon.</p>
+                    <p><strong>48&nbsp;étapes</strong> de démarrage isolées&nbsp;: si l'une tombe, les autres démarrent, et le récapitulatif nomme les domaines en échec. Le serveur démarre même sans Cobblemon.</p>
                 </article>
                 <article class="hl-card">
                     <h3><i class="fas fa-plug"></i> Un sas pour la dépendance critique</h3>
-                    <p>Les 88 appels à Cobblemon passent par un <strong>sas unique</strong> qui attrape aussi les <code>Error</code> : une rupture d'API ne lève pas une <code>Exception</code>, et un <code>catch</code> classique ne protège de rien.</p>
+                    <p>Les 88 appels à Cobblemon passent par un <strong>sas unique</strong> qui attrape aussi les <code>Error</code>&nbsp;: une rupture d'API ne lève pas une <code>Exception</code>, et un <code>catch</code> classique ne protège de rien.</p>
                 </article>
                 <article class="hl-card">
                     <h3><i class="fas fa-compress"></i> Protocole maîtrisé</h3>
-                    <p>Les 33 champs JSON du réseau sont <strong>compressés</strong> (facteur ~16). Le protocole Minecraft coupe la connexion au-delà de 32 767 caractères : un serveur devenait inaccessible en boucle avant cette correction.</p>
+                    <p>Les 33 champs JSON du réseau sont <strong>compressés</strong> (facteur ~16). Le protocole Minecraft coupe la connexion au-delà de 32&nbsp;767&nbsp;caractères&nbsp;: un serveur devenait inaccessible en boucle avant cette correction.</p>
                 </article>
                 <article class="hl-card">
                     <h3><i class="fas fa-sitemap"></i> Point d'entrée réseau unique</h3>
@@ -355,15 +361,15 @@
                 </article>
                 <article class="hl-card">
                     <h3><i class="fas fa-database"></i> Cohérence des données</h3>
-                    <p>Le contrôle se fait <strong>dans la requête SQL</strong>, pas avant. Règle absolue : on n'écrit jamais un état déduit d'une lecture en erreur, qui ressemblerait à un joueur neuf et écraserait la vraie donnée.</p>
+                    <p>Le contrôle se fait <strong>dans la requête SQL</strong>, pas avant. Règle absolue&nbsp;: on n'écrit jamais un état déduit d'une lecture en erreur, qui ressemblerait à un joueur neuf et écraserait la vraie donnée.</p>
                 </article>
                 <article class="hl-card">
                     <h3><i class="fas fa-vial"></i> Tests à trois niveaux</h3>
-                    <p>JUnit sur la logique pure (<strong>1 397 tests</strong>, vérifiés par mutation), démarrage d'un serveur sans Cobblemon, puis le jar réellement livré sur un vrai réseau de test. Les 59 écrans sont vérifiés hors jeu en 3 secondes.</p>
+                    <p>JUnit sur la logique pure (<strong>1&nbsp;397&nbsp;tests</strong>, vérifiés par mutation), démarrage d'un serveur sans Cobblemon, puis le jar réellement livré sur un vrai réseau de test. Les 59 écrans sont vérifiés hors jeu en 3&nbsp;secondes.</p>
                 </article>
                 <article class="hl-card">
                     <h3><i class="fas fa-tachometer-alt"></i> Performance mesurée</h3>
-                    <p>Profilage avec spark et JFR : le code Nerysia pèse <strong>moins de 1 %</strong> du thread principal, contre 32 % pour Cobblemon. Le mod principal est passé de 142,4 Mo à 4,6 Mo.</p>
+                    <p>Profilage avec spark et JFR&nbsp;: le code Nerysia pèse <strong>moins de 1&nbsp;%</strong> du thread principal, contre 32&nbsp;% pour Cobblemon. Le mod principal est passé de 142,4&nbsp;Mo à 4,6&nbsp;Mo.</p>
                 </article>
             </div>
         </section>
@@ -371,13 +377,13 @@
         <!-- Sécurité -->
         <section id="securite" class="section">
             <h2 class="section-title">Sécurité</h2>
-            <p class="hl-intro">Un serveur de jeu public est attaqué en permanence : triche, duplication d'objets, injection de paquets, vol de compte staff. La sécurité est pensée <strong>de bout en bout</strong>, du protocole de jeu jusqu'au site d'administration.</p>
+            <p class="hl-intro">Un serveur de jeu public est attaqué en permanence&nbsp;: triche, duplication d'objets, injection de paquets, vol de compte staff. La sécurité est pensée <strong>de bout en bout</strong>, du protocole de jeu jusqu'au site d'administration.</p>
 
             <h3 class="hl-h3 hl-h3-tight"><i class="fas fa-network-wired"></i> Entre les serveurs</h3>
             <div class="hl-cards">
                 <article class="hl-card">
                     <h3><i class="fas fa-signature"></i> Messages signés HMAC</h3>
-                    <p>HMAC-SHA256, horodatage, <strong>fenêtre anti-rejeu de 30 s</strong>, comparaison en temps constant. Une faille où un message <strong>non signé était accepté</strong> (fail-open) a été trouvée et corrigée.</p>
+                    <p>HMAC-SHA256, horodatage, <strong>fenêtre anti-rejeu de 30&nbsp;s</strong>, comparaison en temps constant. Une faille où un message <strong>non signé était accepté</strong> (fail-open) a été trouvée et corrigée.</p>
                 </article>
                 <article class="hl-card">
                     <h3><i class="fas fa-key"></i> Ordres du proxy authentifiés</h3>
@@ -385,7 +391,7 @@
                 </article>
                 <article class="hl-card">
                     <h3><i class="fas fa-ban"></i> Sanctions à l'échelle du réseau</h3>
-                    <p>Derrière un proxy, un bannissement local ne suffit pas : le joueur rebondissait sur un autre serveur. Les sanctions sont appliquées <strong>par le proxy</strong>, persistées et rejouées.</p>
+                    <p>Derrière un proxy, un bannissement local ne suffit pas&nbsp;: le joueur rebondissait sur un autre serveur. Les sanctions sont appliquées <strong>par le proxy</strong>, persistées et rejouées.</p>
                 </article>
             </div>
 
@@ -393,11 +399,11 @@
             <div class="hl-cards">
                 <article class="hl-card">
                     <h3><i class="fas fa-user-secret"></i> Anti-triche</h3>
-                    <p>Débit limité par <strong>réservoirs à jetons</strong> (alerte à 150 refus en 10 s, expulsion à 500), <strong>liste noire de mods</strong> demandée au client, argent, IV ou shiny anormaux, Pokémon dupliqués, vitesse, X-ray. Il signale ; il ne sanctionne seul que 3 cas sûrs.</p>
+                    <p>Débit limité par <strong>réservoirs à jetons</strong> (alerte à 150 refus en 10&nbsp;s, expulsion à 500), <strong>liste noire de mods</strong> demandée au client, argent, IV ou shiny anormaux, Pokémon dupliqués, vitesse, X-ray. Il signale&nbsp;; il ne sanctionne seul que 3 cas sûrs.</p>
                 </article>
                 <article class="hl-card">
                     <h3><i class="fas fa-bomb"></i> Anti-bombe de décompression</h3>
-                    <p>Tout JSON envoyé par un client est plafonné à <strong>128 Kio compressés et 2 Mio décompressés</strong>, avant tout contrôle de permission : un paquet piégé ne peut pas saturer la mémoire du serveur.</p>
+                    <p>Tout JSON envoyé par un client est plafonné à <strong>128&nbsp;Kio compressés et 2&nbsp;Mio décompressés</strong>, avant tout contrôle de permission&nbsp;: un paquet piégé ne peut pas saturer la mémoire du serveur.</p>
                 </article>
                 <article class="hl-card">
                     <h3><i class="fas fa-folder-minus"></i> Anti path traversal</h3>
@@ -405,11 +411,11 @@
                 </article>
                 <article class="hl-card">
                     <h3><i class="fas fa-user-shield"></i> Escalade de privilèges corrigée</h3>
-                    <p>Un contrôle de niveau OP codé en dur contournait LuckPerms, alors que certaines récompenses s'exécutent au niveau console : un modérateur pouvait <strong>exécuter des commandes console</strong>. Toutes les permissions passent maintenant par un gestionnaire unique (63 nœuds).</p>
+                    <p>Un contrôle de niveau OP codé en dur contournait LuckPerms, alors que certaines récompenses s'exécutent au niveau console&nbsp;: un modérateur pouvait <strong>exécuter des commandes console</strong>. Toutes les permissions passent maintenant par un gestionnaire unique (63 nœuds).</p>
                 </article>
                 <article class="hl-card">
                     <h3><i class="fas fa-lock"></i> Menus en fail-closed</h3>
-                    <p>Dans la bibliothèque de menus, une action « commande » n'est exécutée que si une <strong>règle typée côté serveur</strong> l'autorise ; l'ouverture de liens vérifie l'hôte, et l'ouverture d'écrans est limitée.</p>
+                    <p>Dans la bibliothèque de menus, une action «&nbsp;commande&nbsp;» n'est exécutée que si une <strong>règle typée côté serveur</strong> l'autorise&nbsp;; l'ouverture de liens vérifie l'hôte, et l'ouverture d'écrans est limitée.</p>
                 </article>
             </div>
 
@@ -421,37 +427,37 @@
                 </article>
                 <article class="hl-card">
                     <h3><i class="fas fa-user-tag"></i> Moindre privilège</h3>
-                    <p>Quatre rôles : Modérateur, Admin, Admin MP, Fondateur. Le chat et les messages privés ne sont lisibles qu'avec le bon rôle, et <strong>après avoir saisi un motif</strong>.</p>
+                    <p>Quatre rôles&nbsp;: Modérateur, Admin, Admin MP, Fondateur. Le chat et les messages privés ne sont lisibles qu'avec le bon rôle, et <strong>après avoir saisi un motif</strong>.</p>
                 </article>
                 <article class="hl-card">
                     <h3><i class="fas fa-clipboard-list"></i> Traçabilité et RGPD</h3>
-                    <p>Chaque lecture du chat ou des MP est <strong>journalisée</strong> et visible des autres admins. Rétention : 90 jours pour le chat et les MP, 30 jours pour les mesures, 7 jours pour les envois bruts.</p>
+                    <p>Chaque lecture du chat ou des MP est <strong>journalisée</strong> et visible des autres admins. Rétention&nbsp;: 90&nbsp;jours pour le chat et les MP, 30&nbsp;jours pour les mesures, 7&nbsp;jours pour les envois bruts.</p>
                 </article>
                 <article class="hl-card">
                     <h3><i class="fas fa-inbox"></i> Réception robuste</h3>
-                    <p>Signature vérifiée <strong>avant tout décodage</strong>, en temps constant, plusieurs clés acceptées pendant une rotation. Réception idempotente (un rejeu n'a aucun effet), limitée à 30 requêtes par minute et 25 Mo.</p>
+                    <p>Signature vérifiée <strong>avant tout décodage</strong>, en temps constant, plusieurs clés acceptées pendant une rotation. Réception idempotente (un rejeu n'a aucun effet), limitée à 30 requêtes par minute et 25&nbsp;Mo.</p>
                 </article>
                 <article class="hl-card">
                     <h3><i class="fas fa-code"></i> Durcissement web</h3>
-                    <p>CSP <code>script-src 'self'</code>, <code>frame-ancestors 'none'</code>, HSTS, nosniff, no-referrer, noindex ; tout texte de joueur est échappé. Conteneur non-root, sauvegardes chiffrées en GPG, aucun port ouvert vers Internet.</p>
+                    <p>CSP <code>script-src 'self'</code>, <code>frame-ancestors 'none'</code>, HSTS, nosniff, no-referrer, noindex&nbsp;; tout texte de joueur est échappé. Conteneur non-root, sauvegardes chiffrées en GPG, aucun port ouvert vers Internet.</p>
                 </article>
                 <article class="hl-card">
                     <h3><i class="fas fa-filter"></i> Fuite de données impossible par conception</h3>
-                    <p>Vers le site public, seule une <strong>liste blanche champ par champ</strong> sort : ni IV, ni soldes, ni chat, ni sanctions, ni positions de bases. Le site public utilise OAuth Microsoft avec <strong>PKCE</strong>, CSRF et limite de débit.</p>
+                    <p>Vers le site public, seule une <strong>liste blanche champ par champ</strong> sort&nbsp;: ni IV, ni soldes, ni chat, ni sanctions, ni positions de bases. Le site public utilise OAuth Microsoft avec <strong>PKCE</strong>, CSRF et limite de débit.</p>
                 </article>
             </div>
 
             <div class="ny-gallery ny-shots hl-mt">
                 <figure>
                     <a href="assets/nerysia/admin-tableau.webp" target="_blank" rel="noopener"><img src="assets/nerysia/admin-tableau.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Tableau de bord du site d'administration : trois serveurs et le proxy, avec joueurs, TPS, RAM et CPU, puis les courbes sur 24 heures"></a>
-                    <figcaption>Le tableau de bord : l'état des 3 serveurs et du proxy, envoyé toutes les 15 minutes par le jeu.</figcaption>
+                    <figcaption>Le tableau de bord&nbsp;: l'état des 3&nbsp;serveurs et du proxy, envoyé toutes les 15&nbsp;minutes par le jeu.</figcaption>
                 </figure>
                 <figure>
                     <a href="assets/nerysia/admin-moderation.webp" target="_blank" rel="noopener"><img src="assets/nerysia/admin-moderation.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Page Modération et anti-triche : compteurs, puis des alertes de Pokémon présents chez deux joueurs au même instant, chacune avec un bouton Marquer traitée"></a>
-                    <figcaption>L'anti-triche : un même Pokémon repéré chez deux joueurs au même instant, alerte à traiter.</figcaption>
+                    <figcaption>L'anti-triche&nbsp;: un même Pokémon repéré chez deux joueurs au même instant, alerte à traiter.</figcaption>
                 </figure>
             </div>
-            <p class="hl-note">Captures prises avec les données de démonstration de la bêta : pseudos et chiffres sont fictifs.</p>
+            <p class="hl-note">Captures prises avec les données de démonstration de la bêta&nbsp;: pseudos et chiffres sont fictifs.</p>
         </section>
 
         <!-- Exploitation -->
@@ -463,18 +469,18 @@
                 <div class="hl-step">
                     <i class="fas fa-flask"></i>
                     <b>Banc de test</b>
-                    <span>proxy + 3 serveurs + Redis + MariaDB</span>
+                    <span>proxy + 3&nbsp;serveurs + Redis + MariaDB</span>
                 </div>
                 <div class="hl-link"><span>publication<br>scriptée</span></div>
                 <div class="hl-step hl-step-main">
                     <i class="fas fa-box"></i>
-                    <b>Canal « test »</b>
+                    <b>Canal «&nbsp;test&nbsp;»</b>
                     <span>empreintes SHA-256</span>
                 </div>
                 <div class="hl-link"><span>validé</span></div>
                 <div class="hl-step hl-step-main">
                     <i class="fas fa-box-open"></i>
-                    <b>Canal « stable »</b>
+                    <b>Canal «&nbsp;stable&nbsp;»</b>
                     <span>retour arrière possible</span>
                 </div>
                 <div class="hl-link"><span>au<br>démarrage</span></div>
@@ -489,19 +495,19 @@
                 <div>
                     <h3 class="hl-h3 hl-h3-tight"><i class="fas fa-rocket"></i> Déploiement</h3>
                     <ul class="featured-list">
-                        <li><i class="fas fa-cubes"></i> <strong>Un seul modèle de serveur</strong> (egg Pterodactyl) pour les 3 serveurs : le rôle (Hub, Faction, RP) est une variable.</li>
+                        <li><i class="fas fa-cubes"></i> <strong>Un seul modèle de serveur</strong> (egg Pterodactyl) pour les 3&nbsp;serveurs&nbsp;: le rôle (Hub, Faction, RP) est une variable.</li>
                         <li><i class="fas fa-sync-alt"></i> Au démarrage, chaque conteneur compare son contenu au manifeste de son rôle, <strong>vérifie chaque jar</strong>, range au lieu d'effacer et garde les configurations modifiées à la main.</li>
-                        <li><i class="fas fa-user-secret"></i> La publication <strong>s'arrête si un secret</strong> se retrouve dans une configuration publiée ; les accès sont masqués dans la console.</li>
-                        <li><i class="fas fa-download"></i> Téléchargement parallèle avec reprise : de 3,9 à 14 Mo/s malgré le bridage par connexion de l'hébergeur.</li>
+                        <li><i class="fas fa-user-secret"></i> La publication <strong>s'arrête si un secret</strong> se retrouve dans une configuration publiée&nbsp;; les accès sont masqués dans la console.</li>
+                        <li><i class="fas fa-download"></i> Téléchargement parallèle avec reprise&nbsp;: de 3,9 à 14&nbsp;Mo/s malgré le bridage par connexion de l'hébergeur.</li>
                     </ul>
                 </div>
                 <div>
                     <h3 class="hl-h3 hl-h3-tight"><i class="fas fa-bell"></i> Supervision et alertes</h3>
                     <ul class="featured-list">
-                        <li><i class="fas fa-heartbeat"></i> TPS, CPU, RAM et entités de chaque serveur <strong>toutes les 10 secondes</strong> ; profils spark et JFR en cas de lenteur.</li>
-                        <li><i class="fab fa-discord"></i> Alertes Discord au staff : plus rien reçu depuis 30 min, serveur lent, redémarrage, anti-triche, bannissement, gros mouvement d'argent, mod interdit.</li>
-                        <li><i class="fas fa-clock"></i> Tâche horaire de statistiques et de purge, contrôle de silence toutes les 5 minutes.</li>
-                        <li><i class="fas fa-database"></i> Sauvegardes : <code>mysqldump</code> en plus des sauvegardes Pterodactyl, base de l'admin chiffrée et copiée hors machine, copie avant chaque mise à jour.</li>
+                        <li><i class="fas fa-heartbeat"></i> TPS, CPU, RAM et entités de chaque serveur <strong>toutes les 10&nbsp;secondes</strong>&nbsp;; profils spark et JFR en cas de lenteur.</li>
+                        <li><i class="fab fa-discord"></i> Alertes Discord au staff&nbsp;: plus rien reçu depuis 30&nbsp;min, serveur lent, redémarrage, anti-triche, bannissement, gros mouvement d'argent, mod interdit.</li>
+                        <li><i class="fas fa-clock"></i> Tâche horaire de statistiques et de purge, contrôle de silence toutes les 5&nbsp;minutes.</li>
+                        <li><i class="fas fa-database"></i> Sauvegardes&nbsp;: <code>mysqldump</code> en plus des sauvegardes Pterodactyl, base de l'admin chiffrée et copiée hors machine, copie avant chaque mise à jour.</li>
                     </ul>
                 </div>
             </div>
@@ -514,19 +520,19 @@
             <article class="hl-incident">
                 <div class="hl-incident-head">
                     <span class="hl-incident-tag">Faille de sécurité · corrigée</span>
-                    <h4><i class="fas fa-unlock"></i> La signature qui n'en était pas une</h4>
+                    <h3 class="hl-incident-title"><i class="fas fa-unlock"></i> La signature qui n'en était pas une</h3>
                 </div>
                 <div class="hl-incident-body">
                     <div>
-                        <h5>Ce qui se passait</h5>
+                        <h4 class="hl-incident-sub">Ce qui se passait</h4>
                         <p>Les messages Redis entre serveurs étaient signés, mais un message <strong>sans signature</strong> était quand même accepté. N'importe quel accès au Redis permettait donc d'injecter des ordres sur tout le réseau.</p>
                     </div>
                     <div>
-                        <h5>Ce que j'ai fait</h5>
-                        <p>Passage en <strong>fail-closed</strong> : tout message non signé ou hors fenêtre est rejeté. Le déploiement a suivi un ordre précis, sinon le réseau « a l'air vivant » alors que plus rien ne circule. Une sortie de secours explicite et journalisée existe pour la transition.</p>
+                        <h4 class="hl-incident-sub">Ce que j'ai fait</h4>
+                        <p>Passage en <strong>fail-closed</strong>&nbsp;: tout message non signé ou hors fenêtre est rejeté. Le déploiement a suivi un ordre précis, sinon le réseau «&nbsp;a l'air vivant&nbsp;» alors que plus rien ne circule. Une sortie de secours explicite et journalisée existe pour la transition.</p>
                     </div>
                     <div>
-                        <h5>Ce que j'en retiens</h5>
+                        <h4 class="hl-incident-sub">Ce que j'en retiens</h4>
                         <p>Un contrôle en fail-open <strong>n'est pas un contrôle</strong>. Et sécuriser un système distribué, c'est aussi planifier le déploiement de la sécurité elle-même.</p>
                     </div>
                 </div>
@@ -535,27 +541,27 @@
             <div class="hl-cards">
                 <article class="hl-card">
                     <h3><i class="fas fa-ghost"></i> Le Pokémon qui disparaît</h3>
-                    <p>Un identifiant de cosmétique absent du registre pouvait faire disparaître <strong>toute l'équipe</strong> d'un joueur. Le serveur refuse désormais de démarrer si un identifiant manque. <strong>Leçon</strong> : une panne bruyante vaut mieux qu'une perte silencieuse.</p>
+                    <p>Un identifiant de cosmétique absent du registre pouvait faire disparaître <strong>toute l'équipe</strong> d'un joueur. Le serveur refuse désormais de démarrer si un identifiant manque. <strong>Leçon</strong>&nbsp;: une panne bruyante vaut mieux qu'une perte silencieuse.</p>
                 </article>
                 <article class="hl-card">
                     <h3><i class="fas fa-bug"></i> 8 bugs critiques, relus avant correction</h3>
-                    <p>Un nettoyage automatique supprimait les shiny qu'il devait protéger, un path traversal, une escalade de privilèges… <strong>Aucun corrigé sur la foi d'un rapport</strong> : chacun a été reproduit et relu dans le code.</p>
+                    <p>Un nettoyage automatique supprimait les shiny qu'il devait protéger, un path traversal, une escalade de privilèges… <strong>Aucun corrigé sur la foi d'un rapport</strong>&nbsp;: chacun a été reproduit et relu dans le code.</p>
                 </article>
                 <article class="hl-card">
                     <h3><i class="fas fa-exclamation-triangle"></i> L'erreur qui n'est pas une exception</h3>
-                    <p>Une montée de version de Cobblemon lève une <code>NoSuchMethodError</code>, qu'un <code>catch (Exception)</code> ne rattrape pas. <strong>Leçon</strong> : connaître le modèle d'erreurs de sa plateforme, d'où le sas unique.</p>
+                    <p>Une montée de version de Cobblemon lève une <code>NoSuchMethodError</code>, qu'un <code>catch (Exception)</code> ne rattrape pas. <strong>Leçon</strong>&nbsp;: connaître le modèle d'erreurs de sa plateforme, d'où le sas unique.</p>
                 </article>
                 <article class="hl-card">
                     <h3><i class="fas fa-infinity"></i> La boucle infinie à 20 Hz</h3>
-                    <p>Rattraper une erreur dans la boucle de jeu sans changer l'état qui l'a provoquée la relance 20 fois par seconde. <strong>Leçon</strong> : traiter la cause, pas seulement le symptôme.</p>
+                    <p>Rattraper une erreur dans la boucle de jeu sans changer l'état qui l'a provoquée la relance 20 fois par seconde. <strong>Leçon</strong>&nbsp;: traiter la cause, pas seulement le symptôme.</p>
                 </article>
                 <article class="hl-card">
                     <h3><i class="fas fa-terminal"></i> Les pièges de l'exploitation</h3>
-                    <p>Un <code>&amp;&amp;</code> cassé par le script de démarrage de Pterodactyl, une fenêtre graphique qui bloquait un serveur sans écran, un bridage réseau par connexion chez l'hébergeur. <strong>Leçon</strong> : tester dans les conditions réelles.</p>
+                    <p>Un <code>&amp;&amp;</code> cassé par le script de démarrage de Pterodactyl, une fenêtre graphique qui bloquait un serveur sans écran, un bridage réseau par connexion chez l'hébergeur. <strong>Leçon</strong>&nbsp;: tester dans les conditions réelles.</p>
                 </article>
                 <article class="hl-card">
                     <h3><i class="fas fa-broom"></i> La dette technique, mesurée</h3>
-                    <p>Plutôt qu'une impression de « code sale », des chiffres : <strong>1 289 lignes mortes supprimées</strong>, 7 fichiers de plus de 1 000 lignes identifiés, 971 textes à internationaliser. <strong>Leçon</strong> : ce qui se mesure se planifie.</p>
+                    <p>Plutôt qu'une impression de «&nbsp;code sale&nbsp;», des chiffres&nbsp;: <strong>1&nbsp;289&nbsp;lignes mortes supprimées</strong>, 7 fichiers de plus de 1&nbsp;000&nbsp;lignes identifiés, 971 textes à internationaliser. <strong>Leçon</strong>&nbsp;: ce qui se mesure se planifie.</p>
                 </article>
             </div>
         </section>
@@ -585,17 +591,17 @@
                 <div>
                     <h3 class="hl-h3 hl-h3-tight"><i class="fas fa-clipboard-list"></i> To-do list</h3>
                     <ul class="hl-todo">
-                        <li class="done">Architecture proxy + 3 serveurs, Redis signé, MariaDB partagée</li>
+                        <li class="done">Architecture proxy + 3&nbsp;serveurs, Redis signé, MariaDB partagée</li>
                         <li class="done">Site d'administration avec 2FA, alertes et traçabilité</li>
-                        <li class="done">Pages admin : fréquentation, Pokémon et quêtes, arène</li>
+                        <li class="done">Pages admin&nbsp;: fréquentation, Pokémon et quêtes, arène</li>
                         <li class="done">Chaîne de publication banc → test → stable</li>
                         <li class="done">Audit et correction des failles (HMAC, escalade, traversal)</li>
-                        <li class="done">Sonde de version Cobblemon : un verdict unique au démarrage au lieu d'une panne dispersée</li>
-                        <li class="done"><b>Bêta fermée</b> : beaucoup moins de lag que sur l'ancien serveur</li>
+                        <li class="done">Sonde de version Cobblemon&nbsp;: un verdict unique au démarrage au lieu d'une panne dispersée</li>
+                        <li class="done"><b>Bêta fermée</b>&nbsp;: beaucoup moins de lag que sur l'ancien serveur</li>
                         <li class="done">Remontage complet du réseau sur Pterodactyl</li>
                         <li class="doing">Site public sur les données réelles, boutique et cadre juridique (paiement, mineurs, RGPD) <em>en cours</em></li>
-                        <li class="doing">Brèches : les légendaires dans leur propre dimension <em>en cours</em></li>
-                        <li class="doing">Internationalisation : le lanceur est déjà en français et en anglais, reste le jeu <em>en cours</em></li>
+                        <li class="doing">Brèches&nbsp;: les légendaires dans leur propre dimension <em>en cours</em></li>
+                        <li class="doing">Internationalisation&nbsp;: le lanceur est déjà en français et en anglais, reste le jeu <em>en cours</em></li>
                         <li class="todo">Transfert de PC vers le serveur RP</li>
                     </ul>
                 </div>
@@ -617,9 +623,9 @@
                 <div>
                     <h3 class="hl-h3 hl-h3-tight"><i class="fas fa-link"></i> Pour aller plus loin</h3>
                     <ul class="featured-list">
-                        <li><i class="fab fa-github"></i> Le <a href="https://github.com/Lightshadow02/Nerysia-LAUCHER" target="_blank" rel="noopener">lanceur Nerysia</a> est public : Electron, build multi-plateforme, news et modpack publiés par GitHub Actions.</li>
-                        <li><i class="fas fa-globe"></i> Le <a href="https://www.nerysia.fr" target="_blank" rel="noopener">site du serveur</a>, en cours de finition : voir les captures plus haut.</li>
-                        <li><i class="fas fa-lock"></i> Le code des mods et des sites reste <strong>privé</strong> : c'est le code d'un serveur en exploitation. Je peux le présenter en entretien.</li>
+                        <li><i class="fab fa-github"></i> Le <a href="https://github.com/Lightshadow02/Nerysia-LAUCHER" target="_blank" rel="noopener">lanceur Nerysia</a> est public&nbsp;: Electron, build multi-plateforme, news et modpack publiés par GitHub Actions.</li>
+                        <li><i class="fas fa-globe"></i> Le <a href="https://www.nerysia.fr" target="_blank" rel="noopener">site du serveur</a>, en cours de finition&nbsp;: voir les captures plus haut.</li>
+                        <li><i class="fas fa-lock"></i> Le code des mods et des sites reste <strong>privé</strong>&nbsp;: c'est le code d'un serveur en exploitation. Je peux le présenter en entretien.</li>
                         <li><i class="fas fa-server"></i> Voir aussi mon <a href="homelab.html">HomeLab</a>, l'autre infrastructure que j'administre.</li>
                     </ul>
                 </div>
@@ -627,7 +633,7 @@
 
             <div class="hl-actions hl-actions-end">
                 <a href="https://github.com/Lightshadow02/Nerysia-LAUCHER" target="_blank" rel="noopener" class="btn primary-btn"><i class="fab fa-github"></i> Le lanceur sur GitHub</a>
-                <a href="index.html#projets" class="btn secondary-btn"><i class="fas fa-arrow-left"></i> Retour au portfolio</a>
+                <a href="index.html#nerysia" class="btn secondary-btn"><i class="fas fa-arrow-left"></i> Retour au portfolio</a>
             </div>
         </section>
     </main>
@@ -644,7 +650,7 @@
         </div>
     </footer>
 
-    <script src="script_pages.js?v=20261210"></script>
+    <script src="script_pages.js?v=20261221"></script>
 </body>
 
 </html>

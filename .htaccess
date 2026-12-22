@@ -1,0 +1,43 @@
+# Réglages du serveur (Apache, hébergement OVH, derrière Cloudflare).
+# Chaque bloc est protégé par <IfModule> : un module absent ne casse pas le site.
+
+# Pas de liste des fichiers quand un dossier n'a pas de page d'accueil
+Options -Indexes
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Validation des certificats HTTPS : ne jamais rediriger
+    RewriteRule ^\.well-known/ - [L]
+
+    # HTTP vers HTTPS. Cloudflare indique le protocole du visiteur dans CF-Visitor :
+    # se fier à %{HTTPS} seul ferait une boucle si Cloudflare parle au serveur en HTTP.
+    RewriteCond %{HTTP:CF-Visitor} scheme.:.http[^s]
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+    # Restes d'anciennes versions et documentation du dépôt : introuvables
+    RewriteRule (^|/)[^/]+\.md$ - [R=404,L]
+    RewriteRule ^(sync-projects\.html|projects-data\.js)$ - [R=404,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+    # « always » : aussi sur les pages d'erreur et les redirections
+    Header always set Strict-Transport-Security "max-age=31536000"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+
+    # Pages seulement : appliquée aux PDF, cette politique gêne le lecteur du navigateur
+    <FilesMatch "\.html$">
+        Header always set Content-Security-Policy "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+        Header always set X-Frame-Options "DENY"
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_mime.c>
+    AddType font/woff2 .woff2
+    AddType image/webp .webp
+    AddCharset UTF-8 .html .css .js .xml .txt
+</IfModule>

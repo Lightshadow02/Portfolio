@@ -10,4 +10,4 @@ Logos hébergés localement (plus de dépendance à un CDN), utilisés dans la g
 | [simple-icons](https://github.com/simple-icons/simple-icons) 13.21.0 | CC0-1.0 | Snort, Metasploit, GNU Bash (colorés avec la couleur officielle de la marque) |
 
 pfBlockerNG et Stormshield n'ont pas de logo disponible dans ces bibliothèques :
-ils gardent une icône Font Awesome.
+ils gardent une icône Font Awesome (voir `assets/fonts/`).

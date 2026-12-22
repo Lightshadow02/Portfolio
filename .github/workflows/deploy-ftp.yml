@@ -61,6 +61,9 @@ jobs:
       - name: Récupération du code
         uses: actions/checkout@v4
 
+      - name: Vérification des icônes
+        run: python3 tools/icones.py
+
       - name: Installation de lftp
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
 
@@ -70,7 +73,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/site"
           git archive HEAD | tar -x -C "$RUNNER_TEMP/site"
           cd "$RUNNER_TEMP/site"
-          rm -rf .github .gitignore .gitattributes FAVICON-GUIDE.md
+          rm -rf .github .gitignore .gitattributes tools
           find . -name README.md -delete
           # Numéro de version des CSS/JS = commit déployé, pour que le cache
           # (navigateurs, Cloudflare) récupère toujours les nouveaux fichiers
