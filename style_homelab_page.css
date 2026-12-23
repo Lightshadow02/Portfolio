@@ -934,6 +934,17 @@
 .ny-shots img { aspect-ratio: 16 / 10; }
 @media (max-width: 700px) { .ny-shots { grid-template-columns: 1fr; } }
 
+/* Iron4Software : une seule capture, à côté du texte */
+.i4-capture { grid-template-columns: 1fr; align-content: start; }
+.i4-capture img { aspect-ratio: 16 / 10; }
+
+/* Le rouge y signale un danger : les passages importants restent en blanc */
+.i4-page :is(.hl-lead, .hl-intro, .hl-card, .hl-split) strong,
+.i4-page .hl-table code { color: var(--text); }
+.i4-page .hl-table .ko { color: var(--danger); font-weight: 600; }
+.i4-page .hl-table .ko::before { font-weight: 400; }
+.i4-page .hl-step-main { border-color: var(--accent-line); box-shadow: none; }
+
 /* Rangs de l'arène : pixel art 64 px, affiché à sa taille exacte pour rester net */
 .ny-rangs {
     display: grid;
@@ -1030,6 +1041,7 @@
         color: var(--text);
         font-size: 0.95rem;
         font-weight: 600;
+        white-space: normal;
     }
 
     .hl-table-cartes td[data-label] {

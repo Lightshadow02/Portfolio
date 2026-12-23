@@ -1,4 +1,4 @@
-// Pages HomeLab et Nerysia.
+// Pages Iron4Software, HomeLab et Nerysia.
 
 // Section en cours : repérée dans la barre, qui défile pour la garder visible sur téléphone.
 document.addEventListener('DOMContentLoaded', () => {
