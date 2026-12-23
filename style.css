@@ -1331,6 +1331,19 @@ footer {
     background: rgba(167, 139, 250, 0.3);
 }
 
+.i4-page {
+    --accent: #f27171;
+    --accent-hover: #f79a9a;
+    --accent-ink: #1c0b0b;
+    --accent-soft: rgba(242, 113, 113, 0.12);
+    --accent-line: rgba(242, 113, 113, 0.35);
+    --accent-primary: #f27171;
+}
+
+.i4-page ::selection {
+    background: rgba(242, 113, 113, 0.3);
+}
+
 /* ============================================
    Mouvement
    Règles : sortie plus rapide que l'entrée, rien qui dure plus de 320 ms

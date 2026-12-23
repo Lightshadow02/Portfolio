@@ -18,6 +18,7 @@ LOGOS = "assets/icons/"
 
 # Pictogrammes 24 x 24, au trait (les logos viennent de assets/icons)
 PICTOS = {
+    "switch": '<path d="M4 9h13M14 6l3 3-3 3M20 15H7M10 12l-3 3 3 3"/>',
     "internet": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.6 6 3.6 9s-.6 6-3.6 9c-3-3-3.6-6-3.6-9S9 6 12 3z"/>',
     "box": '<path d="M4 14h16v6H4zM7.5 17h.01M11 17h.01M12 14V9M8.5 6.5a5 5 0 0 1 7 0M6 4a8.5 8.5 0 0 1 12 0"/>',
     "poste": '<path d="M3 4h18v12H3zM9 20h6M12 16v4"/>',
@@ -37,6 +38,7 @@ PICTOS = {
     "depot": '<circle cx="6.500" cy="5.500" r="2.300"/><circle cx="6.500" cy="18.500" r="2.300"/><circle cx="17.500" cy="8.500" r="2.300"/><path d="M6.500 7.800v8.400M17.500 10.800c0 3.700-4 4.200-9 5.200"/>',
     "essai": '<path d="M9 3h6M10 3v6L4.500 19.500h15L14 9V3M7.500 14.500h9"/>',
     "colis": '<path d="M12 3l8 4v10l-8 4-8-4V7zM4 7l8 4 8-4M12 11v10M8 5l8 4"/>',
+    "retire": '<path d="M4 4h16v7H4zM4 13h16v7H4zM2 22L22 2"/>',
 }
 
 
@@ -48,8 +50,8 @@ def n(v):
 class Vue:
     """Un dessin. Les coordonnées sont en pixels du viewBox."""
 
-    def __init__(self, nom, largeur, hauteur, forme):
-        self.nom, self.l, self.h, self.forme = nom, largeur, hauteur, forme
+    def __init__(self, nom, largeur, hauteur, forme, etat=""):
+        self.nom, self.l, self.h, self.forme, self.etat = nom, largeur, hauteur, forme, etat
         self.fond, self.traits, self.devant, self.flux, self.etiq = [], [], [], [], []
         self.boites, self.chemins, self.bouts, self.flechages = {}, {}, {}, set()
 
@@ -76,6 +78,37 @@ class Vue:
         return f'<use href="#sch-{icone}" x="{n(x)}" y="{n(y)}" width="{t}" height="{t}"/>'
 
     # --- Équipements ---
+    def tuile(self, id, x, y, icone, titre, sous="", ton="", place="bas", t=56):
+        """Équipement réseau : carré centré en (x, y), nom à côté."""
+        r = t / 2
+        self.boites[id] = (x - r, y - r, t, t)
+        i = 30 if t > 50 else 20
+        s = (f'<g class="sch-n {ton}" data-n="{id}"><rect class="tu" x="{n(x - r)}" y="{n(y - r)}" width="{t}" height="{t}" rx="{14 if t > 50 else 9}"/>'
+             + self._image(icone, x - i / 2, y - i / 2, i))
+        px, py, a = {
+            "bas": (x, y + r + 18, "middle"), "bd": (x + 12, y + r + 18, "start"),
+            "d": (x + r + 11, y - 2 if sous else y + 5, "start"), "g": (x - r - 11, y - 2 if sous else y + 5, "end"),
+            "haut": (x, y - r - (24 if sous else 9), "middle"), "hd": (x + 12, y - r - (24 if sous else 9), "start"),
+        }[place]
+        a = "" if a == "start" else f' text-anchor="{a}"'
+        if titre:
+            s += f'<text class="tt" x="{n(px)}" y="{n(py)}"{a}>{escape(titre)}</text>'
+        if sous:
+            s += f'<text class="ts" x="{n(px)}" y="{n(py + 16)}"{a}>{escape(sous)}</text>'
+        self.devant.append(s + "</g>")
+
+    def commut(self, id, x, y, titre, sous="", place="haut"):
+        """Commutateur virtuel (vmbr) : petit boîtier posé sur le lien."""
+        self.boites[id] = (x - 19, y - 13, 38, 26)
+        s = (f'<g class="sch-n sw" data-n="{id}"><rect class="tu" x="{n(x - 19)}" y="{n(y - 13)}" width="38" height="26" rx="7"/>'
+             + self._image("switch", x - 10, y - 10, 20))
+        px, py, a = {"haut": (x, y - (35 if sous else 21), ' text-anchor="middle"'), "hd": (x + 12, y - (35 if sous else 21), ""),
+                     "d": (x + 30, y - 2 if sous else y + 5, ""), "bas": (x, y + 30, ' text-anchor="middle"')}[place]
+        s += f'<text class="tc" x="{n(px)}" y="{n(py)}"{a}>{escape(titre)}</text>'
+        if sous:
+            s += f'<text class="ts" x="{n(px)}" y="{n(py + 15)}"{a}>{escape(sous)}</text>'
+        self.devant.append(s + "</g>")
+
     def ligne(self, id, x, y, l, icone, titre, sous="", ton="", h=46):
         """Machine ou service : carte horizontale, coin haut gauche en (x, y)."""
         self.boites[id] = (x, y, l, h)
@@ -179,9 +212,125 @@ class Vue:
         self.flux.append(f'<g class="sch-f {ton}" data-f="{id}" data-de="{" ".join(sorted(noeuds))}">{s}</g>')
 
     def svg(self, titre, desc):
-        return (f'<svg class="sch-svg {self.forme}" viewBox="0 0 {self.l} {self.h}" role="img" aria-labelledby="{self.nom}-t {self.nom}-d">\n'
+        e = f' data-etat="{self.etat}"' if self.etat else ""
+        return (f'<svg class="sch-svg {self.forme}"{e} viewBox="0 0 {self.l} {self.h}" role="img" aria-labelledby="{self.nom}-t {self.nom}-d">\n'
                 f'<title id="{self.nom}-t">{escape(titre)}</title>\n<desc id="{self.nom}-d">{escape(desc)}</desc>\n'
                 + "\n".join(self.fond + self.traits + self.devant + self.flux + self.etiq) + "\n</svg>")
+
+
+# =====================================================================
+#  Iron4Software : l'attaque, puis après durcissement
+# =====================================================================
+def iron_avant_large():
+    v = Vue("iron-a-l", 1120, 452, "large", "avant")
+    v.zone(12, 62, 200, 376, "Côté Internet", "192.168.1.0/24")
+    v.zone(388, 62, 720, 376, "Réseau à plat", "10.0.0.0/24")
+    v.tuile("kali", 140, 250, "kali.svg", "Marcus", "l'attaquant · Kali", "rouge")
+    v.tuile("pf", 300, 250, "pfsense.svg", "pfSense", "seul filtrage", "")
+    v.commut("sw", 440, 250, "vmbr40", "", "bas")
+    v.tuile("web", 600, 150, "apache.svg", "Serveur web", "Ubuntu, Docker, Apache", "rouge", "d")
+    v.tuile("dc", 880, 150, "windows.svg", "Contrôleur de domaine", "Windows Server 2019", "ambre", "d")
+    v.tuile("pc", 600, 350, "windows.svg", "Poste du PDG", "Windows 10", "rouge", "d")
+    v.tuile("spl", 880, 350, "splunk.svg", "Splunk (SIEM)", "0 événement reçu", "eteinte", "d")
+    v.lien("a", "kali.d", "pf.g")
+    v.lien("b", "pf.d", "sw.g")
+    v.lien("c", "sw.d", "web.b")
+    v.lien("d", "sw.d", "pc.h")
+    v.lien("e", "sw.d", "dc.b")
+    v.lien("f", "sw.d", "spl.h")
+    v.lien("tun", "web.h", "kali.h", via=[(600, 34), (140, 34)], cache=True, fleche=True)
+    v.lien("ad", "web.b+14", "dc.b-14", via=[(614, 226), (866, 226)], cache=True, fleche=True)
+    v.lien("pdg", "web.b-14", "pc.h-14", cache=True, fleche=True)
+    v.etiquette(300, 34, "tunnel Chisel", "rouge")
+    v.parcours("attaque", ["a", "b", "c", "tun", "ad", "pdg"],
+               [(1, 220, 250), (2, 556, 122), (3, 440, 34), (4, 740, 226), (5, 586, 292), (6, 556, 378)], ["sw", "spl"], "rouge")
+    return v
+
+
+def iron_avant_haut():
+    v = Vue("iron-a-h", 360, 690, "haut", "avant")
+    v.zone(40, 12, 312, 92)
+    v.zone(40, 244, 312, 434, "", ton="")
+    v.texte(110, 270, "Réseau à plat", "zt")
+    v.texte(110, 286, "vmbr40 · 10.0.0.0/24", "zs")
+    v.tuile("kali", 78, 58, "kali.svg", "Marcus, l'attaquant", "Kali · 192.168.1.0/24", "rouge", "d")
+    v.tuile("pf", 78, 176, "pfsense.svg", "pfSense", "seul filtrage", "", "d")
+    v.commut("sw", 78, 276, "", "", "d")
+    v.ligne("web", 120, 308, 220, "apache.svg", "Serveur web", "Ubuntu, Docker, Apache", "rouge", 54)
+    v.ligne("dc", 120, 402, 220, "windows.svg", "Contrôleur AD", "Windows Server 2019", "ambre", 54)
+    v.ligne("pc", 120, 496, 220, "windows.svg", "Poste du PDG", "Windows 10", "rouge", 54)
+    v.ligne("spl", 120, 590, 220, "splunk.svg", "Splunk (SIEM)", "0 événement reçu", "eteinte", 54)
+    v.lien("a", "kali.b", "pf.h")
+    v.lien("b", "pf.b", "sw.h")
+    v.lien("c", "sw.b", "web.g")
+    v.lien("e", "sw.b", "dc.g")
+    v.lien("d", "sw.b", "pc.g")
+    v.lien("f", "sw.b", "spl.g")
+    v.lien("tun", "web.g-16", "kali.g", via=[(20, 319), (20, 58)], cache=True, fleche=True)
+    v.lien("ad", "web.b+40", "dc.h+40", cache=True, fleche=True)
+    v.lien("pdg", "web.d-0", "pc.d-0", via=[(348, 335), (348, 523)], cache=True, fleche=True)
+    v.parcours("attaque", ["a", "b", "c", "tun", "ad", "pdg"],
+               [(1, 78, 120), (2, 120, 351), (3, 20, 176), (4, 270, 382), (5, 341, 470), (6, 120, 538)], ["sw", "spl"], "rouge")
+    return v
+
+
+def iron_apres_large():
+    v = Vue("iron-b-l", 1120, 452, "large", "apres")
+    v.zone(12, 62, 200, 376, "Côté Internet", "192.168.1.0/24")
+    v.zone(648, 26, 460, 190, "Interne", "10.0.20.0/24 · prévu", "bleu", True, "cible")
+    v.zone(648, 252, 460, 186, "Supervision", "10.0.30.0/24 · prévu", "vert", True, "cible")
+    v.tuile("kali", 112, 170, "kali.svg", "Marcus", "bloqué", "eteinte")
+    v.tuile("web", 112, 340, "retire", "Serveur web", "débranché", "eteinte")
+    v.ligne("pf", 300, 138, 282, "pfsense.svg", "pfSense", "filtre, journalise", "accent", 64)
+    v.puce(478, 156, 92, "snort.svg", "Snort IDS", "accent")
+    v.ligne("dc", 672, 72, 412, "windows.svg", "Contrôleur de domaine", "signature SMB, mots de passe de 12 caractères", "bleu", 54)
+    v.ligne("pc", 672, 142, 412, "windows.svg", "Poste du PDG", "Defender actif, macros et HTA bloqués", "bleu", 54)
+    v.ligne("spl", 672, 298, 412, "splunk.svg", "Splunk", "2 034 événements en 24 h", "vert", 54)
+    v.ligne("ale", 672, 368, 412, "loupe", "Alerte maison", "analyse toutes les 5 minutes", "vert", 54)
+    v.lien("a", "kali.d", "pf.g", "rouge")
+    v.lien("i", "pf.d", "648,121", "", mi=616)
+    v.lien("m", "pf.b", "spl.g", "vert")
+    v.lien("m2", "spl.b", "ale.h", "vert")
+    v.lien("j", "860,216", "860,252", "", style="cible")
+    v.devant.append('<g class="sch-x"><circle cx="250" cy="170" r="12"/><path d="M245.500 165.500l9 9M254.500 165.500l-9 9"/></g>')
+    v.etiquette(556, 325, "syslog 5514/udp", "vert")
+    v.texte(872, 239, "journaux et administration", "ts")
+    v.parcours("scan", ["m", "m2"], [(1, 146, 142), (2, 300, 138), (3, 441, 262), (4, 672, 368)], ["kali", "pf"], "ambre")
+    v.parcours("durci", [], [(1, 146, 312), (2, 672, 72), (3, 672, 142), (4, 672, 298), (5, 1096, 234)], ["web", "dc", "pc", "spl"], "vert")
+    return v
+
+
+def iron_apres_haut():
+    v = Vue("iron-b-h", 360, 712, "haut", "apres")
+    v.zone(40, 254, 312, 184, "", ton="vert", style="cible")
+    v.texte(110, 280, "Supervision", "zt vert")
+    v.texte(110, 296, "10.0.30.0/24 · prévu", "zs")
+    v.zone(40, 514, 312, 184, "", ton="bleu", style="cible")
+    v.texte(110, 540, "Interne", "zt bleu")
+    v.texte(110, 556, "10.0.20.0/24 · prévu", "zs")
+    v.tuile("kali", 78, 42, "kali.svg", "", "", "eteinte")
+    v.tuile("web", 230, 42, "retire", "", "", "eteinte")
+    v.texte(116, 40, "Marcus", "tt")
+    v.texte(116, 56, "bloqué", "ts")
+    v.texte(268, 40, "Site web", "tt")
+    v.texte(268, 56, "débranché", "ts")
+    v.ligne("pf", 40, 140, 312, "pfsense.svg", "pfSense", "filtre et journalise", "accent", 54)
+    v.puce(248, 153, 92, "snort.svg", "Snort IDS", "accent")
+    v.ligne("spl", 110, 308, 230, "splunk.svg", "Splunk", "2 034 événements en 24 h", "vert", 54)
+    v.ligne("ale", 110, 374, 230, "loupe", "Alerte maison", "toutes les 5 minutes", "vert", 54)
+    v.ligne("dc", 110, 568, 230, "windows.svg", "Contrôleur AD", "SMB signé, audit", "bleu", 54)
+    v.ligne("pc", 110, 634, 230, "windows.svg", "Poste du PDG", "macros et HTA bloqués", "bleu", 54)
+    v.lien("a", "kali.b", "pf.h-118", "rouge")
+    v.lien("m", "pf.b-118", "spl.g", "vert")
+    v.lien("m2", "spl.b", "ale.h", "vert")
+    v.lien("i", "pf.g", "dc.g", via=[(18, 167), (18, 595)])
+    v.lien("i2", "pf.g", "pc.g", via=[(18, 167), (18, 661)])
+    v.lien("j", "196,438", "196,514", "", style="cible")
+    v.devant.append('<g class="sch-x"><circle cx="78" cy="104" r="12"/><path d="M73.500 99.500l9 9M82.500 99.500l-9 9"/></g>')
+    v.texte(212, 480, "journaux, admin.", "ts")
+    v.parcours("scan", ["m", "m2"], [(1, 106, 14), (2, 40, 140), (3, 78, 224), (4, 110, 374)], ["kali", "pf"], "ambre")
+    v.parcours("durci", [], [(1, 258, 14), (2, 340, 568), (3, 340, 634), (4, 340, 308), (5, 196, 476)], ["web", "dc", "pc", "spl"], "vert")
+    return v
 
 
 # =====================================================================
@@ -413,6 +562,38 @@ def nerysia_haut():
 #  Contenu : boutons, étapes, descriptions
 # =====================================================================
 SCHEMAS = {
+    "iron4software": {
+        "page": "iron4software.html",
+        "vues": [iron_avant_large, iron_avant_haut, iron_apres_large, iron_apres_haut],
+        "titre": {"avant": "Iron4Software pendant l'attaque", "apres": "Iron4Software après durcissement"},
+        "desc": {
+            "avant": "L'attaquant, côté Internet, atteint le serveur web à travers pfSense, ouvre un tunnel Chisel, explore l'Active Directory puis chiffre le poste du PDG. Splunk ne reçoit aucun événement.",
+            "apres": "Le serveur web est débranché. pfSense et Snort envoient leurs journaux à Splunk, analysés toutes les cinq minutes. L'architecture prévue sépare le réseau interne et la supervision en deux segments.",
+        },
+        "flux": [
+            ("attaque", "L'attaque, étape par étape", "rouge", [
+                "Reconnaissance : un seul service exposé, le site web, dans une version datée.",
+                "Un webshell sur le serveur web donne la main à l'attaquant.",
+                "Un tunnel Chisel part de l'intérieur : le pare-feu ne protège plus le réseau.",
+                "L'Active Directory se laisse en partie lire sans mot de passe.",
+                "Un fichier piégé, déposé à la main pour l'exercice, ouvre une session sur le poste du PDG.",
+                "Le ransomware pédagogique chiffre 29 fichiers. Splunk n'a rien vu.",
+            ], "avant"),
+            ("scan", "Un scan de ports est repéré", "ambre", [
+                "Marcus revient et balaie le pare-feu : 993 ports visés, 1 963 paquets.",
+                "pfSense bloque ces paquets et les note. Snort, sur la même interface, reconnaît le scan de son côté.",
+                "Les journaux partent en syslog vers Splunk, qui les reçoit vraiment cette fois.",
+                "Toutes les 5 minutes, mon alerte maison relit les journaux : deux alertes levées toutes seules, sans licence payante.",
+            ], "apres"),
+            ("durci", "Ce qui a été durci", "vert", [
+                "Le serveur web, point d'entrée de l'attaque, est débranché.",
+                "Contrôleur de domaine : signature SMB, mots de passe de 12 caractères, verrouillage après 5 échecs.",
+                "Poste du PDG : macros et fichiers HTA bloqués. Rejoué, le fichier piégé part en quarantaine.",
+                "Serveur Splunk : SSH par clé uniquement, pare-feu local, Fail2Ban et auditd.",
+                "En pointillés, la cible pas encore déployée : deux réseaux séparés, pour qu'un poste piégé n'ouvre plus tout le reste.",
+            ], "apres"),
+        ],
+    },
     "homelab": {
         "page": "homelab.html",
         "vues": [homelab_large, homelab_haut],
@@ -481,13 +662,20 @@ def phrase(t):
 
 def rendu(nom, s):
     vues = [f() for f in s["vues"]]
-    svgs = "\n".join(v.svg(s["titre"], s["desc"]) for v in vues)
+    choisir = lambda d, v: d[v.etat] if isinstance(d, dict) else d
+    svgs = "\n".join(v.svg(choisir(s["titre"], v), choisir(s["desc"], v)) for v in vues)
     pictos = sorted({p for v in vues for p in re.findall(r'href="#sch-([\w-]+)"', "".join(v.devant))})
     sprite = "".join(f'<symbol id="sch-{p}" viewBox="0 0 24 24">{PICTOS[p]}</symbol>' for p in pictos)
-    boutons = ['<button type="button" data-f="" aria-pressed="true">Vue d\'ensemble</button>']
-    textes = [f'<p class="sch-texte" data-f="">{phrase(s["ensemble"])}</p>']
-    for id, titre, ton, etapes in s["flux"]:
-        boutons.append(f'<button type="button" class="{ton}" data-f="{id}" aria-pressed="false">{phrase(titre)}</button>')
+    ens = s.get("ensemble")
+    boutons, textes = [], []
+    if ens:
+        boutons.append('<button type="button" data-f="" aria-pressed="true">Vue d\'ensemble</button>')
+        textes.append(f'<p class="sch-texte" data-f="">{phrase(ens)}</p>')
+    for f in s["flux"]:
+        id, titre, ton, etapes = f[:4]
+        etat = f' data-etat="{f[4]}"' if len(f) > 4 else ""
+        presse = "true" if not boutons else "false"
+        boutons.append(f'<button type="button" class="{ton}" data-f="{id}"{etat} aria-pressed="{presse}">{phrase(titre)}</button>')
         lis = "".join(f"<li>{phrase(e)}</li>" for e in etapes)
         textes.append(f'<div class="sch-texte {ton}" data-f="{id}"><p>{phrase(titre)}</p><ol>{lis}</ol></div>')
     return (f'<figure class="sch" id="schema-{nom}">\n'

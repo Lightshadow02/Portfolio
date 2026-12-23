@@ -72,15 +72,20 @@
 .sch-svg { width: 100%; height: auto; font-family: var(--font-sans); }
 .sch-svg.large { display: block; }
 .sch-svg.haut { display: none; max-width: 430px; margin: 0 auto; }
+.sch-svg + .sch-svg { margin-top: 1rem; }
 
 @container (max-width: 860px) {
     .sch-svg.large { display: none; }
     .sch-svg.haut { display: block; }
 }
 
+.sch.pilote .sch-svg.autre-etat { display: none; }
+.sch.pilote .sch-svg { margin-top: 0; }
+
 /* ---- Dessin ---- */
 .sch-svg text { fill: var(--text-2); font-size: 12px; }
 .sch-svg .tt { fill: #f0f3f6; font-size: 13.5px; font-weight: 600; }
+.sch-svg .tc { fill: #dfe4e9; font-size: 12px; font-weight: 600; }
 .sch-svg .ts,
 .sch-svg .zs { font-family: var(--font-mono); font-size: 11.2px; letter-spacing: -0.01em; }
 .sch-svg.haut .ts,
@@ -95,6 +100,7 @@
 
 .sch-z rect { fill: var(--ton); fill-opacity: 0.05; stroke: var(--ton); stroke-opacity: 0.3; }
 .sch-z.hote rect { fill-opacity: 0.02; stroke-opacity: 0.45; stroke-dasharray: 7 6; }
+.sch-z.cible rect { stroke-opacity: 0.6; stroke-dasharray: 6 6; }
 
 .sch-n .tu {
     fill: #161b21;
@@ -104,6 +110,9 @@
     stroke-width: 1.2;
 }
 .sch-n:not(.li) text { paint-order: stroke; stroke: #0f1317; stroke-width: 5px; stroke-linejoin: round; }
+.sch-n.eteinte .tu { stroke-dasharray: 4 4; }
+.sch-n.eteinte image,
+.sch-n.eteinte use { opacity: 0.45; }
 
 .sch-svg use {
     color: var(--ton);
@@ -130,6 +139,9 @@
 .sch-e rect { fill: #0f1317; stroke: rgba(255, 255, 255, 0.16); }
 .sch-svg .sch-e text { font-family: var(--font-mono); font-size: 10.8px; }
 .sch-e.rouge rect, .sch-e.vert rect, .sch-e.bleu rect, .sch-e.ambre rect { stroke: var(--ton); stroke-opacity: 0.5; }
+
+.sch-x circle { fill: #f27171; }
+.sch-x path { fill: none; stroke: #1c0b0b; stroke-width: 2.4; stroke-linecap: round; }
 
 /* ---- Flux choisi ---- */
 .sch-f { display: none; }

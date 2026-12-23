@@ -52,9 +52,10 @@ Une présentation structurée de mes expertises techniques :
 *   **Autres projets** : une sélection de dépôts publics, écrite directement dans la page (aucun appel à une API externe, ce qui permet une politique de sécurité du contenu stricte : tout est limité au site lui-même).
 
 ### 5. Schémas réseau interactifs
-Le HomeLab et Nerysia ont chacun leur schéma, dessiné par `tools/schemas.py` (SVG écrit dans la page, une version pour ordinateur et une pour téléphone). Un clic sur un flux, par exemple « J'administre à distance », allume son chemin et détaille ses étapes. Pour modifier un schéma : éditer le script, puis `python3 tools/schemas.py`.
+Iron4Software, le HomeLab et Nerysia ont chacun leur schéma, sur leur page détaillée, dessiné par `tools/schemas.py` (SVG écrit dans la page, une version pour ordinateur et une pour téléphone). Un clic sur un flux, par exemple « J'administre à distance », allume son chemin et détaille ses étapes. Pour modifier un schéma : éditer le script, puis `python3 tools/schemas.py`.
 
 ### 6. Pages détaillées
+*   **`iron4software.html`** : le mémoire d'ingénieur (attaque heure par heure, détection avec Splunk et Snort, durcissement, risques, bilan).
 *   **`homelab.html`** : le HomeLab Proxmox (architecture, DNS, sécurité, sauvegardes, supervision, incidents).
 *   **`nerysia.html`** : Nerysia, réseau Minecraft multi-serveurs (proxy Velocity, Redis signé HMAC, site admin avec 2FA, site public, anti-triche, déploiement).
 
